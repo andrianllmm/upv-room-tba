@@ -146,11 +146,15 @@ export const campusTransit: {
 
 /** Parts of the app built on UPLB content. Turn one on after replacing its content. */
 export const campusFeatures: {
+  classes: boolean;
   wiki: boolean;
   sponsorship: boolean;
   trail: boolean;
   externalCampuses: boolean;
 } = {
+  /** Class search, room schedules, Planner, Today and Final exams. Needs class
+   * data. Off: vercel.json also redirects those pages home. */
+  classes: true,
   /** Links to the /wiki guides. Off: vercel.json also redirects them home. */
   wiki: false,
   /** Donate and Sponsors links. Off: vercel.json also redirects them home. */

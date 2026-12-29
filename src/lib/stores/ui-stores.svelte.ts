@@ -1,4 +1,5 @@
 import { SvelteMap } from "svelte/reactivity";
+import { campusFeatures } from "../../campus.config";
 import { dismissEphemeralOverlays } from "../overlay-stack.js";
 import { buildingTypeFilter } from "./filter-stores.svelte";
 import type {
@@ -80,6 +81,11 @@ export class QueryStore {
   browseOrigin: string | null = $state(null);
 
   updateQuery = (obj: QueryStoreState) => {
+    if (
+      !campusFeatures.classes &&
+      (obj.category === "class" || obj.category === "classes")
+    )
+      return;
     const previous = this._queryStore;
     this.browseOrigin =
       previous.type === "result" &&
@@ -236,6 +242,14 @@ export class FloatingControlPanelStore {
   };
 }
 
+/** Screens built on class data; the map opens instead without any. */
+const CLASS_SCREENS: SidebarOpenType[] = [
+  "planner",
+  "friends",
+  "today",
+  "finals",
+];
+
 export class SidebarStore {
   private _panelOpen = $state<SidebarOpenType>("map");
   panelOpen = $derived(this._panelOpen);
@@ -253,6 +267,7 @@ export class SidebarStore {
   };
 
   changeOpened = (panel: SidebarOpenType) => {
+    if (!campusFeatures.classes && CLASS_SCREENS.includes(panel)) panel = "map";
     this._panelOpen = panel;
     // Settings/contributors are accordion sections inside the drawer — keep
     // the mobile rail open so sublinks (Settings, Offline maps, …) stay

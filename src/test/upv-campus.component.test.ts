@@ -5,10 +5,12 @@ import DesktopTopBar from "@ui/map-chrome/DesktopTopBar.svelte";
 import AppMenu from "@ui/status-bar/AppMenu.svelte";
 import FeedbackPanel from "@ui/modal/FeedbackPanel.svelte";
 import ContributorsModal from "@ui/modal/ContributorsModal.svelte";
+import MobileBottomNav from "@ui/map-chrome/MobileBottomNav.svelte";
+import FirstRunTips from "@ui/FirstRunTips.svelte";
 import MapToolsFlyout from "@ui/MapToolsFlyout.svelte";
 import { MAP_REGION_MAX_BOUNDS } from "@constants/map-terrain";
 import { COMMUNITY_LINKS } from "@constants/community-links";
-import { mapToolsStore } from "@lib/store.svelte";
+import { mapToolsStore, queryStore, sidebarStore } from "@lib/store.svelte";
 import * as config from "../campus.config";
 import * as upstream from "./uplb-campus.config";
 
@@ -86,5 +88,46 @@ describe("UPV screens link to nothing of UPLB Tools", () => {
     const sheet = await screen.findByRole("dialog", { name: "Layers" });
     expect(within(sheet).getByRole("switch", { name: "3D" })).toBeVisible();
     expect(screen.queryByRole("switch", { name: /trail|jeepney/i })).toBeNull();
+  });
+});
+
+describe("UPV hides class features", () => {
+  const CLASS_WORDS = /planner|final exams|today|class|course/i;
+
+  test("no planner, finals or today in the navigation", async () => {
+    render(DesktopTopBar);
+    render(MobileBottomNav);
+    const [you] = screen.getAllByRole("button", { name: "You" });
+    await fireEvent.click(you as HTMLElement);
+    await screen.findByRole("dialog", { name: "You" });
+    expect(screen.queryByRole("button", { name: CLASS_WORDS })).toBeNull();
+    expect(
+      screen.getByRole("button", { name: "Academic calendar" }),
+    ).toBeVisible();
+  });
+
+  test("first-run tips and map layers leave classes out", async () => {
+    render(FirstRunTips, { ondismiss: () => {}, onguide: () => {} });
+    expect(screen.queryByText(CLASS_WORDS)).toBeNull();
+    mapToolsStore.close();
+    mapToolsStore.toggle();
+    render(MapToolsFlyout);
+    await screen.findByRole("dialog", { name: "Layers" });
+    expect(screen.queryByRole("switch", { name: "My classes" })).toBeNull();
+  });
+
+  test.each(["planner", "friends", "today", "finals"] as const)(
+    "opening %s stays on the map",
+    (screenId) => {
+      sidebarStore.changeOpened(screenId);
+      expect(sidebarStore.panelOpen).toBe("map");
+    },
+  );
+
+  test("class queries are ignored", () => {
+    for (const category of ["class", "classes"] as const) {
+      queryStore.updateQuery({ type: "result", category, value: "CMSC 12" });
+      expect(queryStore.category).toBeNull();
+    }
   });
 });

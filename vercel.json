@@ -35,6 +35,31 @@
       "source": "/sponsors",
       "destination": "/",
       "statusCode": 307
+    },
+    {
+      "source": "/planner",
+      "destination": "/",
+      "statusCode": 307
+    },
+    {
+      "source": "/planner/:path*",
+      "destination": "/",
+      "statusCode": 307
+    },
+    {
+      "source": "/final-exams",
+      "destination": "/",
+      "statusCode": 307
+    },
+    {
+      "source": "/today",
+      "destination": "/",
+      "statusCode": 307
+    },
+    {
+      "source": "/amis-planner",
+      "destination": "/",
+      "statusCode": 307
     }
   ],
   "headers": [

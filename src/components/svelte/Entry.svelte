@@ -341,7 +341,7 @@
     }
 
     const planParam = urlParams.get("plan");
-    if (planParam) {
+    if (campusFeatures.classes && planParam) {
       const decoded = decodeSharePlan(planParam);
       if (!decoded) {
         window.history.replaceState({}, "", window.location.pathname);

@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { campusFeatures } from "../../../campus.config";
   import { editorChromeStore, sidebarStore } from "@lib/store.svelte";
   import AppMenu from "../status-bar/AppMenu.svelte";
   import CalendarClock from "@lucide/svelte/icons/calendar-clock";
@@ -24,7 +25,11 @@
   }
 </script>
 
-<nav class="mobile-bottom-nav" aria-label="Primary">
+<nav
+  class="mobile-bottom-nav"
+  class:mobile-bottom-nav--compact={!campusFeatures.classes}
+  aria-label="Primary"
+>
   <button
     type="button"
     class="mobile-bottom-nav__item"
@@ -36,6 +41,7 @@
     <span>Map</span>
   </button>
 
+  {#if campusFeatures.classes}
   <button
     type="button"
     class="mobile-bottom-nav__item"
@@ -46,6 +52,7 @@
     <ClipboardPen size={24} aria-hidden="true" />
     <span>Planner</span>
   </button>
+  {/if}
 
   <button
     type="button"
@@ -72,6 +79,7 @@
     </svg>
   </button>
 
+  {#if campusFeatures.classes}
   <button
     type="button"
     class="mobile-bottom-nav__item"
@@ -82,6 +90,7 @@
     <CalendarClock size={24} aria-hidden="true" />
     <span>Today</span>
   </button>
+  {/if}
 
   <!-- You: the account plus every destination that is not a tab (Final
        exams, the academic calendar, the changelog, coverage, the leaderboard,
@@ -105,6 +114,10 @@
     border-top: 1px solid var(--theme-accent-border, #f0eaeb);
     background: var(--theme-surface, #fff);
     box-shadow: 0 -2px 12px rgb(0 0 0 / 0.06);
+  }
+
+  .mobile-bottom-nav--compact {
+    grid-template-columns: 1fr auto 1fr;
   }
 
   .mobile-bottom-nav__item {

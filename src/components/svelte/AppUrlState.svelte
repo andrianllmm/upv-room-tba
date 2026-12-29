@@ -319,7 +319,8 @@
       queryStore.inputValue = "";
       sidePanelStore.expand();
     } else if (state.browse === "classes") {
-      openBrowseClasses(queryStore, sidePanelStore);
+      if (campusFeatures.classes)
+        openBrowseClasses(queryStore, sidePanelStore);
     } else if (state.browse) {
       if (state.browse === "jeepney") jeepneyStore.enableLayer();
       openCampusBrowse(queryStore, sidePanelStore, state.browse);

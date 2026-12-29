@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { campusFeatures } from "../../../campus.config";
   import EntityActionScroll from "./EntityActionScroll.svelte";
   import PlaceSheetTabs from "./PlaceSheetTabs.svelte";
   import EntitySkeleton from "@ui/EntitySkeleton.svelte";
@@ -219,10 +220,13 @@
       roomCount: buildingRooms?.length ?? null,
       // Only while the term is in session: on a break nothing is "on now".
       classesNow:
-        classSchedules && classSchedules.length > 0 && termInSession
+        campusFeatures.classes &&
+        classSchedules &&
+        classSchedules.length > 0 &&
+        termInSession
           ? countClassesNow(classSchedules, new Date(nowTick))
           : null,
-      classesThisTerm: classCounts
+      classesThisTerm: campusFeatures.classes && classCounts
         ? [...classCounts.values()].reduce((sum, n) => sum + n, 0)
         : null,
     }),

@@ -122,9 +122,17 @@
 
   /** The map itself is never listed: every host has a Map tab or home button. */
   const SCREENS: { id: ScreenId; label: string; icon: typeof Star }[] = [
-    { id: "today", label: "Today", icon: CalendarClock },
-    { id: "planner", label: "Course planner", icon: ClipboardPenLine },
-    { id: "finals", label: "Final exams", icon: FileText },
+    ...(campusFeatures.classes
+      ? [
+          { id: "today" as const, label: "Today", icon: CalendarClock },
+          {
+            id: "planner" as const,
+            label: "Course planner",
+            icon: ClipboardPenLine,
+          },
+          { id: "finals" as const, label: "Final exams", icon: FileText },
+        ]
+      : []),
     { id: "calendar", label: "Academic calendar", icon: CalendarDays },
   ];
   const screens = $derived(SCREENS.filter((s) => !hostTabs.includes(s.id)));
@@ -406,7 +414,9 @@
               <SettingsRow
                 icon={UserRound}
                 label="Sign in"
-                supporting="Keep plans on every device and get credit for edits"
+                supporting={campusFeatures.classes
+                  ? "Keep plans on every device and get credit for edits"
+                  : "Get credit for your edits"}
                 onclick={then(handleAccount)}
               />
             {/if}

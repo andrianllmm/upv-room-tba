@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { campusFeatures } from "../../../campus.config";
   import { sidebarStore } from "@lib/store.svelte";
   import AppMenu from "../status-bar/AppMenu.svelte";
   import { GRADESIM_URL, UPLB_TOOLS_URL } from "@constants/community-links";
@@ -10,8 +11,12 @@
 
   const links: { id: NavId; label: string }[] = [
     { id: "map", label: "Map" },
-    { id: "planner", label: "Planner" },
-    { id: "finals", label: "Final exams" },
+    ...(campusFeatures.classes
+      ? [
+          { id: "planner" as const, label: "Planner" },
+          { id: "finals" as const, label: "Final exams" },
+        ]
+      : []),
   ];
 
   const hostTabs = links.map((link) => link.id);

@@ -254,6 +254,7 @@
                 onclick={jeepneyStore.toggleLayer}
               />
             {/if}
+            {#if campusFeatures.classes}
             <SettingsRow
               label="My classes"
               supporting={hasPlannerClasses
@@ -264,6 +265,7 @@
               disabled={!hasPlannerClasses}
               onclick={mapViewStore.toggleHighlightMyBuildings}
             />
+            {/if}
           </div>
         </section>
 

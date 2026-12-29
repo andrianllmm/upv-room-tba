@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { campusFeatures } from "../../../campus.config";
   import EntityEmptyState from "./EntityEmptyState.svelte";
   import EntityPanelFilter from "./EntityPanelFilter.svelte";
   import { queryStore } from "@lib/store.svelte";
@@ -167,7 +168,7 @@
 
 <section class="entity-list-section rooms-section">
   <h3 class="entity-section-heading">{sectionTitle}</h3>
-  <TermSelector />
+  {#if campusFeatures.classes}<TermSelector />{/if}
   {#if groupByBuilding && buildingGroups}
     {#if buildingGroups.length === 0}
       <EntityEmptyState

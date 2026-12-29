@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { campusFeatures } from "../../../campus.config";
   import { queryStore, sidePanelStore } from "@lib/store.svelte";
   import type { RoomData } from "@lib/types";
   import RoomResult from "@ui/room/RoomResult.svelte";
@@ -26,7 +27,7 @@
   // offline), so the chip stays empty rather than flashing a wrong "0". A
   // loaded 0 renders explicitly as "0 classes" (#342).
   const classCountLabel = $derived(
-    typeof classCount === "number"
+    campusFeatures.classes && typeof classCount === "number"
       ? `${classCount} class${classCount !== 1 ? "es" : ""}`
       : null,
   );

@@ -191,7 +191,9 @@
 
   $effect(() => {
     const trimmed = query;
-    const course = normalizeCourseQuery(trimmed);
+    const course = campusFeatures.classes
+      ? normalizeCourseQuery(trimmed)
+      : null;
     const termId = termStore.activeTermId;
     if (!course) {
       classResults = [];
@@ -480,16 +482,22 @@
         {#if closeMatches.length !== 0}
           You might be looking for these close matches.
         {:else}
-          Check the spelling, try a room code like PS 105, or search classes
-          instead.
+          {#if campusFeatures.classes}
+            Check the spelling, try a room code like PS 105, or search classes
+            instead.
+          {:else}
+            Check the spelling or try a building name.
+          {/if}
         {/if}
       </p>
     </div>
     {#each closeMatches as suggestion (`${suggestion.category}:${suggestion.eventSlug ?? suggestion.trailStopId ?? suggestion.value}`)}
       <Suggestion {...suggestion} />
     {/each}
-    <FinalExamSuggestion onSelect={() => {}} />
-    <SearchQuerySuggestion />
+    {#if campusFeatures.classes}
+      <FinalExamSuggestion onSelect={() => {}} />
+      <SearchQuerySuggestion />
+    {/if}
   {/if}
 </div>
 
