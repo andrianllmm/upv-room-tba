@@ -121,7 +121,8 @@ export const campusFeatures: {
   trail: false,
   /** Neighbouring campuses on the map (UPOU, IRRI). */
   externalCampuses: false,
-  /** Hotlines, dorm curfew, photos and building outlines collected for UPLB. */
+  /** Hotlines, dorm curfew, photos, building outlines and academic calendars
+   * collected for UPLB. */
   localContent: false,
 };
 
