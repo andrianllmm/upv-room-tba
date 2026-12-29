@@ -19,7 +19,7 @@
   import Maximize2 from "@lucide/svelte/icons/maximize-2";
   import X from "@lucide/svelte/icons/x";
   import TriangleAlert from "@lucide/svelte/icons/triangle-alert";
-  import { CAMPUS_CURFEW } from "@constants/campus-curfew";
+  import { DORM_CURFEW_TEXT } from "@constants/campus-curfew";
   import type { DormData } from "@lib/types";
   import {
     getStoredProposalForEntity,
@@ -914,13 +914,13 @@
           </div>
         {/if}
 
-        {#if dorm.isUpManaged && campusFeatures.localContent}
+        {#if dorm.isUpManaged}
           <section class="entity-curfew" aria-labelledby="dorm-curfew-heading">
             <h3 id="dorm-curfew-heading" class="entity-section-heading">
               Curfew &amp; permits
             </h3>
             <p>
-              Curfew is {CAMPUS_CURFEW.hours}. {CAMPUS_CURFEW.latePermit}
+              {DORM_CURFEW_TEXT}
               {#if campusFeatures.wiki}
                 <a href="/wiki/campus-curfew">Read the full policy.</a>
               {/if}

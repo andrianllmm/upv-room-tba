@@ -19,6 +19,15 @@ bun run seed:upv        # fills empty tables only, so a rerun is safe
 - **Food** is limited to entries edited in OpenStreetMap since October 2025. Other places were picked by hand, and some entries are older. An edit doesn't prove a place is still open.
 - **Rooms** cover Tomas Fonacier Hall and three in the College Union Building. The Tomas Fonacier Hall ones come from the CAS Student Council's floor plans ([facebook.com/UPVCASSC](https://www.facebook.com/UPVCASSC)) and the [CAS final exam schedule](https://drive.google.com/file/d/1_cYZYVFVuJMc5yquIZfM3tf84IA22R93/view) for second semester AY 2024-2025. Room numbers follow the schedule where the plans' legends repeat or skip one. Room codes are the schedule's own (R203), with the longer form as the full name, because search doesn't look at room aliases. The College Union Building ones come from the [Teaching and Learning Resource Center](https://tlrc.upv.edu.ph/avr) and the [2026 Citizen's Charter](https://www.upv.edu.ph/wp-content/uploads/2026/10/2026-UP-Visayas-Citizens-charter.pdf).
 
+## Hotlines and dorm rules
+
+| Data | File | Source |
+| --- | --- | --- |
+| UPV Security Service Force | `src/constants/emergency-hotlines.ts` | [2026 Citizen's Charter](https://www.upv.edu.ph/wp-content/uploads/2026/10/2026-UP-Visayas-Citizens-charter.pdf), PDF page 699 |
+| UPV Health Services Unit | same | [UPV telephone directory](https://crs.upv.edu.ph/views/UPV-Telephone%20Directory.pdf), updated October 2015 |
+| Miagao police, fire and DRRMO | same | [Municipality of Miagao](https://www.miagao.gov.ph/services/emergency-contacts/) |
+| Dorm curfew, permits and visiting hours | `src/constants/campus-curfew.ts` | [Basic House Rules and Regulations](https://crs.upv.edu.ph/views/RSU_Basic%20House%20Rules%20and%20Regulations.pdf) |
+
 ## Calendar
 
 Copied by hand from the AY 2026-2027 undergraduate calendar above, released 30 April 2026, and checked against its printed weekdays. It doesn't apply to graduate programs or UPHSI.
