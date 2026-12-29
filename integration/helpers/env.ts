@@ -3,7 +3,7 @@ import { loadEnv } from "../../scripts/load-env";
 /** Shared integration/E2E preview env (see docs/testing.md). */
 loadEnv();
 
-const E2E_PROJECT_REF = "yhzinxlakcewqjaqbbaj";
+const E2E_PROJECT_REF = "ep-damp-feather-brhkt5q4";
 
 export function integrationDatabaseUrl(): string | null {
   const url =
