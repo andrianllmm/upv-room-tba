@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { campusFeatures } from "../../../campus.config";
+  import { campusFeatures, campusTransit } from "../../../campus.config";
   import EntityActionScroll from "./EntityActionScroll.svelte";
   import PlaceSheetTabs from "./PlaceSheetTabs.svelte";
   import EntitySkeleton from "@ui/EntitySkeleton.svelte";
@@ -1052,7 +1052,7 @@
     </section>
   {/if}
 
-  {#if building && hasMapPin && !editing}
+  {#if campusTransit.enabled && building && hasMapPin && !editing}
     <div class="entity-footer">
       <EntityPrintableMapLink
         lat={building.lat ?? 0}

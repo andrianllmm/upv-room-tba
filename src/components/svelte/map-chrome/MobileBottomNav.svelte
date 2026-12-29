@@ -262,6 +262,10 @@
         max(0.5rem, env(safe-area-inset-left, 0px));
     }
 
+    .mobile-bottom-nav--compact {
+      grid-template-columns: minmax(0, 5.5rem) auto minmax(0, 5.5rem);
+    }
+
     .mobile-bottom-nav__item,
     .mobile-bottom-nav :global(.app-menu__trigger) {
       position: relative;

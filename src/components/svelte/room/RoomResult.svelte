@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { campusFeatures } from "../../../campus.config";
+  import { campusFeatures, campusTransit } from "../../../campus.config";
   import EntityActionScroll from "@ui/controls/EntityActionScroll.svelte";
   import EntitySkeleton from "@ui/EntitySkeleton.svelte";
   import { onMount } from "svelte";
@@ -877,7 +877,7 @@
       />
     {/if}
 
-    {#if parentBuilding?.lat && parentBuilding.lon}
+    {#if campusTransit.enabled && parentBuilding?.lat && parentBuilding.lon}
       <div class="entity-footer">
         <EntityPrintableMapLink
           lat={parentBuilding.lat}

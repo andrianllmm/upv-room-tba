@@ -8,11 +8,14 @@ import ContributorsModal from "@ui/modal/ContributorsModal.svelte";
 import MobileBottomNav from "@ui/map-chrome/MobileBottomNav.svelte";
 import FollowPrompt from "@ui/community/FollowPrompt.svelte";
 import EntityPrintableMapLink from "@ui/controls/EntityPrintableMapLink.svelte";
+import RoomDisplay from "@ui/controls/RoomDisplay.svelte";
 import FirstRunTips from "@ui/FirstRunTips.svelte";
 import MapToolsFlyout from "@ui/MapToolsFlyout.svelte";
 import { MAP_REGION_MAX_BOUNDS } from "@constants/map-terrain";
 import { COMMUNITY_LINKS } from "@constants/community-links";
+import { FOLLOW_PROMPT_KEY } from "@lib/social-follow";
 import { mapToolsStore, queryStore, sidebarStore } from "@lib/store.svelte";
+import type { RoomData } from "@lib/types";
 import * as config from "../campus.config";
 import * as upstream from "./uplb-campus.config";
 
@@ -100,6 +103,12 @@ test("place sheets show no empty follow card or transit map link", () => {
   expect(screen.queryByRole("link")).toBeNull();
 });
 
+test("a hidden follow card uses up no views", () => {
+  localStorage.clear();
+  for (let i = 0; i < 4; i++) render(FollowPrompt, { note: "Follow us" });
+  expect(localStorage.getItem(FOLLOW_PROMPT_KEY)).toBeNull();
+});
+
 describe("UPV hides class features", () => {
   const CLASS_WORDS = /planner|final exams|today|class|course/i;
 
@@ -138,5 +147,14 @@ describe("UPV hides class features", () => {
       queryStore.updateQuery({ type: "result", category, value: "CMSC 12" });
       expect(queryStore.category).toBeNull();
     }
+  });
+
+  test("room rows have no class count chip", () => {
+    const { container } = render(RoomDisplay, {
+      room: { code: "CAS 101" } as RoomData,
+      searchInput: "",
+      classCount: 3,
+    });
+    expect(container.querySelector(".class-count")).toBeNull();
   });
 });

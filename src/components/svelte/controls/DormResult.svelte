@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { campusFeatures } from "../../../campus.config";
+  import { campusFeatures, campusTransit } from "../../../campus.config";
   import EntityActionScroll from "./EntityActionScroll.svelte";
   import {
     adminAuthStore,
@@ -953,7 +953,7 @@
         {/if}
       </section>
     {/if}
-    {#if !editing && dorm.lat && dorm.lon}
+    {#if campusTransit.enabled && !editing && dorm.lat && dorm.lon}
       <div class="entity-footer">
         <EntityPrintableMapLink
           lat={dorm.lat}

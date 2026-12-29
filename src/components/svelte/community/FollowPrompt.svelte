@@ -19,7 +19,10 @@
   // back inside a session, and coming back is the thing this must never do.
   // Counting the view here also retires it after the third unanswered showing,
   // so ignoring it is an answer rather than an invitation to ask again.
-  let retired = $state(!countFollowPromptView());
+  // With no account to follow, nothing shows, so no view is counted.
+  let retired = $state(
+    !(FACEBOOK_URL || INSTAGRAM_URL) || !countFollowPromptView(),
+  );
 
   function retire(outcome: "dismissed" | "followed") {
     retired = true;
@@ -27,7 +30,7 @@
   }
 </script>
 
-{#if !retired && (FACEBOOK_URL || INSTAGRAM_URL)}
+{#if !retired}
   <aside class="follow-prompt" aria-label="Follow UPLB Tools">
     <div class="follow-prompt__body">
       <FollowUpdates {note} onfollow={() => retire("followed")} />

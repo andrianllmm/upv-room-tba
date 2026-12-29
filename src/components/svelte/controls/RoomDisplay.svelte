@@ -27,7 +27,7 @@
   // offline), so the chip stays empty rather than flashing a wrong "0". A
   // loaded 0 renders explicitly as "0 classes" (#342).
   const classCountLabel = $derived(
-    campusFeatures.classes && typeof classCount === "number"
+    typeof classCount === "number"
       ? `${classCount} class${classCount !== 1 ? "es" : ""}`
       : null,
   );
@@ -68,9 +68,11 @@
     {#if room.floor != null}
       <span class="floor-badge">Floor {room.floor}</span>
     {/if}
+    {#if campusFeatures.classes}
     <div class="class-count">
       {#if classCountLabel}{classCountLabel}{/if}
     </div>
+    {/if}
   </div>
 </button>
 
