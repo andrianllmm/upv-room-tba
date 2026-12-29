@@ -6,6 +6,8 @@ import AppMenu from "@ui/status-bar/AppMenu.svelte";
 import FeedbackPanel from "@ui/modal/FeedbackPanel.svelte";
 import ContributorsModal from "@ui/modal/ContributorsModal.svelte";
 import MobileBottomNav from "@ui/map-chrome/MobileBottomNav.svelte";
+import FollowPrompt from "@ui/community/FollowPrompt.svelte";
+import EntityPrintableMapLink from "@ui/controls/EntityPrintableMapLink.svelte";
 import FirstRunTips from "@ui/FirstRunTips.svelte";
 import MapToolsFlyout from "@ui/MapToolsFlyout.svelte";
 import { MAP_REGION_MAX_BOUNDS } from "@constants/map-terrain";
@@ -89,6 +91,13 @@ describe("UPV screens link to nothing of UPLB Tools", () => {
     expect(within(sheet).getByRole("switch", { name: "3D" })).toBeVisible();
     expect(screen.queryByRole("switch", { name: /trail|jeepney/i })).toBeNull();
   });
+});
+
+test("place sheets show no empty follow card or transit map link", () => {
+  render(FollowPrompt, { note: "Follow us" });
+  render(EntityPrintableMapLink, { lat: 10.64, lon: 122.23, name: "CAS" });
+  expect(screen.queryByRole("complementary")).toBeNull();
+  expect(screen.queryByRole("link")).toBeNull();
 });
 
 describe("UPV hides class features", () => {

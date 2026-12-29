@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { FACEBOOK_URL, INSTAGRAM_URL } from "@constants/community-links";
   import X from "@lucide/svelte/icons/x";
   import IconButton from "@ui/IconButton.svelte";
   import {
@@ -26,7 +27,7 @@
   }
 </script>
 
-{#if !retired}
+{#if !retired && (FACEBOOK_URL || INSTAGRAM_URL)}
   <aside class="follow-prompt" aria-label="Follow UPLB Tools">
     <div class="follow-prompt__body">
       <FollowUpdates {note} onfollow={() => retire("followed")} />

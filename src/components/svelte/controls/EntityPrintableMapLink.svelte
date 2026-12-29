@@ -1,6 +1,7 @@
 <script lang="ts">
   import Printer from "@lucide/svelte/icons/printer";
   import MapChromeActionLink from "@ui/map-chrome/MapChromeActionLink.svelte";
+  import { campusTransit } from "../../../campus.config";
   import { getTransitMapPath } from "@lib/route-links";
 
   type Props = {
@@ -27,7 +28,9 @@
   const href = $derived(getTransitMapPath({ lat, lon, name }));
 </script>
 
-{#if inline}
+{#if !campusTransit.enabled}
+  <!-- No routes to print. -->
+{:else if inline}
   <a class="entity-printable-link" {href} aria-label={ariaLabel}>
     <Printer size={16} aria-hidden="true" />
     Print transit map
