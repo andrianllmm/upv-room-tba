@@ -115,7 +115,8 @@ export const campusTestFixtures = {
   dormLon: 122.2298,
 } as const;
 
-/** Leave a link blank to hide it everywhere. */
+/** Leave a link blank to hide it everywhere, except githubUrl: the privacy and
+ * terms pages need it as their contact link. */
 export const campusCommunity = {
   orgUrl: "",
   gradesimUrl: "",

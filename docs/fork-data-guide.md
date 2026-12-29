@@ -43,6 +43,10 @@ export const campusMap = {
 };
 ```
 
+In the same file, set `campusFeatures.classes` to `true` to show the sample
+class schedules. Before deploying with it on, also remove the matching
+redirects from `vercel.json`.
+
 Then verify:
 
 ```sh
