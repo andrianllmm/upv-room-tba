@@ -14,6 +14,7 @@
  * script never saw that building, and the viewer falls back to Overpass.
  */
 import manifest from "@constants/building-footprints.json";
+import upvManifest from "@constants/upv-building-footprints.json";
 import { campusFeatures } from "../campus.config";
 import { isFootprint, type OsmBuildingFootprint } from "./overpass";
 
@@ -28,7 +29,9 @@ export type BuildingFootprintsManifest = Record<
  */
 export function bundledFootprint(
   buildingName: string,
-  source: Record<string, unknown> = campusFeatures.localContent ? manifest : {},
+  source: Record<string, unknown> = campusFeatures.localContent
+    ? manifest
+    : upvManifest,
 ): OsmBuildingFootprint | null | undefined {
   if (!Object.hasOwn(source, buildingName)) return undefined;
   const entry = source[buildingName];
