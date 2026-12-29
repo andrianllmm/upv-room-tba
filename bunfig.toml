@@ -1,3 +1,4 @@
 [test]
+preload = ["./src/test/setup-unit.ts"]
 # Svelte 5 stores and component tests run in Vitest, not bun test.
 pathIgnorePatterns = ["**/*.store.test.ts", "**/*.component.test.ts"]
