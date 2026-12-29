@@ -1,0 +1,917 @@
+{
+  "_source": "Names, positions and hours: © OpenStreetMap contributors, ODbL 1.0, read 2026-12-29. Terms: UPV AY 2026-2027 undergraduate calendar. See docs/upv-data.md.",
+  "terms": [
+    {
+      "id": 20261,
+      "label": "First Semester 2026-2027",
+      "schoolYear": "2026-2027",
+      "semester": "1",
+      "startsOn": "2026-08-17",
+      "endsOn": "2026-12-17",
+      "isDefault": false,
+      "sortOrder": 1
+    },
+    {
+      "id": 20262,
+      "label": "Second Semester 2026-2027",
+      "schoolYear": "2026-2027",
+      "semester": "2",
+      "startsOn": "2027-01-18",
+      "endsOn": "2027-05-24",
+      "isDefault": true,
+      "sortOrder": 2
+    },
+    {
+      "id": 20263,
+      "label": "Midyear 2027",
+      "schoolYear": "2026-2027",
+      "semester": "midyear",
+      "startsOn": "2027-06-04",
+      "endsOn": "2027-07-12",
+      "isDefault": false,
+      "sortOrder": 3
+    }
+  ],
+  "buildings": [
+    {
+      "name": "New Administration Building",
+      "type": "admin",
+      "lat": 10.642068,
+      "lon": 122.230826,
+      "aliases": ["Admin Building", "UPV Administration Building"],
+      "osm": "https://www.openstreetmap.org/way/185574441"
+    },
+    {
+      "name": "Villadolid Hall",
+      "type": "non-admin",
+      "lat": 10.640754,
+      "lon": 122.229953,
+      "aliases": ["Old Admin Building"],
+      "osm": "https://www.openstreetmap.org/way/185574452"
+    },
+    {
+      "name": "Tomas Fonacier Hall",
+      "type": "non-admin",
+      "lat": 10.640838,
+      "lon": 122.227524,
+      "aliases": ["CAS", "CAS Building", "College of Arts and Sciences"],
+      "osm": "https://www.openstreetmap.org/way/185574447"
+    },
+    {
+      "name": "Umali Hall",
+      "type": "non-admin",
+      "lat": 10.639374,
+      "lon": 122.230736,
+      "aliases": [
+        "CFOS",
+        "CFOS Faculty Center",
+        "College of Fisheries and Ocean Sciences"
+      ],
+      "osm": "https://www.openstreetmap.org/way/185574448"
+    },
+    {
+      "name": "Pidlaoan Hall",
+      "type": "non-admin",
+      "lat": 10.639406,
+      "lon": 122.229878,
+      "aliases": ["CFOS AV Hall"],
+      "osm": "https://www.openstreetmap.org/way/185574446"
+    },
+    {
+      "name": "College of Management Building",
+      "type": "non-admin",
+      "lat": 10.641467,
+      "lon": 122.232162,
+      "aliases": ["CM", "College of Management"],
+      "osm": "https://www.openstreetmap.org/way/1357530755"
+    },
+    {
+      "name": "College of Management Building (Old SoTech)",
+      "type": "non-admin",
+      "lat": 10.641744,
+      "lon": 122.232128,
+      "aliases": ["Old SoTech"],
+      "osm": "https://www.openstreetmap.org/way/793835685"
+    },
+    {
+      "name": "New SoTech Building",
+      "type": "non-admin",
+      "lat": 10.641394,
+      "lon": 122.223333,
+      "aliases": ["SoTech", "School of Technology"],
+      "osm": "https://www.openstreetmap.org/way/793835696"
+    },
+    {
+      "name": "Old Library Building",
+      "type": "non-admin",
+      "lat": 10.640639,
+      "lon": 122.229108,
+      "aliases": ["Old Library"],
+      "osm": "https://www.openstreetmap.org/way/185574454"
+    },
+    {
+      "name": "UPV Main Library",
+      "type": "non-admin",
+      "lat": 10.643038,
+      "lon": 122.224618,
+      "aliases": ["Main Library", "University Library", "New Library"],
+      "osm": "https://www.openstreetmap.org/way/1100746659"
+    },
+    {
+      "name": "College Union Building",
+      "type": "non-admin",
+      "lat": 10.640222,
+      "lon": 122.228345,
+      "aliases": ["CUB"],
+      "osm": "https://www.openstreetmap.org/way/1357530763"
+    },
+    {
+      "name": "Regional Research Center",
+      "type": "non-admin",
+      "lat": 10.644013,
+      "lon": 122.223863,
+      "aliases": ["RRC"],
+      "osm": "https://www.openstreetmap.org/way/793835697"
+    },
+    {
+      "name": "Anatomy Laboratory",
+      "type": "non-admin",
+      "lat": 10.641596,
+      "lon": 122.227212,
+      "osm": "https://www.openstreetmap.org/way/298469200"
+    },
+    {
+      "name": "CAS Student Council Office",
+      "type": "non-admin",
+      "lat": 10.641458,
+      "lon": 122.227533,
+      "aliases": ["CAS SC"],
+      "osm": "https://www.openstreetmap.org/way/298469201"
+    },
+    {
+      "name": "Health Services Unit",
+      "type": "admin",
+      "lat": 10.645778,
+      "lon": 122.23017,
+      "aliases": ["HSU", "Infirmary", "University Health Service"],
+      "osm": "https://www.openstreetmap.org/relation/8278022"
+    },
+    {
+      "name": "Security Service Force Office",
+      "type": "admin",
+      "lat": 10.644771,
+      "lon": 122.231135,
+      "aliases": ["SSF"],
+      "osm": "https://www.openstreetmap.org/way/586206577"
+    },
+    {
+      "name": "UPV Command Center",
+      "type": "admin",
+      "lat": 10.645056,
+      "lon": 122.23107,
+      "aliases": ["Command Center"],
+      "osm": "https://www.openstreetmap.org/way/1527781334"
+    },
+    {
+      "name": "Reforestation Program Building",
+      "type": "admin",
+      "lat": 10.64215,
+      "lon": 122.231893,
+      "aliases": ["SDRP Office"],
+      "osm": "https://www.openstreetmap.org/way/1100744844"
+    },
+    {
+      "name": "Multi-Purpose Building",
+      "type": "non-admin",
+      "lat": 10.638983,
+      "lon": 122.227465,
+      "osm": "https://www.openstreetmap.org/way/298300121"
+    },
+    {
+      "name": "Bowling Alley Building",
+      "type": "non-admin",
+      "lat": 10.640126,
+      "lon": 122.22812,
+      "aliases": ["Bowling Alley"],
+      "osm": "https://www.openstreetmap.org/way/586195411"
+    },
+    {
+      "name": "UP Visayas Covered Court",
+      "type": "non-admin",
+      "lat": 10.650981,
+      "lon": 122.227074,
+      "aliases": ["Covered Court"],
+      "osm": "https://www.openstreetmap.org/way/793835690"
+    },
+    {
+      "name": "Common Dining Hall",
+      "type": "non-admin",
+      "lat": 10.649117,
+      "lon": 122.22653,
+      "aliases": ["Dining Hall"],
+      "osm": "https://www.openstreetmap.org/way/551578518"
+    },
+    {
+      "name": "Balay-Balay Child Minding Center",
+      "type": "non-admin",
+      "lat": 10.648111,
+      "lon": 122.228312,
+      "aliases": ["Child Minding Center"],
+      "osm": "https://www.openstreetmap.org/way/793835683"
+    },
+    {
+      "name": "Fisheries Technology Business Incubator Building",
+      "type": "non-admin",
+      "lat": 10.638762,
+      "lon": 122.226203,
+      "aliases": ["Fisheries TBI"],
+      "osm": "https://www.openstreetmap.org/way/1357530765"
+    },
+    {
+      "name": "CFOS Pilot Plant",
+      "type": "non-admin",
+      "lat": 10.638667,
+      "lon": 122.230313,
+      "aliases": ["Pilot Plant"],
+      "osm": "https://www.openstreetmap.org/way/586189928"
+    },
+    {
+      "name": "Hatchery",
+      "type": "non-admin",
+      "lat": 10.638945,
+      "lon": 122.226967,
+      "osm": "https://www.openstreetmap.org/way/298300122"
+    },
+    {
+      "name": "Green Mussel Hatchery Project & Algae Culture",
+      "type": "non-admin",
+      "lat": 10.63909,
+      "lon": 122.225751,
+      "aliases": ["Green Mussel Hatchery"],
+      "osm": "https://www.openstreetmap.org/way/1357530762"
+    },
+    {
+      "name": "CFOS Wet Laboratories Building 1",
+      "type": "non-admin",
+      "lat": 10.638781,
+      "lon": 122.228241,
+      "aliases": ["Wet Lab 1"],
+      "osm": "https://www.openstreetmap.org/way/298129433"
+    },
+    {
+      "name": "CFOS Wet Laboratories Building 2",
+      "type": "non-admin",
+      "lat": 10.638815,
+      "lon": 122.228818,
+      "aliases": ["Wet Lab 2"],
+      "osm": "https://www.openstreetmap.org/way/298129434"
+    },
+    {
+      "name": "CFOS Wet Laboratories Building 3",
+      "type": "non-admin",
+      "lat": 10.638778,
+      "lon": 122.229626,
+      "aliases": ["Wet Lab 3"],
+      "osm": "https://www.openstreetmap.org/way/185574439"
+    },
+    {
+      "name": "CFOS Wet Laboratories Building 4",
+      "type": "non-admin",
+      "lat": 10.638551,
+      "lon": 122.229381,
+      "aliases": ["Wet Lab 4"],
+      "osm": "https://www.openstreetmap.org/way/586189930"
+    },
+    {
+      "name": "CFOS Wet Laboratories Building 5",
+      "type": "non-admin",
+      "lat": 10.638514,
+      "lon": 122.229854,
+      "aliases": ["Wet Lab 5"],
+      "osm": "https://www.openstreetmap.org/way/586189929"
+    }
+  ],
+  "dorms": [
+    {
+      "name": "Balay Apitong",
+      "isUpManaged": true,
+      "lat": 10.648616,
+      "lon": 122.226514,
+      "osm": "https://www.openstreetmap.org/relation/14698562"
+    },
+    {
+      "name": "Balay Gumamela",
+      "isUpManaged": true,
+      "lat": 10.649284,
+      "lon": 122.227046,
+      "osm": "https://www.openstreetmap.org/relation/14698561"
+    },
+    {
+      "name": "Balay Kanlaon",
+      "isUpManaged": true,
+      "lat": 10.649856,
+      "lon": 122.227031,
+      "osm": "https://www.openstreetmap.org/relation/14698560"
+    },
+    {
+      "name": "Balay Lampirong",
+      "isUpManaged": true,
+      "lat": 10.648704,
+      "lon": 122.227041,
+      "osm": "https://www.openstreetmap.org/relation/14698563"
+    },
+    {
+      "name": "Balay Madyaas",
+      "isUpManaged": true,
+      "lat": 10.64986,
+      "lon": 122.226509,
+      "osm": "https://www.openstreetmap.org/relation/14698559"
+    },
+    {
+      "name": "Balay Miagos",
+      "isUpManaged": true,
+      "lat": 10.649834,
+      "lon": 122.227768,
+      "osm": "https://www.openstreetmap.org/way/793835684"
+    },
+    {
+      "name": "International Dormitory",
+      "isUpManaged": true,
+      "lat": 10.649363,
+      "lon": 122.227763,
+      "osm": "https://www.openstreetmap.org/way/1136611550"
+    },
+    {
+      "name": "First Estate Dormitory",
+      "isUpManaged": false,
+      "lat": 10.651132,
+      "lon": 122.228148,
+      "osm": "https://www.openstreetmap.org/way/1136611552"
+    },
+    {
+      "name": "St. Mike's Dormitory",
+      "isUpManaged": false,
+      "lat": 10.650463,
+      "lon": 122.228159,
+      "osm": "https://www.openstreetmap.org/way/1136611553"
+    },
+    {
+      "name": "Marg's Boarding House",
+      "isUpManaged": false,
+      "lat": 10.638697,
+      "lon": 122.232964,
+      "osm": "https://www.openstreetmap.org/way/298738982"
+    }
+  ],
+  "places": [
+    {
+      "name": "AK Sisig Resto",
+      "category": "food",
+      "lat": 10.640354,
+      "lon": 122.231967,
+      "osm": "https://www.openstreetmap.org/way/1445348168"
+    },
+    {
+      "name": "Andok's",
+      "category": "food",
+      "lat": 10.641303,
+      "lon": 122.2345,
+      "osm": "https://www.openstreetmap.org/way/298338872"
+    },
+    {
+      "name": "Bayani Cafe and Resto Bar",
+      "category": "food",
+      "lat": 10.651658,
+      "lon": 122.228055,
+      "osm": "https://www.openstreetmap.org/node/13261397584"
+    },
+    {
+      "name": "Beans & Bubbles",
+      "category": "food",
+      "lat": 10.647175,
+      "lon": 122.232845,
+      "osm": "https://www.openstreetmap.org/node/13301710616"
+    },
+    {
+      "name": "Bentoy's Street",
+      "category": "food",
+      "lat": 10.640004,
+      "lon": 122.231912,
+      "osm": "https://www.openstreetmap.org/way/298301648"
+    },
+    {
+      "name": "Blandina's Bar and Grill",
+      "category": "food",
+      "lat": 10.643096,
+      "lon": 122.235239,
+      "osm": "https://www.openstreetmap.org/way/298261878"
+    },
+    {
+      "name": "Boba Bay",
+      "category": "food",
+      "lat": 10.638026,
+      "lon": 122.236019,
+      "osm": "https://www.openstreetmap.org/node/13261397567"
+    },
+    {
+      "name": "Bread and Butter",
+      "category": "food",
+      "lat": 10.64133,
+      "lon": 122.237353,
+      "osm": "https://www.openstreetmap.org/node/3022629134"
+    },
+    {
+      "name": "Chooks to Go",
+      "category": "food",
+      "lat": 10.641298,
+      "lon": 122.234586,
+      "osm": "https://www.openstreetmap.org/node/13260933793"
+    },
+    {
+      "name": "CLS by Superfood",
+      "category": "food",
+      "lat": 10.649411,
+      "lon": 122.228224,
+      "osm": "https://www.openstreetmap.org/node/13260933797"
+    },
+    {
+      "name": "Cluck Sarap",
+      "category": "food",
+      "lat": 10.641301,
+      "lon": 122.234639,
+      "osm": "https://www.openstreetmap.org/node/13260933794"
+    },
+    {
+      "name": "Dear Ella Cafe",
+      "category": "food",
+      "lat": 10.651553,
+      "lon": 122.228541,
+      "osm": "https://www.openstreetmap.org/node/13261397585"
+    },
+    {
+      "name": "DK's Desserts and Pastries",
+      "category": "food",
+      "lat": 10.650398,
+      "lon": 122.230747,
+      "osm": "https://www.openstreetmap.org/way/930202139"
+    },
+    {
+      "name": "Duag Cafe",
+      "category": "food",
+      "lat": 10.649803,
+      "lon": 122.235345,
+      "osm": "https://www.openstreetmap.org/node/13301710618"
+    },
+    {
+      "name": "Elaida's Fastfood Store",
+      "category": "food",
+      "lat": 10.642121,
+      "lon": 122.236332,
+      "osm": "https://www.openstreetmap.org/node/3021993473"
+    },
+    {
+      "name": "Heaven's Bliss Resto",
+      "category": "food",
+      "lat": 10.649008,
+      "lon": 122.228352,
+      "osm": "https://www.openstreetmap.org/node/13260933795"
+    },
+    {
+      "name": "Hello Burger",
+      "category": "food",
+      "lat": 10.643637,
+      "lon": 122.234927,
+      "osm": "https://www.openstreetmap.org/way/1445402794"
+    },
+    {
+      "name": "Honeybin Food Shop",
+      "category": "food",
+      "lat": 10.642468,
+      "lon": 122.236512,
+      "osm": "https://www.openstreetmap.org/node/13261423466"
+    },
+    {
+      "name": "K-feels",
+      "category": "food",
+      "lat": 10.640471,
+      "lon": 122.2319,
+      "osm": "https://www.openstreetmap.org/way/1445348166"
+    },
+    {
+      "name": "Kandingan sa Tacas",
+      "category": "food",
+      "lat": 10.642691,
+      "lon": 122.234602,
+      "osm": "https://www.openstreetmap.org/node/3033946248"
+    },
+    {
+      "name": "Keni na Ka",
+      "category": "food",
+      "lat": 10.639474,
+      "lon": 122.236177,
+      "osm": "https://www.openstreetmap.org/way/1445402789"
+    },
+    {
+      "name": "Kuikku Cafe",
+      "category": "food",
+      "lat": 10.637621,
+      "lon": 122.237442,
+      "osm": "https://www.openstreetmap.org/way/1445402793"
+    },
+    {
+      "name": "Manoking",
+      "category": "food",
+      "lat": 10.643091,
+      "lon": 122.234845,
+      "osm": "https://www.openstreetmap.org/way/298338856"
+    },
+    {
+      "name": "Manolette",
+      "category": "food",
+      "lat": 10.642322,
+      "lon": 122.236197,
+      "osm": "https://www.openstreetmap.org/node/13261423467"
+    },
+    {
+      "name": "Melba Drink & Dine",
+      "category": "food",
+      "lat": 10.637683,
+      "lon": 122.237337,
+      "osm": "https://www.openstreetmap.org/way/1445402792"
+    },
+    {
+      "name": "Miagao Bistro",
+      "category": "food",
+      "lat": 10.641733,
+      "lon": 122.236645,
+      "osm": "https://www.openstreetmap.org/node/3021911420"
+    },
+    {
+      "name": "Mister Donut",
+      "category": "food",
+      "lat": 10.64097,
+      "lon": 122.237293,
+      "osm": "https://www.openstreetmap.org/node/3022824764"
+    },
+    {
+      "name": "Misuta Gyoza",
+      "category": "food",
+      "lat": 10.640547,
+      "lon": 122.231822,
+      "osm": "https://www.openstreetmap.org/way/298301645"
+    },
+    {
+      "name": "Piging Restobar",
+      "category": "food",
+      "lat": 10.640048,
+      "lon": 122.232104,
+      "osm": "https://www.openstreetmap.org/way/1527781330"
+    },
+    {
+      "name": "Pizza Flavors Cuisine",
+      "category": "food",
+      "lat": 10.639837,
+      "lon": 122.237385,
+      "osm": "https://www.openstreetmap.org/way/1445402790"
+    },
+    {
+      "name": "Pizza Uno",
+      "category": "food",
+      "lat": 10.640578,
+      "lon": 122.235586,
+      "osm": "https://www.openstreetmap.org/way/298128516"
+    },
+    {
+      "name": "Pizzaro",
+      "category": "food",
+      "lat": 10.642487,
+      "lon": 122.236478,
+      "osm": "https://www.openstreetmap.org/node/13261423465"
+    },
+    {
+      "name": "Red Table",
+      "category": "food",
+      "lat": 10.644173,
+      "lon": 122.234301,
+      "osm": "https://www.openstreetmap.org/node/13261423470"
+    },
+    {
+      "name": "Sam Corbie'z",
+      "category": "food",
+      "lat": 10.642315,
+      "lon": 122.236202,
+      "osm": "https://www.openstreetmap.org/node/13261423468"
+    },
+    {
+      "name": "Sari-Sari Breadstore",
+      "category": "food",
+      "lat": 10.641101,
+      "lon": 122.235118,
+      "hours": "24/7",
+      "osm": "https://www.openstreetmap.org/way/298128514"
+    },
+    {
+      "name": "Seabon's Haus",
+      "category": "food",
+      "lat": 10.6382,
+      "lon": 122.235537,
+      "osm": "https://www.openstreetmap.org/way/289337983"
+    },
+    {
+      "name": "Seven Eleven Eatery",
+      "category": "food",
+      "lat": 10.640649,
+      "lon": 122.236647,
+      "osm": "https://www.openstreetmap.org/node/3022629171"
+    },
+    {
+      "name": "Shawarmalicious",
+      "category": "food",
+      "lat": 10.642659,
+      "lon": 122.234601,
+      "osm": "https://www.openstreetmap.org/node/13301710615"
+    },
+    {
+      "name": "Sulu Garden Restaurant",
+      "category": "food",
+      "lat": 10.640753,
+      "lon": 122.233022,
+      "hours": "08:00-21:00",
+      "osm": "https://www.openstreetmap.org/way/298128515"
+    },
+    {
+      "name": "Ted's Lapaz Batchoy",
+      "category": "food",
+      "lat": 10.640861,
+      "lon": 122.236903,
+      "osm": "https://www.openstreetmap.org/node/3022629135"
+    },
+    {
+      "name": "The Box Coffee",
+      "category": "food",
+      "lat": 10.640256,
+      "lon": 122.232011,
+      "osm": "https://www.openstreetmap.org/way/1445348169"
+    },
+    {
+      "name": "The Sushi Box Miagao",
+      "category": "food",
+      "lat": 10.647093,
+      "lon": 122.232946,
+      "osm": "https://www.openstreetmap.org/node/13301710617"
+    },
+    {
+      "name": "Tito Cafe 40",
+      "category": "food",
+      "lat": 10.644171,
+      "lon": 122.234348,
+      "osm": "https://www.openstreetmap.org/node/13261423471"
+    },
+    {
+      "name": "U Frappe House",
+      "category": "food",
+      "lat": 10.64042,
+      "lon": 122.231928,
+      "osm": "https://www.openstreetmap.org/way/1445348167"
+    },
+    {
+      "name": "Vince Tapsi",
+      "category": "food",
+      "lat": 10.638109,
+      "lon": 122.23591,
+      "osm": "https://www.openstreetmap.org/way/1445402791"
+    },
+    {
+      "name": "VM Resto",
+      "category": "food",
+      "lat": 10.639683,
+      "lon": 122.232849,
+      "osm": "https://www.openstreetmap.org/way/1445358286"
+    },
+    {
+      "name": "Miagao Municipal Fire Station",
+      "category": "government",
+      "lat": 10.640859,
+      "lon": 122.234924,
+      "osm": "https://www.openstreetmap.org/way/298340135"
+    },
+    {
+      "name": "Miagao Municipal Hall",
+      "category": "government",
+      "lat": 10.640778,
+      "lon": 122.235051,
+      "osm": "https://www.openstreetmap.org/way/187763968"
+    },
+    {
+      "name": "Miagao Municipal Police Office",
+      "category": "government",
+      "lat": 10.640787,
+      "lon": 122.234807,
+      "osm": "https://www.openstreetmap.org/way/298340136"
+    },
+    {
+      "name": "CAS Garden",
+      "category": "landmark",
+      "lat": 10.640849,
+      "lon": 122.227336,
+      "osm": "https://www.openstreetmap.org/way/298469203"
+    },
+    {
+      "name": "CAS Park",
+      "category": "landmark",
+      "lat": 10.64132,
+      "lon": 122.227558,
+      "osm": "https://www.openstreetmap.org/way/298469202"
+    },
+    {
+      "name": "Chancellor's Park",
+      "category": "landmark",
+      "lat": 10.641487,
+      "lon": 122.23105,
+      "osm": "https://www.openstreetmap.org/way/298308669"
+    },
+    {
+      "name": "Diwata ng Dagat",
+      "category": "landmark",
+      "lat": 10.6404,
+      "lon": 122.229889,
+      "osm": "https://www.openstreetmap.org/node/3022140717"
+    },
+    {
+      "name": "Diwata Shore",
+      "category": "landmark",
+      "lat": 10.639143,
+      "lon": 122.223877,
+      "osm": "https://www.openstreetmap.org/relation/20947706"
+    },
+    {
+      "name": "Miag-ao Park",
+      "category": "landmark",
+      "lat": 10.641298,
+      "lon": 122.235829,
+      "osm": "https://www.openstreetmap.org/way/187763990"
+    },
+    {
+      "name": "Bacauan Barangay Health Station",
+      "category": "service",
+      "lat": 10.640305,
+      "lon": 122.215784,
+      "osm": "https://www.openstreetmap.org/way/1471568814"
+    },
+    {
+      "name": "Card Bank Incorporated",
+      "category": "service",
+      "lat": 10.641506,
+      "lon": 122.234889,
+      "osm": "https://www.openstreetmap.org/way/298128581"
+    },
+    {
+      "name": "Farmacia Naldoza",
+      "category": "service",
+      "lat": 10.642461,
+      "lon": 122.236091,
+      "osm": "https://www.openstreetmap.org/node/13261423469"
+    },
+    {
+      "name": "Hollywood Laundry",
+      "category": "service",
+      "lat": 10.649181,
+      "lon": 122.228369,
+      "osm": "https://www.openstreetmap.org/node/13260933796"
+    },
+    {
+      "name": "King Lee Pharmacy",
+      "category": "service",
+      "lat": 10.640562,
+      "lon": 122.235437,
+      "osm": "https://www.openstreetmap.org/node/3022800133"
+    },
+    {
+      "name": "Las Hijas Study Lounge & Coworking Space",
+      "category": "service",
+      "lat": 10.641144,
+      "lon": 122.234864,
+      "osm": "https://www.openstreetmap.org/node/13260933792"
+    },
+    {
+      "name": "LBC Express",
+      "category": "service",
+      "lat": 10.642207,
+      "lon": 122.236273,
+      "hours": "Mo-Fr 09:00-18:00",
+      "osm": "https://www.openstreetmap.org/node/13371241650"
+    },
+    {
+      "name": "Mercury Drug",
+      "category": "service",
+      "lat": 10.641063,
+      "lon": 122.23435,
+      "osm": "https://www.openstreetmap.org/way/298340129"
+    },
+    {
+      "name": "Miag-ao Pasalubong Center",
+      "category": "service",
+      "lat": 10.641813,
+      "lon": 122.236206,
+      "osm": "https://www.openstreetmap.org/node/10814033562"
+    },
+    {
+      "name": "Miag-ao Post Office",
+      "category": "service",
+      "lat": 10.641612,
+      "lon": 122.236436,
+      "osm": "https://www.openstreetmap.org/node/3022662527"
+    },
+    {
+      "name": "Miagao Health Center",
+      "category": "service",
+      "lat": 10.640501,
+      "lon": 122.235105,
+      "osm": "https://www.openstreetmap.org/way/298135417"
+    },
+    {
+      "name": "Miagao Public Market",
+      "category": "service",
+      "lat": 10.640589,
+      "lon": 122.237468,
+      "osm": "https://www.openstreetmap.org/way/298125860"
+    },
+    {
+      "name": "Mr. Labada Dry Cleaning Station",
+      "category": "service",
+      "lat": 10.641292,
+      "lon": 122.2347,
+      "osm": "https://www.openstreetmap.org/node/3022548957"
+    },
+    {
+      "name": "Philippine Genome Center Visayas",
+      "category": "service",
+      "lat": 10.643947,
+      "lon": 122.223979,
+      "osm": "https://www.openstreetmap.org/node/10595458123"
+    },
+    {
+      "name": "PNB",
+      "category": "service",
+      "lat": 10.64282,
+      "lon": 122.235699,
+      "osm": "https://www.openstreetmap.org/way/298126142"
+    },
+    {
+      "name": "Rural Bank of Miagao",
+      "category": "service",
+      "lat": 10.642718,
+      "lon": 122.236002,
+      "osm": "https://www.openstreetmap.org/way/298126140"
+    },
+    {
+      "name": "The Generics Pharmacy",
+      "category": "service",
+      "lat": 10.641263,
+      "lon": 122.23748,
+      "osm": "https://www.openstreetmap.org/node/3021911418"
+    },
+    {
+      "name": "Tony's Fitness",
+      "category": "service",
+      "lat": 10.640151,
+      "lon": 122.232057,
+      "osm": "https://www.openstreetmap.org/way/1527781329"
+    },
+    {
+      "name": "UPV Freshwater Aquaculture Center",
+      "category": "service",
+      "lat": 10.655515,
+      "lon": 122.224129,
+      "osm": "https://www.openstreetmap.org/way/1136611554"
+    },
+    {
+      "name": "UPVEC Consumer Cooperative",
+      "category": "service",
+      "lat": 10.640132,
+      "lon": 122.228335,
+      "osm": "https://www.openstreetmap.org/node/4728781196"
+    },
+    {
+      "name": "Miag-ao Church",
+      "category": "tourist-spot",
+      "lat": 10.641897,
+      "lon": 122.235395,
+      "osm": "https://www.openstreetmap.org/way/186076787"
+    },
+    {
+      "name": "UPV Museum of Natural Sciences",
+      "category": "tourist-spot",
+      "lat": 10.640488,
+      "lon": 122.228911,
+      "osm": "https://www.openstreetmap.org/node/3022272248"
+    },
+    {
+      "name": "UPV CUB Tricycle Area",
+      "category": "transport",
+      "lat": 10.640172,
+      "lon": 122.228859,
+      "osm": "https://www.openstreetmap.org/way/1527781331"
+    }
+  ]
+}
