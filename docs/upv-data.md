@@ -9,14 +9,14 @@ bun run seed:upv        # fills empty tables only, so a rerun is safe
 
 | File | Contents | Source |
 | --- | --- | --- |
-| `data/upv-campus/campus.json` | Buildings, dorms, places, terms | OpenStreetMap, read 2026-12-29. Each entry links to its map object |
+| `data/upv-campus/campus.json` | Buildings, dorms, places, rooms, terms | OpenStreetMap, read 2026-12-29, with a link per entry. Rooms and terms: see below |
 | `src/constants/upv-building-footprints.json` | Outlines for the 3D view | OpenStreetMap |
 | `src/generated/upv-walk-graph.json` | Walking paths | OpenStreetMap, through osmnx |
 
 - **License:** this data stays under the [ODbL](https://www.openstreetmap.org/copyright), not CC BY 4.0. Fix a wrong name or position in OpenStreetMap too.
 - **Terms** run from the first class day to the last final exam in the [AY 2026-2027 undergraduate calendar](https://our.upv.edu.ph/images/academic-calendar/academic_calendar_26_27-undergraduate.pdf).
 - **Food** is limited to entries edited in OpenStreetMap since October 2025. Other places were picked by hand, and some entries are older. An edit doesn't prove a place is still open.
-- **Rooms** need a campus survey. No public list was found.
+- **Rooms** cover Tomas Fonacier Hall and three in the College Union Building. The Tomas Fonacier Hall ones come from the CAS Student Council's floor plans ([facebook.com/UPVCASSC](https://www.facebook.com/UPVCASSC)) and the [CAS final exam schedule](https://drive.google.com/file/d/1_cYZYVFVuJMc5yquIZfM3tf84IA22R93/view) for second semester AY 2024-2025. Room numbers follow the schedule where the plans' legends repeat or skip one. Room codes are the schedule's own (R203), with the longer form as the full name, because search doesn't look at room aliases. The College Union Building ones come from the [Teaching and Learning Resource Center](https://tlrc.upv.edu.ph/avr) and the [2026 Citizen's Charter](https://www.upv.edu.ph/wp-content/uploads/2026/10/2026-UP-Visayas-Citizens-charter.pdf).
 
 ## Rebuild the walking paths
 
@@ -36,3 +36,9 @@ bun scripts/build-walk-graph.ts miagao.graphml src/generated/upv-walk-graph.json
 - **Balay Iskolar:** left out. It is in OpenStreetMap, but not in UPV's list of dorms.
 - **Aliases** such as RRC, HSU, SSF and Wet Lab 1 are marked unverified.
 - **Unnamed buildings:** many outlines on campus have no name in OpenStreetMap.
+- **Room 201 and the audio-visual rooms:** the plans show an "AVR CAS" on the second floor and a "CAS AVR" in the basement, but no Room 201 or 206. The schedule has both rooms, and an "AVHALL". Neither AVR is listed yet. AVHALL may be the CFOS AV Hall in Pidlaoan Hall.
+- **Rooms 108, 109, 113, 114, 208 and 210 to 213:** on the plans, but under a wrong number and not in the schedule.
+- **MILC:** the schedule doesn't say which MILC room. The alias points to the audio-visual room, which fits a class; the Interactive Classroom holds 15 to 20.
+- **Conference rooms** in Villadolid, Pidlaoan and Umali Halls: in the Citizen's Charter, without a floor or name.
+- **BA Rm 1 to 3:** in the schedule, building unknown.
+- **Other buildings:** no rooms yet.
