@@ -1,7 +1,6 @@
-import academicCalendar2024 from "../../data/academic-calendar-2024-2025.json";
-import academicCalendar2025 from "../../data/academic-calendar-2025-2026.json";
-import academicCalendar2026 from "../../data/academic-calendar-2026-2027.json";
+import { campusFeatures } from "../campus.config";
 import type { Milestone, MilestoneKind } from "./academic-calendar-pdf";
+import { CAMPUS_CALENDARS as CALENDARS } from "./campus-calendars";
 
 /**
  * Registrar milestones for the calendar screen.
@@ -64,12 +63,6 @@ const SURFACED: { pattern: RegExp; display: string }[] = [
   { pattern: /^loyalty day/i, display: "Loyalty Day" },
 ];
 
-const CALENDARS = [
-  academicCalendar2024,
-  academicCalendar2025,
-  academicCalendar2026,
-];
-
 /** A dateless milestone is never guessed onto the strip; the PDF had no date. */
 function isDated(
   milestone: Milestone,
@@ -86,15 +79,16 @@ export function milestonesForTerms(termIds: number[]): CalendarMilestone[] {
   const picked: CalendarMilestone[] = [];
 
   for (const calendar of CALENDARS) {
-    for (const milestone of calendar.milestones as Milestone[]) {
+    for (const milestone of calendar.milestones) {
       if (!wanted.has(milestone.termId) || !isDated(milestone)) continue;
-      const match = SURFACED.find((entry) =>
-        entry.pattern.test(milestone.label),
-      );
-      if (!match) continue;
+      // UPV's file already holds only student dates under their display names.
+      const label = campusFeatures.localContent
+        ? SURFACED.find((entry) => entry.pattern.test(milestone.label))?.display
+        : milestone.label;
+      if (!label) continue;
       picked.push({
         termId: milestone.termId,
-        label: match.display,
+        label,
         kind: milestone.kind,
         startsOn: milestone.startsOn,
         endsOn: milestone.endsOn,

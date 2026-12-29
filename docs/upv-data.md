@@ -10,6 +10,7 @@ bun run seed:upv        # fills empty tables only, so a rerun is safe
 | File | Contents | Source |
 | --- | --- | --- |
 | `data/upv-campus/campus.json` | Buildings, dorms, places, rooms, terms | OpenStreetMap, read 2026-12-29, with a link per entry. Rooms and terms: see below |
+| `data/upv-campus/academic-calendar-2026-2027.json` | Term windows, student dates, holidays | See Calendar below |
 | `src/constants/upv-building-footprints.json` | Outlines for the 3D view | OpenStreetMap |
 | `src/generated/upv-walk-graph.json` | Walking paths | OpenStreetMap, through osmnx |
 
@@ -17,6 +18,17 @@ bun run seed:upv        # fills empty tables only, so a rerun is safe
 - **Terms** run from the first class day to the last final exam in the [AY 2026-2027 undergraduate calendar](https://our.upv.edu.ph/images/academic-calendar/academic_calendar_26_27-undergraduate.pdf).
 - **Food** is limited to entries edited in OpenStreetMap since October 2025. Other places were picked by hand, and some entries are older. An edit doesn't prove a place is still open.
 - **Rooms** cover Tomas Fonacier Hall and three in the College Union Building. The Tomas Fonacier Hall ones come from the CAS Student Council's floor plans ([facebook.com/UPVCASSC](https://www.facebook.com/UPVCASSC)) and the [CAS final exam schedule](https://drive.google.com/file/d/1_cYZYVFVuJMc5yquIZfM3tf84IA22R93/view) for second semester AY 2024-2025. Room numbers follow the schedule where the plans' legends repeat or skip one. Room codes are the schedule's own (R203), with the longer form as the full name, because search doesn't look at room aliases. The College Union Building ones come from the [Teaching and Learning Resource Center](https://tlrc.upv.edu.ph/avr) and the [2026 Citizen's Charter](https://www.upv.edu.ph/wp-content/uploads/2026/10/2026-UP-Visayas-Citizens-charter.pdf).
+
+## Calendar
+
+Copied by hand from the AY 2026-2027 undergraduate calendar above, released 30 April 2026, and checked against its printed weekdays. It doesn't apply to graduate programs or UPHSI.
+
+- **Left out:** dates for staff only, advance registration and UPCAT (no dates given), and Iloilo City Charter Day.
+- **Lunar New Year** is on 6 February 2027. The PDF says 17 February, which was the 2026 date.
+- **2027 holidays** are pending a presidential proclamation. Check them once it is out.
+- **Grade submission** shows the last day of the printed range.
+
+Each new year, add a file and list it in `src/lib/campus-calendars.ts`, then add its terms in the app.
 
 ## Rebuild the walking paths
 

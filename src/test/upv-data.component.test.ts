@@ -8,6 +8,8 @@ import { pointInPolygon } from "@lib/room-placement";
 import { nearestNodeIndex, shortestPath } from "@lib/travel-graph/engine";
 import { normalizeAlias } from "@lib/site";
 import { loadTravelGraph } from "@lib/travel-graph/load";
+import { holidaysWithin, milestonesForTerms } from "@lib/academic-milestones";
+import { TERM_CALENDAR_WINDOWS } from "@lib/term-calendar";
 import campus from "../../data/upv-campus/campus.json";
 import { campusMap } from "../campus.config";
 
@@ -81,5 +83,24 @@ describe("UPV campus data", () => {
         name,
       ).not.toBeNull();
     }
+  });
+
+  test("the calendar shows UPV dates for every term", () => {
+    for (const { id, startsOn, endsOn } of campus.terms) {
+      expect(TERM_CALENDAR_WINDOWS[id]).toMatchObject({ startsOn, endsOn });
+      const dates = milestonesForTerms([id]);
+      expect(
+        dates.find((date) => date.label === "Start of classes")?.startsOn,
+      ).toBe(startsOn);
+      for (const date of dates) {
+        expect(date.startsOn <= date.endsOn, date.label).toBe(true);
+      }
+    }
+    const holidays = holidaysWithin("2026-08-01", "2027-07-31").map(
+      (holiday) => holiday.label,
+    );
+    expect(holidays).toContain("Liberation of Panay");
+    expect(holidays).not.toContain("Los Baños Day");
+    expect(new Set(holidays).size).toBe(holidays.length);
   });
 });

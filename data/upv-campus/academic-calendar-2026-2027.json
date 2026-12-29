@@ -1,0 +1,519 @@
+{
+  "terms": {
+    "20261": {
+      "startsOn": "2026-08-17",
+      "endsOn": "2026-12-17",
+      "finalsStartsOn": "2026-12-11",
+      "finalsEndsOn": "2026-12-17",
+      "changeOfMatriculationEndsOn": "2026-08-26"
+    },
+    "20262": {
+      "startsOn": "2027-01-18",
+      "endsOn": "2027-05-24",
+      "finalsStartsOn": "2027-05-18",
+      "finalsEndsOn": "2027-05-24",
+      "changeOfMatriculationEndsOn": "2027-01-25"
+    },
+    "20263": {
+      "startsOn": "2027-06-04",
+      "endsOn": "2027-07-12",
+      "finalsStartsOn": "2027-07-09",
+      "finalsEndsOn": "2027-07-12"
+    }
+  },
+  "milestones": [
+    {
+      "termId": 20261,
+      "label": "Transfer, second degree and non-degree application deadline",
+      "kind": "deadline",
+      "startsOn": "2026-07-10",
+      "endsOn": "2026-07-10"
+    },
+    {
+      "termId": 20261,
+      "label": "Removal exams",
+      "kind": "period",
+      "startsOn": "2026-07-27",
+      "endsOn": "2026-08-07"
+    },
+    {
+      "termId": 20262,
+      "label": "Removal exams",
+      "kind": "period",
+      "startsOn": "2027-01-04",
+      "endsOn": "2027-01-09"
+    },
+    {
+      "termId": 20261,
+      "label": "Re-admission from AWOL or LOA deadline",
+      "kind": "deadline",
+      "startsOn": "2026-07-10",
+      "endsOn": "2026-07-10"
+    },
+    {
+      "termId": 20262,
+      "label": "Re-admission from AWOL or LOA deadline",
+      "kind": "deadline",
+      "startsOn": "2026-12-11",
+      "endsOn": "2026-12-11"
+    },
+    {
+      "termId": 20263,
+      "label": "Re-admission from AWOL or LOA deadline",
+      "kind": "deadline",
+      "startsOn": "2027-05-05",
+      "endsOn": "2027-05-05"
+    },
+    {
+      "termId": 20261,
+      "label": "Re-admission from dismissal or PD application",
+      "kind": "period",
+      "startsOn": "2026-06-01",
+      "endsOn": "2026-07-31"
+    },
+    {
+      "termId": 20262,
+      "label": "Re-admission from dismissal or PD application",
+      "kind": "period",
+      "startsOn": "2026-12-11",
+      "endsOn": "2027-01-08"
+    },
+    {
+      "termId": 20263,
+      "label": "Re-admission from dismissal or PD application",
+      "kind": "period",
+      "startsOn": "2027-05-25",
+      "endsOn": "2027-05-28"
+    },
+    {
+      "termId": 20261,
+      "label": "Registration: first year",
+      "kind": "period",
+      "startsOn": "2026-08-10",
+      "endsOn": "2026-08-10"
+    },
+    {
+      "termId": 20261,
+      "label": "Registration: fourth year",
+      "kind": "period",
+      "startsOn": "2026-08-11",
+      "endsOn": "2026-08-11"
+    },
+    {
+      "termId": 20261,
+      "label": "Registration: third year",
+      "kind": "period",
+      "startsOn": "2026-08-12",
+      "endsOn": "2026-08-12"
+    },
+    {
+      "termId": 20261,
+      "label": "Registration: second year",
+      "kind": "period",
+      "startsOn": "2026-08-13",
+      "endsOn": "2026-08-13"
+    },
+    {
+      "termId": 20261,
+      "label": "Registration: open for all",
+      "kind": "period",
+      "startsOn": "2026-08-14",
+      "endsOn": "2026-08-14"
+    },
+    {
+      "termId": 20262,
+      "label": "Registration: fourth year",
+      "kind": "period",
+      "startsOn": "2027-01-11",
+      "endsOn": "2027-01-11"
+    },
+    {
+      "termId": 20262,
+      "label": "Registration: third year",
+      "kind": "period",
+      "startsOn": "2027-01-12",
+      "endsOn": "2027-01-12"
+    },
+    {
+      "termId": 20262,
+      "label": "Registration: second year",
+      "kind": "period",
+      "startsOn": "2027-01-13",
+      "endsOn": "2027-01-13"
+    },
+    {
+      "termId": 20262,
+      "label": "Registration: first year",
+      "kind": "period",
+      "startsOn": "2027-01-14",
+      "endsOn": "2027-01-14"
+    },
+    {
+      "termId": 20262,
+      "label": "Registration: open for all",
+      "kind": "period",
+      "startsOn": "2027-01-15",
+      "endsOn": "2027-01-15"
+    },
+    {
+      "termId": 20263,
+      "label": "Registration",
+      "kind": "period",
+      "startsOn": "2027-06-02",
+      "endsOn": "2027-06-03"
+    },
+    {
+      "termId": 20261,
+      "label": "Start of classes",
+      "kind": "milestone",
+      "startsOn": "2026-08-17",
+      "endsOn": "2026-08-17"
+    },
+    {
+      "termId": 20262,
+      "label": "Start of classes",
+      "kind": "milestone",
+      "startsOn": "2027-01-18",
+      "endsOn": "2027-01-18"
+    },
+    {
+      "termId": 20263,
+      "label": "Start of classes",
+      "kind": "milestone",
+      "startsOn": "2027-06-04",
+      "endsOn": "2027-06-04"
+    },
+    {
+      "termId": 20261,
+      "label": "Last day to change matriculation",
+      "kind": "deadline",
+      "startsOn": "2026-08-26",
+      "endsOn": "2026-08-26"
+    },
+    {
+      "termId": 20262,
+      "label": "Last day to change matriculation",
+      "kind": "deadline",
+      "startsOn": "2027-01-25",
+      "endsOn": "2027-01-25"
+    },
+    {
+      "termId": 20261,
+      "label": "Application for graduation deadline",
+      "kind": "deadline",
+      "startsOn": "2026-09-09",
+      "endsOn": "2026-09-09"
+    },
+    {
+      "termId": 20262,
+      "label": "Application for graduation deadline",
+      "kind": "deadline",
+      "startsOn": "2027-02-08",
+      "endsOn": "2027-02-08"
+    },
+    {
+      "termId": 20263,
+      "label": "Application for graduation deadline",
+      "kind": "deadline",
+      "startsOn": "2027-06-28",
+      "endsOn": "2027-06-28"
+    },
+    {
+      "termId": 20261,
+      "label": "Midsemester",
+      "kind": "milestone",
+      "startsOn": "2026-10-13",
+      "endsOn": "2026-10-13"
+    },
+    {
+      "termId": 20262,
+      "label": "Midsemester",
+      "kind": "milestone",
+      "startsOn": "2027-03-15",
+      "endsOn": "2027-03-15"
+    },
+    {
+      "termId": 20263,
+      "label": "Midsemester",
+      "kind": "milestone",
+      "startsOn": "2027-06-21",
+      "endsOn": "2027-06-21"
+    },
+    {
+      "termId": 20261,
+      "label": "Deadline for graduating students to clear deficiencies",
+      "kind": "deadline",
+      "startsOn": "2026-11-09",
+      "endsOn": "2026-11-09"
+    },
+    {
+      "termId": 20262,
+      "label": "Deadline for graduating students to clear deficiencies",
+      "kind": "deadline",
+      "startsOn": "2027-04-14",
+      "endsOn": "2027-04-14"
+    },
+    {
+      "termId": 20263,
+      "label": "Deadline for graduating students to clear deficiencies",
+      "kind": "deadline",
+      "startsOn": "2027-06-07",
+      "endsOn": "2027-06-07"
+    },
+    {
+      "termId": 20261,
+      "label": "Dropping deadline",
+      "kind": "deadline",
+      "startsOn": "2026-11-10",
+      "endsOn": "2026-11-10"
+    },
+    {
+      "termId": 20262,
+      "label": "Dropping deadline",
+      "kind": "deadline",
+      "startsOn": "2027-04-16",
+      "endsOn": "2027-04-16"
+    },
+    {
+      "termId": 20263,
+      "label": "Dropping deadline",
+      "kind": "deadline",
+      "startsOn": "2027-06-28",
+      "endsOn": "2027-06-28"
+    },
+    {
+      "termId": 20261,
+      "label": "Leave of absence deadline",
+      "kind": "deadline",
+      "startsOn": "2026-11-23",
+      "endsOn": "2026-11-23"
+    },
+    {
+      "termId": 20262,
+      "label": "Leave of absence deadline",
+      "kind": "deadline",
+      "startsOn": "2027-04-29",
+      "endsOn": "2027-04-29"
+    },
+    {
+      "termId": 20261,
+      "label": "End of classes",
+      "kind": "milestone",
+      "startsOn": "2026-12-09",
+      "endsOn": "2026-12-09"
+    },
+    {
+      "termId": 20262,
+      "label": "End of classes",
+      "kind": "milestone",
+      "startsOn": "2027-05-14",
+      "endsOn": "2027-05-14"
+    },
+    {
+      "termId": 20263,
+      "label": "End of classes",
+      "kind": "milestone",
+      "startsOn": "2027-07-07",
+      "endsOn": "2027-07-07"
+    },
+    {
+      "termId": 20261,
+      "label": "Integration period",
+      "kind": "period",
+      "startsOn": "2026-12-10",
+      "endsOn": "2026-12-10"
+    },
+    {
+      "termId": 20262,
+      "label": "Integration period",
+      "kind": "period",
+      "startsOn": "2027-05-15",
+      "endsOn": "2027-05-15"
+    },
+    {
+      "termId": 20263,
+      "label": "Integration period",
+      "kind": "period",
+      "startsOn": "2027-07-08",
+      "endsOn": "2027-07-08"
+    },
+    {
+      "termId": 20261,
+      "label": "Final exams: graduating students",
+      "kind": "period",
+      "startsOn": "2026-12-11",
+      "endsOn": "2026-12-11"
+    },
+    {
+      "termId": 20262,
+      "label": "Final exams: graduating students",
+      "kind": "period",
+      "startsOn": "2027-05-18",
+      "endsOn": "2027-05-18"
+    },
+    {
+      "termId": 20261,
+      "label": "Final exams: other students",
+      "kind": "period",
+      "startsOn": "2026-12-14",
+      "endsOn": "2026-12-17"
+    },
+    {
+      "termId": 20262,
+      "label": "Final exams: other students",
+      "kind": "period",
+      "startsOn": "2027-05-19",
+      "endsOn": "2027-05-24"
+    },
+    {
+      "termId": 20263,
+      "label": "Final exams",
+      "kind": "period",
+      "startsOn": "2027-07-09",
+      "endsOn": "2027-07-12"
+    },
+    {
+      "termId": 20261,
+      "label": "Start of Christmas vacation",
+      "kind": "milestone",
+      "startsOn": "2026-12-18",
+      "endsOn": "2026-12-18"
+    },
+    {
+      "termId": 20261,
+      "label": "Grade submission deadline: graduating students",
+      "kind": "deadline",
+      "startsOn": "2027-01-04",
+      "endsOn": "2027-01-04"
+    },
+    {
+      "termId": 20262,
+      "label": "Grade submission deadline: graduating students",
+      "kind": "deadline",
+      "startsOn": "2027-05-25",
+      "endsOn": "2027-05-25"
+    },
+    {
+      "termId": 20261,
+      "label": "Grade submission deadline: other students",
+      "kind": "deadline",
+      "startsOn": "2027-01-07",
+      "endsOn": "2027-01-07"
+    },
+    {
+      "termId": 20262,
+      "label": "Grade submission deadline: other students",
+      "kind": "deadline",
+      "startsOn": "2027-06-01",
+      "endsOn": "2027-06-01"
+    },
+    {
+      "termId": 20263,
+      "label": "Grade submission deadline",
+      "kind": "deadline",
+      "startsOn": "2027-07-14",
+      "endsOn": "2027-07-14"
+    },
+    {
+      "termId": 20263,
+      "label": "UP Visayas commencement",
+      "kind": "milestone",
+      "startsOn": "2027-07-07",
+      "endsOn": "2027-07-07"
+    }
+  ],
+  "holidays": [
+    {
+      "label": "Ninoy Aquino Day",
+      "startsOn": "2026-08-21"
+    },
+    {
+      "label": "National Heroes Day",
+      "startsOn": "2026-08-31"
+    },
+    {
+      "label": "All Saints' Day",
+      "startsOn": "2026-11-01"
+    },
+    {
+      "label": "All Souls' Day",
+      "startsOn": "2026-11-02"
+    },
+    {
+      "label": "Bonifacio Day",
+      "startsOn": "2026-11-30"
+    },
+    {
+      "label": "Feast of the Immaculate Conception",
+      "startsOn": "2026-12-08"
+    },
+    {
+      "label": "Lopez Jaena Day",
+      "startsOn": "2026-12-18"
+    },
+    {
+      "label": "Christmas Eve",
+      "startsOn": "2026-12-24"
+    },
+    {
+      "label": "Christmas Day",
+      "startsOn": "2026-12-25"
+    },
+    {
+      "label": "Rizal Day",
+      "startsOn": "2026-12-30"
+    },
+    {
+      "label": "Last Day of the Year",
+      "startsOn": "2026-12-31"
+    },
+    {
+      "label": "New Year's Day",
+      "startsOn": "2027-01-01"
+    },
+    {
+      "label": "Lunar New Year",
+      "startsOn": "2027-02-06"
+    },
+    {
+      "label": "Evelio Javier Day",
+      "startsOn": "2027-02-11"
+    },
+    {
+      "label": "Eid'l Fitr",
+      "startsOn": "2027-03-10"
+    },
+    {
+      "label": "Liberation of Panay",
+      "startsOn": "2027-03-18"
+    },
+    {
+      "label": "Maundy Thursday",
+      "startsOn": "2027-03-25"
+    },
+    {
+      "label": "Good Friday",
+      "startsOn": "2027-03-26"
+    },
+    {
+      "label": "Black Saturday",
+      "startsOn": "2027-03-27"
+    },
+    {
+      "label": "Araw ng Kagitingan",
+      "startsOn": "2027-04-09"
+    },
+    {
+      "label": "Labor Day",
+      "startsOn": "2027-05-01"
+    },
+    {
+      "label": "Eid'l Adha",
+      "startsOn": "2027-05-17"
+    },
+    {
+      "label": "Independence Day",
+      "startsOn": "2027-06-12"
+    }
+  ]
+}

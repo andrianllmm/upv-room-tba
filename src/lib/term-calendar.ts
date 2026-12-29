@@ -1,6 +1,4 @@
-import academicCalendar2024 from "../../data/academic-calendar-2024-2025.json";
-import academicCalendar2025 from "../../data/academic-calendar-2025-2026.json";
-import academicCalendar2026 from "../../data/academic-calendar-2026-2027.json";
+import { CAMPUS_CALENDARS } from "./campus-calendars";
 import type { Term } from "@lib/types";
 
 /** Hand-kept instructional windows (date-only, Asia/Manila) for AY 2023-2024,
@@ -40,11 +38,7 @@ export const CHANGE_OF_MATRICULATION_ENDS: Record<number, string> = {};
 // Registrar calendars from scripts/extract-academic-calendar-pdf.ts. AY
 // 2025-2026's PDF is an image-only scan, so its JSON was transcribed by hand
 // and checked against the PDF's printed weekdays.
-for (const calendar of [
-  academicCalendar2024,
-  academicCalendar2025,
-  academicCalendar2026,
-]) {
+for (const calendar of CAMPUS_CALENDARS) {
   for (const [termId, window] of Object.entries(calendar.terms)) {
     TERM_CALENDAR_WINDOWS[Number(termId)] = {
       startsOn: window.startsOn,
@@ -52,8 +46,10 @@ for (const calendar of [
       finalsStartsOn: window.finalsStartsOn,
       finalsEndsOn: window.finalsEndsOn,
     };
-    CHANGE_OF_MATRICULATION_ENDS[Number(termId)] =
-      window.changeOfMatriculationEndsOn;
+    if (window.changeOfMatriculationEndsOn) {
+      CHANGE_OF_MATRICULATION_ENDS[Number(termId)] =
+        window.changeOfMatriculationEndsOn;
+    }
   }
 }
 
@@ -85,11 +81,7 @@ export function changeOfMatriculationPeriod(
   termId: number | null | undefined,
 ): ChangeOfMatriculationPeriod | null {
   if (termId == null) return null;
-  for (const calendar of [
-    academicCalendar2024,
-    academicCalendar2025,
-    academicCalendar2026,
-  ]) {
+  for (const calendar of CAMPUS_CALENDARS) {
     const milestone = (
       calendar.milestones as {
         termId: number;
