@@ -9,12 +9,9 @@
     {
       "path": "/api/cron/proposal-digest",
       "schedule": "0 0 * * *"
-    },
-    {
-      "path": "/api/cron/notification-outbox",
-      "schedule": "*/10 * * * *"
     }
   ],
+  "regions": ["sin1"],
   "redirects": [
     {
       "source": "/wiki",
