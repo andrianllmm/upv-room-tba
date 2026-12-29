@@ -1,103 +1,50 @@
-# Production database backup runbook
+# Database backup runbook
 
-Parent: [#281](https://github.com/uplbtools/room-tba/issues/281). Staging mirror (not a backup): [#289](https://github.com/uplbtools/room-tba/issues/289).
+Room TBA UPV runs on Neon Postgres. [`backup.yml`](../.github/workflows/backup.yml) runs nightly at 02:00 Philippine time, or by hand from the Actions tab. It runs `pg_dump`, encrypts the dump with `gpg`, and keeps it as a workflow artifact for 90 days. Only the encrypted file is uploaded.
 
-Room TBA runtime data lives in **Supabase Postgres** (`DATABASE_URL` on Vercel production). Nightly dumps complement Supabase dashboard backups; they are restorable snapshots of the `public` schema (rooms, buildings, classes, proposals, editor history, sync metadata, and related tables).
+## Secrets
 
-## Schedule and workflow
-
-| Item | Value |
-| --- | --- |
-| Workflow | [`.github/workflows/backup.yml`](../.github/workflows/backup.yml) |
-| Cron | 02:00 UTC daily |
-| Manual run | GitHub Actions → **Database backup** → **Run workflow** |
-| Source DB | Production only via Actions secret `PROD_DATABASE_URL` (session pooler; project `ccdqtmscmnixjbynwdvb`) |
-| Client | `pg_dump` from `postgres:17-alpine` (Supabase runs Postgres 17) |
-
-## Where backups live
-
-| Tier | Location | Retention | Access |
-| --- | --- | --- | --- |
-| Short | GitHub Actions artifact `db-backup-<run_id>` | 7 days | GitHub org collaborators with Actions read |
-| Long | Cloudflare R2 `db-backups/room-tba-*.dump` (prefix overridable via repo variable `R2_BACKUP_PREFIX`) | 90 days (set R2 lifecycle rule in Cloudflare dashboard) | Maintainers with R2 API keys |
-
-Artifacts include both `.dump` (custom format, preferred for restore) and `.sql` (plain SQL). R2 stores the `.dump` only.
-
-**Do not** commit dumps to git (size + secrets in connection metadata).
-
-## GitHub Actions secrets
+Set these as GitHub Actions secrets:
 
 | Secret | Purpose |
 | --- | --- |
-| `PROD_DATABASE_URL` | Prod Supabase session pooler URL for `pg_dump` |
-| `R2_ACCOUNT_ID`, `R2_ACCESS_KEY_ID`, `R2_SECRET_ACCESS_KEY`, `R2_BUCKET_NAME` | Long-term upload (same bucket as image uploads; different key prefix) |
-| `DISCORD_CI_WEBHOOK_URL` | Failure alerts via [`.github/workflows/discord-notify-backup.yml`](../.github/workflows/discord-notify-backup.yml) |
+| `PROD_DATABASE_URL` | Neon direct connection string (not the pooled one) |
+| `BACKUP_PASSPHRASE` | Encrypts the dump. Long and random, e.g. `openssl rand -base64 32` |
+| `R2_*` | Optional. Also copies the encrypted dump to Cloudflare R2 |
 
-R2 upload skips cleanly when R2 secrets are unset; short-term artifacts still upload.
+Keep the passphrase in a password manager too. GitHub never shows it again, and without it the backups can't be read. After changing it, keep the old one until its backups expire.
 
-## Download a backup
+## Restore
 
-### From GitHub Actions (last 7 days)
+Use Postgres 17 tools or later. Restore into a new Neon branch or a local database first, never straight over production.
 
-1. Open **Actions** → **Database backup** → latest green run.
-2. Under **Artifacts**, download `db-backup-<run_id>` (zip with `.dump` and `.sql`).
-3. Unzip; use the `.dump` file for restore.
+1. Open **Actions** → **Database backup** → a green run, then download and unzip `db-backup-<run_id>`.
+2. Decrypt it. `gpg` asks for the passphrase:
 
-### From R2 (older than 7 days)
+   ```sh
+   gpg --output room-tba.dump --decrypt room-tba-YYYYMMDD-HHMMSS.dump.gpg
+   ```
 
-1. Cloudflare dashboard → R2 → bucket (`R2_BUCKET_NAME`) → prefix `db-backups/`.
-2. Download `room-tba-YYYYMMDD-HHMMSS.dump`.
+3. Restore into an empty database:
 
-## Restore to a throwaway database
+   ```sh
+   pg_restore --no-owner --no-privileges --exit-on-error -d "$TARGET_URL" room-tba.dump
+   ```
 
-Use **Postgres 17** client tools (`pg_restore` version must match or exceed the server major version).
+4. Compare the row counts with production:
 
-### Local Podman/Docker
+   ```sql
+   SELECT 'buildings' AS tbl, COUNT(*) FROM buildings
+   UNION ALL SELECT 'rooms', COUNT(*) FROM rooms
+   UNION ALL SELECT 'dorms', COUNT(*) FROM dorms
+   UNION ALL SELECT 'places', COUNT(*) FROM places
+   UNION ALL SELECT 'editor_history', COUNT(*) FROM editor_history;
+   ```
 
-```sh
-podman run -d --name pg-restore-test \
-  -e POSTGRES_PASSWORD=dev \
-  -p 5433:5432 \
-  postgres:17-alpine
+Delete the decrypted dump when you're done. It holds account data. Don't commit dumps to git.
 
-export TARGET_URL="postgresql://postgres:dev@localhost:5433/postgres"
-pg_restore --verbose --no-owner --no-acl -d "$TARGET_URL" room-tba-YYYYMMDD-HHMMSS.dump
-```
+For a mistake from the last 6 hours, restoring from Neon's own history is quicker.
 
-### Restore to staging Supabase (maintainers only)
+## If a backup fails
 
-Point `TARGET_URL` at an isolated staging project (see [#289](https://github.com/uplbtools/room-tba/issues/289)). **Never** restore over production unless executing a deliberate disaster recovery with a written rollback plan.
-
-## Verify after restore
-
-```sql
-SELECT 'rooms' AS tbl, COUNT(*) FROM rooms
-UNION ALL SELECT 'buildings', COUNT(*) FROM buildings
-UNION ALL SELECT 'classes', COUNT(*) FROM classes
-UNION ALL SELECT 'edit_proposals', COUNT(*) FROM edit_proposals
-UNION ALL SELECT 'editor_history', COUNT(*) FROM editor_history;
-```
-
-Compare counts to production (read-only query on prod). Spot-check one building slug and one room code in the restored DB.
-
-Log the verification date on [#281](https://github.com/uplbtools/room-tba/issues/281) when completing the formal restore test.
-
-## Supabase-native backups vs repo dumps
-
-| Mechanism | Use when |
-| --- | --- |
-| Supabase dashboard backup / PITR (plan-dependent) | Fast point-in-time recovery inside Supabase |
-| Repo nightly `pg_dump` | Portable restore to local Postgres, alternate Supabase project, or audit snapshot outside Supabase UI |
-
-## Failure handling
-
-1. Check the failed **Database backup** run log (`PROD_DATABASE_URL` missing, `pg_dump` auth, or R2 upload).
-2. Discord posts to the CI webhook channel when `DISCORD_CI_WEBHOOK_URL` is set.
-3. Re-run via **workflow_dispatch** after fixing secrets or connectivity.
-4. If the nightly job missed a day, use the newest R2 object or Supabase dashboard backup for recovery.
-
-## Non-goals (v1)
-
-- In-app point-in-time recovery UI.
-- Backing up PGlite browser cache (client-only; re-syncs from server).
-- Storing dumps in git.
+Check the run's log for a missing secret or a connection error, fix it, then run the workflow by hand. GitHub pauses scheduled workflows in a public repo after 60 days without activity, so check that it is still enabled after a long break.
