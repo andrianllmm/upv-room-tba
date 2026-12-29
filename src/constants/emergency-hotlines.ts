@@ -79,13 +79,44 @@ const UPLB_HOTLINE_CATEGORIES = [
   entries: readonly EmergencyHotline[];
 }[];
 
-/** Only the national line until this campus has its own confirmed numbers. */
+/** Sources: docs/upv-data.md. */
+const UPV_HOTLINE_CATEGORIES = [
+  {
+    name: "National",
+    entries: [{ name: "National Emergency Hotline", numbers: ["911"] }],
+  },
+  {
+    name: "University",
+    entries: [
+      { name: "UPV Health Services Unit", numbers: ["(033) 315 8301"] },
+      { name: "UPV Security Service Force", numbers: ["0910 595 6538"] },
+    ],
+  },
+  {
+    name: "Local",
+    entries: [
+      {
+        name: "Miagao Police Station",
+        numbers: ["0998 598 6217", "(033) 327 0079", "(033) 327 8612"],
+      },
+      {
+        name: "Miagao Fire Station",
+        numbers: ["0912 083 3826", "(033) 315 2270"],
+      },
+      { name: "Miagao DRRMO", numbers: ["0963 986 6435"] },
+    ],
+  },
+] as const satisfies readonly {
+  name: string;
+  entries: readonly EmergencyHotline[];
+}[];
+
 export const EMERGENCY_HOTLINE_CATEGORIES: readonly {
   name: string;
   entries: readonly EmergencyHotline[];
 }[] = campusFeatures.localContent
   ? UPLB_HOTLINE_CATEGORIES
-  : UPLB_HOTLINE_CATEGORIES.filter(({ name }) => name === "National");
+  : UPV_HOTLINE_CATEGORIES;
 
 export const HOTLINES_FILE_NAME = `${campusIdentity.shortName.toLowerCase()}-emergency-hotlines.vcf`;
 
@@ -98,7 +129,7 @@ export function emergencyHotlineTel(number: string) {
 
 /**
  * One display format for every number: mobiles as "0917 882 2479",
- * Laguna landlines as "(049) 536 3247". Anything else is left as written.
+ * provincial landlines as "(049) 536 3247". Anything else is left as written.
  */
 export function formatHotlineNumber(number: string) {
   const digits = number.replace(/\D/g, "");

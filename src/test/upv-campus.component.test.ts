@@ -225,13 +225,23 @@ describe("UPV screens name UPV, not UPLB", () => {
 });
 
 describe("UPV shows no facts collected for UPLB", () => {
-  test("hotlines list only the national line", () => {
+  test("hotlines list UPV and Miagao numbers", () => {
     render(HotlinesModal);
     const calls = screen.getAllByRole("link", { name: /^Call / });
-    expect(calls.map((link) => link.getAttribute("href"))).toEqual(["tel:911"]);
+    expect(calls.map((link) => link.getAttribute("href"))).toEqual([
+      "tel:911",
+      "tel:+63333158301",
+      "tel:+639105956538",
+      "tel:+639985986217",
+      "tel:+63333270079",
+      "tel:+63333278612",
+      "tel:+639120833826",
+      "tel:+63333152270",
+      "tel:+639639866435",
+    ]);
   });
 
-  test("UP dorms show no UPLB curfew or OSA link", () => {
+  test("UP dorms show the UPV curfew and no OSA link", () => {
     const dorm = {
       id: 1,
       dormName: "Balay Lampirong",
@@ -254,7 +264,7 @@ describe("UPV shows no facts collected for UPLB", () => {
     render(DormResultHost, { props: { dorm } });
     vi.unstubAllGlobals();
     expect(screen.getAllByText("Balay Lampirong").length).toBeGreaterThan(0);
-    expect(screen.queryByText(/curfew/i)).toBeNull();
+    expect(screen.getByText(/Curfew is 9 PM–5:30 AM/)).toBeVisible();
     expect(screen.queryByRole("link", { name: /OSA/ })).toBeNull();
   });
 
