@@ -11,6 +11,7 @@
       "**",
       "!**/dist",
       "!src/generated/walk-graph.json",
+      "!src/generated/upv-walk-graph.json",
       "!**/.vercel",
       "!**/node_modules",
       "!**/drizzle-migrations",
@@ -26,6 +27,7 @@
       "!**/src/constants/jeepney-geometries.json",
       "!**/src/constants/transit-basemap.json",
       "!**/src/constants/building-footprints.json",
+      "!**/src/constants/upv-building-footprints.json",
       "!**/skills/impeccable",
       "!**/skills/hallmark"
     ]

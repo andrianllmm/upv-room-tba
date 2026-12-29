@@ -13,7 +13,7 @@ import {
 let cached: Promise<TravelGraph> | null = null;
 
 export function loadTravelGraph(): Promise<TravelGraph> {
-  cached ??= import("../../generated/walk-graph.json").then((module) =>
+  cached ??= import("../../generated/upv-walk-graph.json").then((module) =>
     buildTravelGraph(module.default as unknown as WalkGraphData),
   );
   return cached;
