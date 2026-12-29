@@ -16,6 +16,7 @@ import { COMMUNITY_LINKS } from "@constants/community-links";
 import { FOLLOW_PROMPT_KEY } from "@lib/social-follow";
 import { mapToolsStore, queryStore, sidebarStore } from "@lib/store.svelte";
 import { TrailStore } from "@lib/stores/map-stores.svelte";
+import vercel from "../../vercel.json";
 import type { RoomData } from "@lib/types";
 import * as config from "../campus.config";
 import * as upstream from "./uplb-campus.config";
@@ -57,6 +58,18 @@ describe("UPV campus config", () => {
       expect(lng).toBeLessThan(east);
       expect(lat).toBeGreaterThan(south);
       expect(lat).toBeLessThan(north);
+    }
+  });
+
+  test("vercel.json redirects exactly the pages of hidden features", () => {
+    const { classes, wiki, sponsorship } = config.campusFeatures;
+    const sources = vercel.redirects.map(({ source }) => source);
+    for (const [enabled, paths] of [
+      [classes, ["/planner", "/planner/:path*", "/today", "/final-exams"]],
+      [wiki, ["/wiki", "/wiki/:path*"]],
+      [sponsorship, ["/donate", "/sponsors"]],
+    ] as [boolean, string[]][]) {
+      for (const path of paths) expect(sources.includes(path)).toBe(!enabled);
     }
   });
 

@@ -4,8 +4,8 @@ import {
   MESSENGER_MAINTAIN_TARGET,
 } from "../../src/constants/community-links.ts";
 
-test.describe("community redirects", () => {
-  test.skip(!MESSENGER_CONTRIBUTE_TARGET, "no Messenger group configured");
+test.describe("contributor redirects", () => {
+  test.skip(!MESSENGER_CONTRIBUTE_TARGET, "no contributor group configured");
 
   test("/messenger/contribute redirects to contributors Messenger GC", async ({
     request,
@@ -25,6 +25,10 @@ test.describe("community redirects", () => {
     // m.me redirects to www.messenger.com in real browsers.
     await expect(page).toHaveURL(/\/j\/Aba1V0prvQyLrafZ/);
   });
+});
+
+test.describe("maintainer redirects", () => {
+  test.skip(!MESSENGER_MAINTAIN_TARGET, "no maintainer group configured");
 
   test("/messenger/maintain redirects to maintainers Messenger GC", async ({
     request,
