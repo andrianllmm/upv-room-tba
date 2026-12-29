@@ -4,9 +4,7 @@ import Layout from "@layouts/Layout.astro";
 import "../styles/static-page-dark.css";
 import SiteFooter from "../components/SiteFooter.astro";
 import {
-  UPLB_TOOLS_URL,
-  DISCORD_URL,
-  MESSENGER_CONTRIBUTE_TARGET,
+  GITHUB_ROOM_TBA_URL,
 } from "@constants/community-links";
 import {
   CAMPUS_DATA_LICENSE,
@@ -34,11 +32,7 @@ import {
       <h1>Terms of Service</h1>
       <p class="lede">
         This page was last updated on July 28, 2026. By using Room TBA you agree to these terms.
-        The service is provided by <a
-          href={UPLB_TOOLS_URL}
-          target="_blank"
-          rel="noopener noreferrer">UPLB Tools</a
-        > volunteers.
+        The service is provided by student volunteers.
       </p>
     </header>
 
@@ -209,16 +203,8 @@ import {
       <section>
         <h2>Contact</h2>
         <p>
-          Questions? Reach us on <a
-            href={DISCORD_URL}
-            target="_blank"
-            rel="noopener noreferrer">Discord</a
-          > or <a
-            href={MESSENGER_CONTRIBUTE_TARGET}
-            target="_blank"
-            rel="noopener noreferrer">Messenger</a
-          >, or open an issue on <a
-            href="https://github.com/uplbtools/room-tba"
+          Questions? Open an issue on <a
+            href={GITHUB_ROOM_TBA_URL}
             target="_blank"
             rel="noopener noreferrer">GitHub</a
           >.

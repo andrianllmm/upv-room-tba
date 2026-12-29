@@ -61,7 +61,7 @@
     toastStore,
   } from "@lib/store.svelte";
   import { campusSyncedLabel } from "@lib/local/data/stale-check";
-  import { campusTransit } from "../../../campus.config";
+  import { campusFeatures, campusTransit } from "../../../campus.config";
   import PWAInstallPrompt from "@ui/PWAInstallPrompt.svelte";
   import ModalHeader from "@ui/modal/ModalHeader.svelte";
   import SettingsRow from "@ui/modal/SettingsRow.svelte";
@@ -483,24 +483,30 @@
             />
           </SettingsSection>
 
-          <SettingsSection variant="list" title="UPLB Tools">
-            <SettingsRow
-              icon={GraduationCap}
-              label="GradeSim"
-              supporting="Plan grades and compute GWA"
-              href={GRADESIM_URL}
-              external
-            />
-            <SettingsRow
-              icon={Globe}
-              label="UPLB Tools"
-              supporting="More student apps for UPLB"
-              href={UPLB_TOOLS_URL}
-              external
-            >
-              {#snippet leading()}<img src="/uplb-tools.png" alt="" width="24" height="28" />{/snippet}
-            </SettingsRow>
-          </SettingsSection>
+          {#if UPLB_TOOLS_URL || GRADESIM_URL}
+            <SettingsSection variant="list" title="UPLB Tools">
+              {#if GRADESIM_URL}
+                <SettingsRow
+                  icon={GraduationCap}
+                  label="GradeSim"
+                  supporting="Plan grades and compute GWA"
+                  href={GRADESIM_URL}
+                  external
+                />
+              {/if}
+              {#if UPLB_TOOLS_URL}
+                <SettingsRow
+                  icon={Globe}
+                  label="UPLB Tools"
+                  supporting="More student apps for UPLB"
+                  href={UPLB_TOOLS_URL}
+                  external
+                >
+                  {#snippet leading()}<img src="/uplb-tools.png" alt="" width="24" height="28" />{/snippet}
+                </SettingsRow>
+              {/if}
+            </SettingsSection>
+          {/if}
 
           <section class="app-menu__group" aria-label="Settings">
             <SettingsRow
@@ -525,12 +531,14 @@
                 modalStore.openModal("landing", { landingTab: "welcome" }),
               )}
             />
-            <SettingsRow
-              icon={BookOpen}
-              label="Campus wiki"
-              href="/wiki"
-              onclick={closePanel}
-            />
+            {#if campusFeatures.wiki}
+              <SettingsRow
+                icon={BookOpen}
+                label="Campus wiki"
+                href="/wiki"
+                onclick={closePanel}
+              />
+            {/if}
             <SettingsRow
               class="app-menu__shortcuts-entry"
               icon={Keyboard}
@@ -549,19 +557,23 @@
               label="Send feedback"
               onclick={then(() => modalStore.openModal("feedback"))}
             />
-            <SettingsRow
-              icon={MessagesSquare}
-              label="Contact us"
-              supporting="Questions or want to volunteer? Message the team"
-              href={MESSENGER_CONTRIBUTE_TARGET}
-              external
-            />
-            <SettingsRow
-              icon={MessagesSquare}
-              label="Discord"
-              href={DISCORD_URL}
-              external
-            />
+            {#if MESSENGER_CONTRIBUTE_TARGET}
+              <SettingsRow
+                icon={MessagesSquare}
+                label="Contact us"
+                supporting="Questions or want to volunteer? Message the team"
+                href={MESSENGER_CONTRIBUTE_TARGET}
+                external
+              />
+            {/if}
+            {#if DISCORD_URL}
+              <SettingsRow
+                icon={MessagesSquare}
+                label="Discord"
+                href={DISCORD_URL}
+                external
+              />
+            {/if}
           </SettingsSection>
 
           <SettingsSection variant="list" title="About">

@@ -65,14 +65,16 @@
     <button type="button" class="orgs-modal__btn orgs-modal__btn--primary" onclick={browseOrganizations}>
       Browse organizations
     </button>
-    <a
-      class="orgs-modal__btn"
-      href={UPLB_OSA_ORGANIZATIONS_URL}
-      target="_blank"
-      rel="noopener noreferrer"
-    >
-      Official OSA directory
-    </a>
+    {#if UPLB_OSA_ORGANIZATIONS_URL}
+      <a
+        class="orgs-modal__btn"
+        href={UPLB_OSA_ORGANIZATIONS_URL}
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        Official OSA directory
+      </a>
+    {/if}
     {#if !adminAuthStore.isLoggedIn}
       <button type="button" class="orgs-modal__btn" onclick={signUp}>
         Sign up to contribute

@@ -2,18 +2,15 @@
 import {
   COMMUNITY_LINKS,
   LEGAL_LINKS,
-  UPLB_TOOLS_URL,
+  GITHUB_ROOM_TBA_URL,
   DONATE_URL,
 } from "@constants/community-links";
 import {
   CAMPUS_DATA_LICENSE_SUMMARY,
   DATA_LICENSE_FAQ_PATH,
 } from "@constants/data-license";
+import { campusFeatures } from "../campus.config";
 import SponsorStrip from "./SponsorStrip.astro";
-
-const externalCommunityLinks = COMMUNITY_LINKS.filter(
-  (link) => link.href !== UPLB_TOOLS_URL,
-);
 ---
 
 <SponsorStrip />
@@ -21,18 +18,18 @@ const externalCommunityLinks = COMMUNITY_LINKS.filter(
 <footer class="site-footer">
   <nav class="site-footer__nav" aria-label="Site links">
     <span class="site-footer__group">
-      <a href="/wiki">Wiki</a>
+      {campusFeatures.wiki && <a href="/wiki">Wiki</a>}
       {LEGAL_LINKS.map((link) => <a href={link.href}>{link.label}</a>)}
-      <a href="/sponsors">Sponsors</a>
-      <a href={DONATE_URL}>Donate</a>
+      {campusFeatures.sponsorship && <a href="/sponsors">Sponsors</a>}
+      {campusFeatures.sponsorship && <a href={DONATE_URL}>Donate</a>}
     </span>
     <span class="site-footer__sep" aria-hidden="true">/</span>
     <span class="site-footer__group">
-      <a href={UPLB_TOOLS_URL} target="_blank" rel="noopener noreferrer">
-        UPLB Tools
+      <a href={GITHUB_ROOM_TBA_URL} target="_blank" rel="noopener noreferrer">
+        GitHub
       </a>
       {
-        externalCommunityLinks.map((link) => (
+        COMMUNITY_LINKS.map((link) => (
           <a href={link.href} target="_blank" rel="noopener noreferrer">
             {link.label}
           </a>
@@ -41,11 +38,7 @@ const externalCommunityLinks = COMMUNITY_LINKS.filter(
     </span>
   </nav>
   <p class="site-footer__note">
-    Room TBA is a student-run project under <a
-      href={UPLB_TOOLS_URL}
-      target="_blank"
-      rel="noopener noreferrer">UPLB Tools</a
-    >. It isn't an official UPLB website.
+    Student-run and independent. Not an official website of UP Visayas.
   </p>
   <p class="site-footer__note">
     {CAMPUS_DATA_LICENSE_SUMMARY}

@@ -43,6 +43,7 @@
   import SearchQuerySuggestion from "./SearchQuerySuggestion.svelte";
   import FinalExamSuggestion from "./FinalExamSuggestion.svelte";
   import Suggestion from "./Suggestion.svelte";
+  import { campusFeatures } from "../../../campus.config";
   import { savedPlaces } from "@lib/saved-places.svelte";
 
   let { onDismiss = () => {} }: { onDismiss?: () => void } = $props();
@@ -244,7 +245,7 @@
           : []),
         ...(roomFor === query ? scoreRooms(query, roomResults) : []),
         ...(classFor === query ? scoreClasses(query, classResults) : []),
-        ...searchTrail(query).map((hit) => ({
+        ...(campusFeatures.trail ? searchTrail(query) : []).map((hit) => ({
           value: hit.label,
           category: "trail" as const,
           secondary: hit.secondary,

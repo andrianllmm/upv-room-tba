@@ -50,21 +50,25 @@
   </button>
 
   <div class="desktop-top-bar__ecosystem">
-    <a class="family" href={UPLB_TOOLS_URL} target="_blank" rel="noopener">
-      <img src="/uplb-tools.png" alt="" width="18" height="22" />
-      <span>by UPLB Tools</span>
-    </a>
-    <a
-      class="desktop-top-bar__gradesim"
-      href={GRADESIM_URL}
-      target="_blank"
-      rel="noopener"
-      title="Open Elbi GradeSim to plan grades and compute GWA"
-    >
-      <GraduationCap size={14} aria-hidden="true" />
-      <span>GradeSim</span>
-      <ArrowUpRight size={13} aria-hidden="true" />
-    </a>
+    {#if UPLB_TOOLS_URL}
+      <a class="family" href={UPLB_TOOLS_URL} target="_blank" rel="noopener">
+        <img src="/uplb-tools.png" alt="" width="18" height="22" />
+        <span>by UPLB Tools</span>
+      </a>
+    {/if}
+    {#if GRADESIM_URL}
+      <a
+        class="desktop-top-bar__gradesim"
+        href={GRADESIM_URL}
+        target="_blank"
+        rel="noopener"
+        title="Open Elbi GradeSim to plan grades and compute GWA"
+      >
+        <GraduationCap size={14} aria-hidden="true" />
+        <span>GradeSim</span>
+        <ArrowUpRight size={13} aria-hidden="true" />
+      </a>
+    {/if}
   </div>
   <nav class="desktop-top-bar__nav" aria-label="Primary">
     {#each links as link (link.id)}

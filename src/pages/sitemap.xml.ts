@@ -14,7 +14,7 @@ import {
 } from "@lib/app-data";
 import { absoluteUrl } from "@lib/site";
 import { WIKI_PATHS } from "@lib/wiki-pages";
-import { campusTransit } from "../campus.config";
+import { campusFeatures, campusTransit } from "../campus.config";
 import { JEEPNEY_ROUTES } from "@constants/jeepney-routes";
 import {
   getTransitRoutePath,
@@ -32,9 +32,8 @@ export const GET: APIRoute = async () => {
     "/faq",
     "/privacy",
     "/terms",
-    ...WIKI_PATHS,
-    "/donate",
-    "/sponsors",
+    ...(campusFeatures.wiki ? [...WIKI_PATHS] : []),
+    ...(campusFeatures.sponsorship ? ["/donate", "/sponsors"] : []),
     "/room/",
     "/building/",
     "/division/",

@@ -254,12 +254,14 @@
       <div class="announcements__empty">
         <MegaphoneOff size={28} aria-hidden="true" />
         <p>There are no announcements right now.</p>
-        <p>Campus updates also go out on Facebook.</p>
-        <CommunityPlatformLink
-          brand="facebook"
-          href={FACEBOOK_URL}
-          label="Follow on Facebook"
-        />
+        {#if FACEBOOK_URL}
+          <p>Campus updates also go out on Facebook.</p>
+          <CommunityPlatformLink
+            brand="facebook"
+            href={FACEBOOK_URL}
+            label="Follow on Facebook"
+          />
+        {/if}
       </div>
     {/if}
     {#each rows as row (row.id)}

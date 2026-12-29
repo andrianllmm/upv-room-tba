@@ -1,6 +1,6 @@
 <script lang="ts">
   import ModalHeader from "./ModalHeader.svelte";
-  import { DISCORD_URL, MESSENGER_CONTRIBUTE_TARGET } from "@constants/community-links";
+  import { GITHUB_ROOM_TBA_URL } from "@constants/community-links";
 </script>
 
 <section class="privacy-modal">
@@ -46,8 +46,7 @@
 
     <p>
       Questions? Contact the team on
-      <a href={MESSENGER_CONTRIBUTE_TARGET} target="_blank" rel="noopener noreferrer">Messenger</a>
-      or <a href={DISCORD_URL} target="_blank" rel="noopener noreferrer">Discord</a>.
+      <a href={GITHUB_ROOM_TBA_URL} target="_blank" rel="noopener noreferrer">GitHub</a>.
     </p>
     <a class="privacy-modal__full-link" href="/privacy">View full policy</a>
   </div>

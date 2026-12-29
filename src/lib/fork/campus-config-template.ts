@@ -144,6 +144,23 @@ export const campusTransit: {
   routeDataModule: "src/constants/jeepney-routes.ts",
 };
 
+/** Parts of the app built on UPLB content. Turn one on after replacing its content. */
+export const campusFeatures: {
+  wiki: boolean;
+  sponsorship: boolean;
+  trail: boolean;
+  externalCampuses: boolean;
+} = {
+  /** Links to the /wiki guides. Off: vercel.json also redirects them home. */
+  wiki: false,
+  /** Donate and Sponsors links. Off: vercel.json also redirects them home. */
+  sponsorship: false,
+  /** Mount Makiling hiking trails. */
+  trail: false,
+  /** Neighbouring campuses on the map (UPOU, IRRI). */
+  externalCampuses: false,
+};
+
 /** Reference points inside campus bounds for the E2E suite (seeded by scripts/e2e-reset-db.ts). */
 export const campusTestFixtures = {
   buildingLat: ${lat},

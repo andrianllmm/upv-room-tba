@@ -12,25 +12,31 @@
   const { note, onfollow }: Props = $props();
 </script>
 
-<p class="follow-updates__note">{note}</p>
-<ul class="follow-updates__links">
-  <li>
-    <CommunityPlatformLink
-      brand="facebook"
-      href={FACEBOOK_URL}
-      label="UPLB Tools on Facebook"
-      onclick={onfollow}
-    />
-  </li>
-  <li>
-    <CommunityPlatformLink
-      brand="instagram"
-      href={INSTAGRAM_URL}
-      label="UPLB Tools on Instagram"
-      onclick={onfollow}
-    />
-  </li>
-</ul>
+{#if FACEBOOK_URL || INSTAGRAM_URL}
+  <p class="follow-updates__note">{note}</p>
+  <ul class="follow-updates__links">
+    {#if FACEBOOK_URL}
+      <li>
+        <CommunityPlatformLink
+          brand="facebook"
+          href={FACEBOOK_URL}
+          label="UPLB Tools on Facebook"
+          onclick={onfollow}
+        />
+      </li>
+    {/if}
+    {#if INSTAGRAM_URL}
+      <li>
+        <CommunityPlatformLink
+          brand="instagram"
+          href={INSTAGRAM_URL}
+          label="UPLB Tools on Instagram"
+          onclick={onfollow}
+        />
+      </li>
+    {/if}
+  </ul>
+{/if}
 
 <style>
   .follow-updates__note {

@@ -23,8 +23,10 @@ export const MESSENGER_MAINTAIN_TARGET =
   campusCommunity.messengerMaintainTarget;
 
 /** App-stable redirect URLs on room-tba (avoids messenger subdomain DNS cache misses). */
-export const MESSENGER_CONTRIBUTE_URL = `${ROOM_TBA_SITE_URL}/messenger/contribute`;
-export const MESSENGER_MAINTAIN_URL = `${ROOM_TBA_SITE_URL}/messenger/maintain`;
+export const MESSENGER_CONTRIBUTE_URL =
+  MESSENGER_CONTRIBUTE_TARGET && `${ROOM_TBA_SITE_URL}/messenger/contribute`;
+export const MESSENGER_MAINTAIN_URL =
+  MESSENGER_MAINTAIN_TARGET && `${ROOM_TBA_SITE_URL}/messenger/maintain`;
 
 /** Default volunteer-facing Messenger entry. */
 export const MESSENGER_URL = MESSENGER_CONTRIBUTE_URL;
@@ -36,7 +38,7 @@ export const COMMUNITY_LINKS = [
   { label: "Instagram", href: INSTAGRAM_URL },
   { label: "Discord", href: DISCORD_URL },
   { label: "Messenger", href: MESSENGER_CONTRIBUTE_URL },
-] as const;
+].filter((link) => link.href);
 
 export const LEGAL_LINKS = [
   { label: "FAQ", href: "/faq" },

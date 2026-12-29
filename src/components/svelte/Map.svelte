@@ -108,6 +108,7 @@
     TERRAIN_UNAVAILABLE_OFFLINE_MESSAGE,
     getTerrainTileJsonUrl,
   } from "@constants/map-terrain";
+  import { campusFeatures } from "../../campus.config";
   import {
     ISOCHRONE_CAP_MINUTES,
     VIRIDIS_STOPS,
@@ -3472,7 +3473,7 @@
   // Load external campuses footprint layers
   $effect(() => {
     const map = mapStore.mapInstance;
-    if (!map) return;
+    if (!map || !campusFeatures.externalCampuses) return;
     
     if (map.isStyleLoaded()) {
       ensureExternalCampusesLayers(map);

@@ -243,15 +243,21 @@
       </form>
     {/if}
 
-    <p class="feedback-panel__talk">
-      Prefer a conversation?
-      <CommunityPlatformLink
-        brand="messenger"
-        href={MESSENGER_CONTRIBUTE_URL}
-        label="Messenger"
-      />
-      <CommunityPlatformLink brand="discord" href={DISCORD_URL} label="Discord" />
-    </p>
+    {#if MESSENGER_CONTRIBUTE_URL || DISCORD_URL}
+      <p class="feedback-panel__talk">
+        Prefer a conversation?
+        {#if MESSENGER_CONTRIBUTE_URL}
+          <CommunityPlatformLink
+            brand="messenger"
+            href={MESSENGER_CONTRIBUTE_URL}
+            label="Messenger"
+          />
+        {/if}
+        {#if DISCORD_URL}
+          <CommunityPlatformLink brand="discord" href={DISCORD_URL} label="Discord" />
+        {/if}
+      </p>
+    {/if}
   </div>
 </div>
 
