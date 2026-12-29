@@ -25,7 +25,7 @@ Copied by hand from the AY 2026-2027 undergraduate calendar above, released 30 A
 
 - **Left out:** dates for staff only, advance registration and UPCAT (no dates given), and Iloilo City Charter Day.
 - **Lunar New Year** is on 6 February 2027. The PDF says 17 February, which was the 2026 date.
-- **2027 holidays** are pending a presidential proclamation. Check them once it is out.
+- **2027 holidays** match [Proclamation No. 1427](https://lawphil.net/executive/proc/proc2026/proc_1427_2026.html). Eid'l Fitr and Eid'l Adha are estimates until their own proclamations are out.
 - **Grade submission** shows the last day of the printed range.
 
 Each new year, add a file and list it in `src/lib/campus-calendars.ts`, then add its terms in the app.
