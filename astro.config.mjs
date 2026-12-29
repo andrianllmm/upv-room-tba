@@ -47,10 +47,6 @@ export default defineConfig({
           "terms/index.html",
           "faq/index.html",
           "changelog/index.html",
-          "sponsors/index.html",
-          "donate/index.html",
-          "wiki/emergency-hotlines/index.html",
-          "wiki/campus-curfew/index.html",
         ],
         // #716: desktop-only.css is never fetched by mobile viewports at
         // runtime — don't undo that by precaching it into every install
@@ -197,8 +193,7 @@ export default defineConfig({
       includeAssets: ["favicon.ico", "apple-touch-icon.png"],
       manifest: {
         name: "Room TBA",
-        description:
-          "An open-source website built to help UPLB students find their rooms across the Los Baños campus",
+        description: campusSite.description,
         theme_color: "#a30e00",
         icons: [
           {
@@ -235,14 +230,15 @@ export default defineConfig({
 
   redirects: {
     "/contribute": "/?contribute=1",
-    // The money report moved to the org site; keep both old paths alive.
-    "/wiki/transparency": "https://www.uplb.tools/transparency",
-    "/transparency": "https://www.uplb.tools/transparency",
-    "/discord": campusCommunity.discordUrl,
-    "/messenger": MESSENGER_CONTRIBUTE_TARGET,
-    "/messenger/contribute": MESSENGER_CONTRIBUTE_TARGET,
-    "/messenger/maintain": MESSENGER_MAINTAIN_TARGET,
-    "/maintain": MESSENGER_MAINTAIN_TARGET,
+    ...Object.fromEntries(
+      Object.entries({
+        "/discord": campusCommunity.discordUrl,
+        "/messenger": MESSENGER_CONTRIBUTE_TARGET,
+        "/messenger/contribute": MESSENGER_CONTRIBUTE_TARGET,
+        "/messenger/maintain": MESSENGER_MAINTAIN_TARGET,
+        "/maintain": MESSENGER_MAINTAIN_TARGET,
+      }).filter(([, target]) => target),
+    ),
   },
 
   // adapter: vercel(),
