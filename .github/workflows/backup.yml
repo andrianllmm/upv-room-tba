@@ -1,8 +1,9 @@
 name: Database backup
 
+# Nightly at 02:00 Philippine time, or by hand from the Actions tab.
 on:
   schedule:
-    - cron: "0 2 * * *"
+    - cron: "0 18 * * *"
   workflow_dispatch:
 
 concurrency:
@@ -35,9 +36,22 @@ jobs:
             -e PROD_DATABASE_URL \
             -v "$PWD/backups:/backups" \
             postgres:17-alpine \
-            sh -c "pg_dump \"\$PROD_DATABASE_URL\" --format=custom --file=\"/backups/${base}.dump\" && pg_dump \"\$PROD_DATABASE_URL\" --format=plain --file=\"/backups/${base}.sql\""
+            sh -c "pg_dump \"\$PROD_DATABASE_URL\" --format=custom --no-owner --no-privileges --file=\"/backups/${base}.dump\""
           echo "dump_path=backups/${base}.dump" >> "$GITHUB_OUTPUT"
-          echo "Backup completed: ${base}.dump"
+      - name: Encrypt
+        id: encrypt
+        env:
+          BACKUP_PASSPHRASE: ${{ secrets.BACKUP_PASSPHRASE }}
+          DUMP_PATH: ${{ steps.dump.outputs.dump_path }}
+        run: |
+          if [ -z "$BACKUP_PASSPHRASE" ]; then
+            echo "::error::BACKUP_PASSPHRASE secret not set"
+            exit 1
+          fi
+          gpg --batch --yes --symmetric --cipher-algo AES256 \
+            --passphrase-fd 0 --output "${DUMP_PATH}.gpg" "$DUMP_PATH" \
+            <<< "$BACKUP_PASSPHRASE"
+          echo "path=${DUMP_PATH}.gpg" >> "$GITHUB_OUTPUT"
       - name: Upload long-term copy to R2
         env:
           R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
@@ -45,10 +59,11 @@ jobs:
           R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
           R2_BUCKET_NAME: ${{ secrets.R2_BUCKET_NAME }}
           R2_BACKUP_PREFIX: ${{ vars.R2_BACKUP_PREFIX }}
-        run: bun scripts/upload-db-backup-to-r2.ts "${{ steps.dump.outputs.dump_path }}"
+        run: bun scripts/upload-db-backup-to-r2.ts "${{ steps.encrypt.outputs.path }}"
       - name: Upload artifact
         uses: actions/upload-artifact@v7
         with:
           name: db-backup-${{ github.run_id }}
-          path: backups/
-          retention-days: 7
+          path: ${{ steps.encrypt.outputs.path }}
+          retention-days: 90
+          if-no-files-found: error
