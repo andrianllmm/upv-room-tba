@@ -1,5 +1,7 @@
 /** Campus data + basemap license policy (shared copy for FAQ, terms, UI). */
 
+import { campusIdentity } from "../campus.config";
+
 export const SOFTWARE_LICENSE = "MIT";
 export const CAMPUS_DATA_LICENSE = "CC-BY 4.0";
 export const CAMPUS_DATA_LICENSE_URL =
@@ -22,5 +24,4 @@ export const CAMPUS_DATA_LICENSE_SUMMARY =
 export const CONTRIBUTOR_LICENSE_CONSENT =
   "Approved suggestions are licensed CC-BY 4.0.";
 
-export const CONTRIBUTOR_LICENSE_GRANT =
-  "By submitting content that is approved and published, you grant UPLB Tools a perpetual, worldwide, royalty-free license to use, display, and redistribute that campus map data under Creative Commons Attribution 4.0 International (CC-BY 4.0).";
+export const CONTRIBUTOR_LICENSE_GRANT = `By submitting content that is approved and published, you grant the ${campusIdentity.maintainer} team a perpetual, worldwide, royalty-free license to use, display, and redistribute that campus map data under Creative Commons Attribution 4.0 International (CC-BY 4.0).`;

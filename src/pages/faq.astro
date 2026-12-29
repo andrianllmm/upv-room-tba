@@ -14,6 +14,7 @@ import {
   OSM_COPYRIGHT_URL,
   SOFTWARE_LICENSE,
 } from "@constants/data-license";
+import { campusFeatures, campusIdentity } from "../campus.config";
 
 const reportIssueUrl = `${GITHUB_ROOM_TBA_URL}/issues/new/choose`;
 ---
@@ -39,13 +40,20 @@ const reportIssueUrl = `${GITHUB_ROOM_TBA_URL}/issues/new/choose`;
 
     <article class="faq-body">
       <details class="faq-item" id="official">
-        <summary>Is Room TBA an official UPLB site?</summary>
+        <summary>Is Room TBA an official {campusIdentity.shortName} site?</summary>
         <div class="faq-answer">
           <p>
-            No. Room TBA is a student-run community tool under UPLB Tools. It isn't
-            affiliated with, endorsed by, or operated by the University of
-            the Philippines Los Baños. For enrollment, grades, or official
-            announcements, use university channels.
+            No. Room TBA is student-run and independent. It isn't affiliated
+            with, endorsed by, or operated by the {campusIdentity.fullName}.
+            For enrollment, grades, or official announcements, use university
+            channels.
+          </p>
+          <p>
+            It is built on the open-source <a
+              href="https://github.com/uplbtools/room-tba"
+              target="_blank"
+              rel="noopener noreferrer">Room TBA</a
+            > made by UPLB Tools for UP Los Baños.
           </p>
         </div>
       </details>
@@ -69,7 +77,7 @@ const reportIssueUrl = `${GITHUB_ROOM_TBA_URL}/issues/new/choose`;
               Room dots on the model are placement markers aligned to the
               footprint. They are <strong>not</strong> official floor plans.
               Where an editor has not placed a room by hand, the marker's floor
-              is read from the room code (<code>PS B-203</code> → floor 2) and
+              is read from the room code (<code>203</code> → floor 2) and
               its spot on that floor is an estimate along the corridor.
             </li>
             <li>
@@ -90,6 +98,7 @@ const reportIssueUrl = `${GITHUB_ROOM_TBA_URL}/issues/new/choose`;
         </div>
       </details>
 
+      {campusFeatures.classes && (
       <details class="faq-item" id="schedules">
         <summary>Where does class and room schedule data come from?</summary>
         <div class="faq-answer">
@@ -99,7 +108,7 @@ const reportIssueUrl = `${GITHUB_ROOM_TBA_URL}/issues/new/choose`;
             and similar sections. Sections without a room in AMIS show as
             unassigned. Room schedules list lecture, lab, and similar sections
             that have an assigned room. Thesis and special-problem style rows
-            usually have no facility in AMIS, so they often don't appear on a
+            usually have no facility in AMIS, so they often don&#39;t appear on a
             room timetable.
           </p>
           <p>
@@ -109,10 +118,13 @@ const reportIssueUrl = `${GITHUB_ROOM_TBA_URL}/issues/new/choose`;
           </p>
         </div>
       </details>
+      )}
 
       <details class="faq-item" id="missing">
-        <summary>Why is my class or room missing?</summary>
+        <summary>Why is my {campusFeatures.classes ? "class or room" : "room or building"} missing?</summary>
         <div class="faq-answer">
+          {campusFeatures.classes ? (
+          <>
           <p>Here are the common reasons.</p>
           <ul>
             <li>
@@ -120,13 +132,20 @@ const reportIssueUrl = `${GITHUB_ROOM_TBA_URL}/issues/new/choose`;
               thesis or special problem with no facility in AMIS).
             </li>
             <li>
-              The AMIS facility string doesn't match our room codes yet (aliases
+              The AMIS facility string doesn&#39;t match our room codes yet (aliases
               and typos). Volunteers track that as data work.
             </li>
             <li>
-              The building or room hasn't been added to the map database.
+              The building or room hasn&#39;t been added to the map database.
             </li>
           </ul>
+          </>
+          ) : (
+          <p>
+            Volunteers are still adding the campus, so it probably hasn&#39;t been
+            mapped yet.
+          </p>
+          )}
           <p>
             See also how to
             <a href="#report">report wrong or missing data</a>.
@@ -140,8 +159,8 @@ const reportIssueUrl = `${GITHUB_ROOM_TBA_URL}/issues/new/choose`;
           <p>
             Open a GitHub issue (<a href={reportIssueUrl} target="_blank" rel="noopener noreferrer"
               >Report wrong data</a
-            >) with the room code, building name or class section and what's
-            wrong. Signed-in contributors can use <strong>Suggest an edit</strong> in
+            >) with the room code, building name{campusFeatures.classes ? " or class section" : ""} and
+            what's wrong. Signed-in contributors can use <strong>Suggest an edit</strong> in
             the app for many map fields.
           </p>
         </div>
@@ -170,7 +189,7 @@ const reportIssueUrl = `${GITHUB_ROOM_TBA_URL}/issues/new/choose`;
             <li>
               <strong>App code</strong> is {
                 SOFTWARE_LICENSE
-              }. You can fork it for another campus, but replace the UPLB data.
+              }. You can fork it for another campus, but replace the campus data.
             </li>
             <li>
               <strong>Community campus map data</strong> (buildings, rooms,
@@ -179,7 +198,7 @@ const reportIssueUrl = `${GITHUB_ROOM_TBA_URL}/issues/new/choose`;
                 href={CAMPUS_DATA_LICENSE_URL}
                 target="_blank"
                 rel="noopener noreferrer">{CAMPUS_DATA_LICENSE}</a
-              >. Credit Room TBA / UPLB Tools.
+              >. Credit {campusIdentity.maintainer}.
             </li>
             <li>
               <strong>OpenStreetMap</strong> basemap tiles and building
@@ -190,12 +209,14 @@ const reportIssueUrl = `${GITHUB_ROOM_TBA_URL}/issues/new/choose`;
                 rel="noopener noreferrer">ODbL</a
               >. Keep OSM attribution.
             </li>
+            {campusFeatures.classes && (
             <li>
               <strong>AMIS/CRS class schedules</strong> and similar university
               imports are not offered for bulk redistribution under an open
-              license. Use the app, but don't scrape and republish the registrar
+              license. Use the app, but don&#39;t scrape and republish the registrar
               feed.
             </li>
+            )}
           </ul>
           <p>
             Binding wording for contributors is in the

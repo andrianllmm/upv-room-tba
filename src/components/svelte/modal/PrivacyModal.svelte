@@ -1,19 +1,19 @@
 <script lang="ts">
   import ModalHeader from "./ModalHeader.svelte";
   import { GITHUB_ROOM_TBA_URL } from "@constants/community-links";
+  import { campusIdentity } from "../../../campus.config";
 </script>
 
 <section class="privacy-modal">
   <ModalHeader
     title="Privacy Policy"
-    description="Last updated June 29, 2026."
+    description="Last updated December 29, 2026."
   />
 
   <div class="privacy-modal__scroll map-chrome-scroll">
     <p>
-      Room TBA is a free UPLB campus map and schedule finder maintained by
-      volunteers. It isn't an official University of the Philippines Los Baños
-      website.
+      Room TBA is a free, student-run {campusIdentity.shortName} campus map maintained by
+      volunteers. It isn't an official {campusIdentity.fullName} website.
     </p>
 
     <section>

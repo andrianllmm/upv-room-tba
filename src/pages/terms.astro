@@ -15,6 +15,7 @@ import {
   OSM_COPYRIGHT_URL,
   SOFTWARE_LICENSE,
 } from "@constants/data-license";
+import { campusFeatures, campusIdentity } from "../campus.config";
 ---
 
 <Layout
@@ -31,7 +32,7 @@ import {
     <header class="hero">
       <h1>Terms of Service</h1>
       <p class="lede">
-        This page was last updated on July 28, 2026. By using Room TBA you agree to these terms.
+        This page was last updated on December 29, 2026. By using Room TBA you agree to these terms.
         The service is provided by student volunteers.
       </p>
     </header>
@@ -40,17 +41,17 @@ import {
       <section>
         <h2>The service</h2>
         <p>
-          Room TBA helps UPLB students find rooms, buildings, schedules, and
-          campus events on a map. We provide the site <strong>as is</strong>,
+          Room TBA helps {campusIdentity.shortName} students find rooms, buildings,
+          and campus events on a map. We provide the site <strong>as is</strong>,
           free of charge, without guaranteed uptime, accuracy, or completeness.
         </p>
       </section>
 
       <section>
-        <h2>Not official UPLB</h2>
+        <h2>Not official {campusIdentity.shortName}</h2>
         <p>
-          Room TBA is a community tool. It isn't affiliated with, endorsed by,
-          or operated by the University of the Philippines Los Baños. Don't
+          Room TBA is student-run and independent. It isn't affiliated with,
+          endorsed by, or operated by the {campusIdentity.fullName}. Don't
           rely on it as your only source for enrollment, room assignments, or
           official announcements.
         </p>
@@ -59,10 +60,9 @@ import {
       <section>
         <h2>Data accuracy</h2>
         <p>
-          Schedules and locations are crowd-maintained and imported from sources
-          such as AMIS exports. They can be wrong, stale, or missing, especially
-          during change of matriculation. Always verify critical information
-          with your instructor, department, or official university channels.
+          Locations are crowd-maintained and can be wrong, stale, or missing.
+          Always verify critical information with your instructor, department,
+          or official university channels.
         </p>
       </section>
 
@@ -111,7 +111,7 @@ import {
               href={CAMPUS_DATA_LICENSE_URL}
               target="_blank"
               rel="noopener noreferrer">{CAMPUS_DATA_LICENSE}</a
-            >. Credit Room TBA / UPLB Tools when you reuse that data.
+            >. Credit {campusIdentity.maintainer} when you reuse that data.
           </li>
           <li>
             <strong>Basemap and OpenStreetMap.</strong> Map tiles and OSM
@@ -127,6 +127,7 @@ import {
               rel="noopener noreferrer">MapTiler</a
             > terms.
           </li>
+          {campusFeatures.classes && (
           <li>
             <strong>University system imports.</strong> Class schedules and
             related rows imported from AMIS/CRS, OUR finals, OSA directories, and
@@ -134,6 +135,7 @@ import {
             <strong>not</strong> offered under an open bulk-redistribution
             license.
           </li>
+          )}
           <li>
             <strong>Path network.</strong> The campus walking network used by the
             travel-time tools is derived from <a
@@ -159,19 +161,21 @@ import {
             Upload illegal, harassing, or unrelated content through editor
             tools.
           </li>
-          <li>Impersonate official UPLB offices or staff.</li>
+          <li>Impersonate official {campusIdentity.shortName} offices or staff.</li>
         </ul>
       </section>
 
+      {campusFeatures.sponsorship && (
       <section>
         <h2>Sponsored content</h2>
         <p>
           We may display clearly labeled promotions from local businesses to
           fund the project. Sponsored content does not imply endorsement by
-          UPLB or UPLB Tools. We reserve the right to accept or reject any
+          {campusIdentity.shortName} or {campusIdentity.maintainer}. We reserve the right to accept or reject any
           sponsor.
         </p>
       </section>
+      )}
 
       <section>
         <h2>Disclaimer of warranties</h2>
@@ -185,7 +189,7 @@ import {
       <section>
         <h2>Limitation of liability</h2>
         <p>
-          To the fullest extent permitted by law, UPLB Tools volunteers and
+          To the fullest extent permitted by law, {campusIdentity.maintainer} volunteers and
           contributors are not liable for any indirect, incidental, or
           consequential damages arising from your use of Room TBA, including
           missed classes, wrong rooms, or lost data.
