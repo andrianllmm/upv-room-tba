@@ -4,33 +4,35 @@
 
 # Room TBA
 
-**Saan sa UPLB ang \___?**
+**Saan sa UPV ang \___?**
 
-[![Live app](https://img.shields.io/badge/open-room--tba.uplb.tools-maroon?style=for-the-badge)](https://room-tba.uplb.tools)
+[![Live app](https://img.shields.io/badge/open-upv--room--tba.vercel.app-maroon?style=for-the-badge)](https://upv-room-tba.vercel.app)
 [![MIT](https://img.shields.io/badge/license-MIT-brightgreen?style=flat-square)](LICENSE)
 [![Bun](https://img.shields.io/badge/bun-1.3+-black?style=flat-square&logo=bun)](https://bun.sh)
 [![Astro](https://img.shields.io/badge/Astro-7-BC52EE?style=flat-square&logo=astro)](https://astro.build)
 [![Vercel OSS Program](https://vercel.com/oss/program-badge.svg)](https://vercel.com/oss)
 
-_One campus map holds the schedules, buildings, jeepney routes and the answer to "where is PSLH A?"_
+_One campus map for the rooms, buildings, dorms and places at UP Visayas Miagao._
 
-[Open the map](https://room-tba.uplb.tools) | [Wiki](https://room-tba.uplb.tools/wiki) | [FAQ](https://room-tba.uplb.tools/faq) | [Report wrong data](https://github.com/uplbtools/room-tba/issues/new/choose) | [Changelog](https://room-tba.uplb.tools/changelog)
+[Open the map](https://upv-room-tba.vercel.app) | [FAQ](https://upv-room-tba.vercel.app/faq) | [Report wrong data](https://github.com/andrianllmm/upv-room-tba/issues/new/choose) | [Changelog](https://upv-room-tba.vercel.app/changelog)
 
 </div>
 
 ---
 
+> This is the UP Visayas fork of [Room TBA](https://github.com/uplbtools/room-tba) by UPLB Tools. Class schedules, the planner, the wiki, transit, 3D terrain and donations are off here, so the parts below about them describe the original. See [UPV map data](docs/upv-data.md) for what this fork covers.
+
 With the GradeSim extension, you can open the class planner inside AMIS and see the professor names available to your own AMIS session. Imported names stay in extension storage, separate from account-synced professor notes and shared plans. The dedicated `/amis-planner` page permits framing only by AMIS and doesn't load analytics. Other pages keep their framing ban.
 
 ## What this is
 
-**Room TBA** is a map-first web app for [UPLB](https://uplb.edu.ph) students. You search a room code, building nickname or course, and the app puts it on the campus map. It shows schedules when we have them and keeps working when the signal drops.
+**Room TBA** is a map-first web app for [UPV](https://www.upv.edu.ph) students. You search a room code, building nickname or course, and the app puts it on the campus map. It shows schedules when we have them and keeps working when the signal drops.
 
 You don't need an account to browse. Editors and contributors fix data in the same app through a login popup on the map, not a separate admin site.
 
 Under the hood it's a campus platform, not a UPLB-only app. The engine (map UI, search, schedules, offline cache, editor and planner) is kept apart from campus data behind one config file, and independent forks run it at [other universities](#running-at-other-campuses).
 
-## By the numbers
+## By the numbers (UPLB)
 
 - **58 buildings** and their rooms mapped, searchable, and routable on one campus map
 - **94,000+ class sections** imported across **9 academic terms** (AY 2023 to present)
@@ -57,7 +59,7 @@ Under the hood it's a campus platform, not a UPLB-only app. The engine (map UI, 
 | What do I have today                | Today view (`/today`) lists your plan's classes for today, tomorrow and the rest of the week. One tap routes the day on the map with total walking time and distance (`/today?route=1`) |
 | Course Planner explainer            | [Four-panel, screenshot-ready guide](https://room-tba.uplb.tools/pubmat/course-planner/)                                                                                                |
 | Final exam time & room              | Search a course code for the finals panel, or open the room panel during finals week                                                                                                    |
-| Academic calendar                   | [/calendar](https://room-tba.uplb.tools/calendar) shows term windows on a year timeline, and the term picker opens it too                                                               |
+| Academic calendar                   | [/calendar](https://upv-room-tba.vercel.app/calendar) shows term windows on a year timeline, and the term picker opens it too                                                               |
 | Building location                   | Map, pins, directions, Google Maps                                                                                                                                                      |
 | Compare dorm listings               | Verified dorms link to their Kubo listing when available                                                                                                                                |
 | Landmarks, services, orgs & offices | Map filters and the App menu, distinct map pins, and shareable detail links                                                                                                             |
@@ -69,7 +71,7 @@ Under the hood it's a campus platform, not a UPLB-only app. The engine (map UI, 
 | Measure a route                     | Map tools → Measure route, then drop waypoints for walk, cycle and car times                                                                                                            |
 | 3D view                             | Buildings + Makiling terrain (online)                                                                                                                                                   |
 | Satellite imagery                   | Map tools → View → Satellite, with locally changed historical imagery back to 2015 when online                                                                                          |
-| Common questions                    | [Student FAQ](https://room-tba.uplb.tools/faq) (3D models, data sources, offline)                                                                                                       |
+| Common questions                    | [Student FAQ](https://upv-room-tba.vercel.app/faq) (3D models, data sources, offline)                                                                                                       |
 | Tell us something is wrong          | Settings → Feedback (free text, optional contact), or the team on Messenger or Discord                                                                                                  |
 | Understand section names            | Wiki guide to the A–H / S–Z class time blocks                                                                                                                                           |
 | Find emergency contacts             | Menu → Emergency hotlines, which work offline                                                                                                                                           |
@@ -147,12 +149,14 @@ Contributor notes are in [AGENTS.md](AGENTS.md).
 ### Setup
 
 ```sh
-git clone https://github.com/uplbtools/room-tba.git
-cd room-tba
+git clone https://github.com/andrianllmm/upv-room-tba.git
+cd upv-room-tba
 cp .env.example .env.local
 # Fill DATABASE_URL (staging pooler) and ADMIN_SESSION_SECRET. See .env.example for prod and E2E URLs.
 
 bun install
+bunx drizzle-kit push # empty database only
+bun run seed:upv
 bun dev
 ```
 
@@ -276,7 +280,7 @@ Versions follow semver. Pushes to `main` run [semantic-release](https://semantic
 
 Team page: [uplb.tools/people](https://www.uplb.tools/people) · Press kit: [uplb.tools/press](https://www.uplb.tools/press)
 
-Org: [uplbtools](https://github.com/uplbtools) · Campus tool, not an official UPLB product.
+Org: [uplbtools](https://github.com/uplbtools) · Campus tool, not an official UPLB or UPV product.
 
 ---
 
@@ -339,6 +343,7 @@ After you think you've replaced everything, run `bun run fork:check`. It scans f
 | ------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------- |
 | Application code                                                         | [MIT](LICENSE)                                                                                                |
 | Community campus map data (buildings, rooms, dorms, orgs, pins, aliases) | [CC-BY 4.0](https://creativecommons.org/licenses/by/4.0/)                                                     |
+| UPV starting map data ([sources](docs/upv-data.md)) | [ODbL](https://www.openstreetmap.org/copyright) |
 | OpenStreetMap basemap / footprints                                       | [ODbL](https://www.openstreetmap.org/copyright) (+ [MapTiler](https://www.maptiler.com/copyright/) for tiles) |
 | AMIS/CRS, OUR, OSA imports                                               | Not offered under an open bulk license                                                                        |
 
@@ -348,6 +353,6 @@ Use the code, fork it, teach with it. If you deploy a fork for another campus, c
 
 <div align="center">
 
-**[room-tba.uplb.tools](https://room-tba.uplb.tools)**
+**[upv-room-tba.vercel.app](https://upv-room-tba.vercel.app)**
 
 </div>
