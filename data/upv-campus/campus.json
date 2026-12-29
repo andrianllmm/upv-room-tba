@@ -1,5 +1,5 @@
 {
-  "_source": "Names, positions and hours: © OpenStreetMap contributors, ODbL 1.0, read 2026-12-29. Terms: UPV AY 2026-2027 undergraduate calendar. See docs/upv-data.md.",
+  "_source": "Names, positions and hours: © OpenStreetMap contributors, ODbL 1.0, read 2026-12-29. Terms: UPV AY 2026-2027 undergraduate calendar. Rooms: UPV CAS Student Council floor plans and the CAS final exam schedule, second semester AY 2024-2025, UPV Teaching and Learning Resource Center pages and the 2026 UPV Citizen's Charter. See docs/upv-data.md.",
   "terms": [
     {
       "id": 20261,
@@ -912,6 +912,500 @@
       "lat": 10.640172,
       "lon": 122.228859,
       "osm": "https://www.openstreetmap.org/way/1527781331"
+    }
+  ],
+  "rooms": [
+    {
+      "code": "R101",
+      "fullName": "CAS Room 101",
+      "building": "Tomas Fonacier Hall",
+      "category": "classroom",
+      "directions": "Ground floor of Tomas Fonacier Hall.",
+      "aliases": ["CAS 101", "Room 101"]
+    },
+    {
+      "code": "R102",
+      "fullName": "CAS Room 102",
+      "building": "Tomas Fonacier Hall",
+      "category": "classroom",
+      "directions": "Ground floor of Tomas Fonacier Hall.",
+      "aliases": ["CAS 102", "Room 102"]
+    },
+    {
+      "code": "R103",
+      "fullName": "CAS Room 103",
+      "building": "Tomas Fonacier Hall",
+      "category": "classroom",
+      "directions": "Ground floor of Tomas Fonacier Hall.",
+      "aliases": ["CAS 103", "Room 103"]
+    },
+    {
+      "code": "R104",
+      "fullName": "CAS Room 104",
+      "building": "Tomas Fonacier Hall",
+      "category": "classroom",
+      "directions": "Ground floor of Tomas Fonacier Hall.",
+      "aliases": ["CAS 104", "Room 104"]
+    },
+    {
+      "code": "R105",
+      "fullName": "CAS Room 105",
+      "building": "Tomas Fonacier Hall",
+      "category": "classroom",
+      "directions": "Ground floor of Tomas Fonacier Hall.",
+      "aliases": ["CAS 105", "Room 105"]
+    },
+    {
+      "code": "R106",
+      "fullName": "CAS Room 106",
+      "building": "Tomas Fonacier Hall",
+      "category": "classroom",
+      "directions": "Ground floor of Tomas Fonacier Hall.",
+      "aliases": ["CAS 106", "Room 106"]
+    },
+    {
+      "code": "R107",
+      "fullName": "CAS Room 107",
+      "building": "Tomas Fonacier Hall",
+      "category": "classroom",
+      "directions": "Ground floor of Tomas Fonacier Hall.",
+      "aliases": ["CAS 107", "Room 107"]
+    },
+    {
+      "code": "R108",
+      "fullName": "CAS Room 108",
+      "building": "Tomas Fonacier Hall",
+      "category": "classroom",
+      "directions": "Ground floor of Tomas Fonacier Hall.",
+      "aliases": ["CAS 108", "Room 108"]
+    },
+    {
+      "code": "R109",
+      "fullName": "CAS Room 109",
+      "building": "Tomas Fonacier Hall",
+      "category": "classroom",
+      "directions": "Ground floor of Tomas Fonacier Hall.",
+      "aliases": ["CAS 109", "Room 109"]
+    },
+    {
+      "code": "R110",
+      "fullName": "CAS Room 110",
+      "building": "Tomas Fonacier Hall",
+      "category": "classroom",
+      "directions": "Ground floor of Tomas Fonacier Hall.",
+      "aliases": ["CAS 110", "Room 110"]
+    },
+    {
+      "code": "R111",
+      "fullName": "CAS Room 111",
+      "building": "Tomas Fonacier Hall",
+      "category": "classroom",
+      "directions": "Ground floor of Tomas Fonacier Hall.",
+      "aliases": ["CAS 111", "Room 111"]
+    },
+    {
+      "code": "R112",
+      "fullName": "CAS Room 112",
+      "building": "Tomas Fonacier Hall",
+      "category": "classroom",
+      "directions": "Ground floor of Tomas Fonacier Hall.",
+      "aliases": ["CAS 112", "Room 112"]
+    },
+    {
+      "code": "R113",
+      "fullName": "CAS Room 113",
+      "building": "Tomas Fonacier Hall",
+      "category": "classroom",
+      "directions": "Ground floor of Tomas Fonacier Hall.",
+      "aliases": ["CAS 113", "Room 113"]
+    },
+    {
+      "code": "R114",
+      "fullName": "CAS Room 114",
+      "building": "Tomas Fonacier Hall",
+      "category": "classroom",
+      "directions": "Ground floor of Tomas Fonacier Hall.",
+      "aliases": ["CAS 114", "Room 114"]
+    },
+    {
+      "code": "R201",
+      "fullName": "CAS Room 201",
+      "building": "Tomas Fonacier Hall",
+      "category": "classroom",
+      "directions": "Second floor of Tomas Fonacier Hall.",
+      "aliases": ["CAS 201", "Room 201"]
+    },
+    {
+      "code": "R202",
+      "fullName": "CAS Room 202",
+      "building": "Tomas Fonacier Hall",
+      "category": "classroom",
+      "directions": "Second floor of Tomas Fonacier Hall.",
+      "aliases": ["CAS 202", "Room 202"]
+    },
+    {
+      "code": "R203",
+      "fullName": "CAS Room 203",
+      "building": "Tomas Fonacier Hall",
+      "category": "classroom",
+      "directions": "Second floor of Tomas Fonacier Hall.",
+      "aliases": ["CAS 203", "Room 203"]
+    },
+    {
+      "code": "R204",
+      "fullName": "CAS Room 204",
+      "building": "Tomas Fonacier Hall",
+      "category": "classroom",
+      "directions": "Second floor of Tomas Fonacier Hall.",
+      "aliases": ["CAS 204", "Room 204"]
+    },
+    {
+      "code": "R205",
+      "fullName": "CAS Room 205",
+      "building": "Tomas Fonacier Hall",
+      "category": "classroom",
+      "directions": "Second floor of Tomas Fonacier Hall.",
+      "aliases": ["CAS 205", "Room 205"]
+    },
+    {
+      "code": "R206",
+      "fullName": "CAS Room 206",
+      "building": "Tomas Fonacier Hall",
+      "category": "classroom",
+      "directions": "Second floor of Tomas Fonacier Hall.",
+      "aliases": ["CAS 206", "Room 206"]
+    },
+    {
+      "code": "R207",
+      "fullName": "CAS Room 207",
+      "building": "Tomas Fonacier Hall",
+      "category": "classroom",
+      "directions": "Second floor of Tomas Fonacier Hall.",
+      "aliases": ["CAS 207", "Room 207"]
+    },
+    {
+      "code": "R208",
+      "fullName": "CAS Room 208",
+      "building": "Tomas Fonacier Hall",
+      "category": "classroom",
+      "directions": "Second floor of Tomas Fonacier Hall.",
+      "aliases": ["CAS 208", "Room 208"]
+    },
+    {
+      "code": "R209",
+      "fullName": "CAS Room 209",
+      "building": "Tomas Fonacier Hall",
+      "category": "classroom",
+      "directions": "Second floor of Tomas Fonacier Hall.",
+      "aliases": ["CAS 209", "Room 209"]
+    },
+    {
+      "code": "R210",
+      "fullName": "CAS Room 210",
+      "building": "Tomas Fonacier Hall",
+      "category": "classroom",
+      "directions": "Second floor of Tomas Fonacier Hall.",
+      "aliases": ["CAS 210", "Room 210"]
+    },
+    {
+      "code": "R211",
+      "fullName": "CAS Room 211",
+      "building": "Tomas Fonacier Hall",
+      "category": "classroom",
+      "directions": "Second floor of Tomas Fonacier Hall.",
+      "aliases": ["CAS 211", "Room 211"]
+    },
+    {
+      "code": "R212",
+      "fullName": "CAS Room 212",
+      "building": "Tomas Fonacier Hall",
+      "category": "classroom",
+      "directions": "Second floor of Tomas Fonacier Hall.",
+      "aliases": ["CAS 212", "Room 212"]
+    },
+    {
+      "code": "R213",
+      "fullName": "CAS Room 213",
+      "building": "Tomas Fonacier Hall",
+      "category": "classroom",
+      "directions": "Second floor of Tomas Fonacier Hall.",
+      "aliases": ["CAS 213", "Room 213"]
+    },
+    {
+      "code": "B6",
+      "fullName": "CAS Room B-6",
+      "building": "Tomas Fonacier Hall",
+      "category": "classroom",
+      "directions": "Basement of Tomas Fonacier Hall.",
+      "aliases": ["CAS B6", "Room B-6"]
+    },
+    {
+      "code": "B15",
+      "fullName": "CAS Room B-15",
+      "building": "Tomas Fonacier Hall",
+      "directions": "Basement of Tomas Fonacier Hall.",
+      "aliases": ["CAS B15", "Room B-15"]
+    },
+    {
+      "code": "B16",
+      "fullName": "CAS Room B-16",
+      "building": "Tomas Fonacier Hall",
+      "directions": "Basement of Tomas Fonacier Hall.",
+      "aliases": ["CAS B16", "Room B-16"]
+    },
+    {
+      "code": "B17",
+      "fullName": "CAS Room B-17",
+      "building": "Tomas Fonacier Hall",
+      "directions": "Basement of Tomas Fonacier Hall.",
+      "aliases": ["CAS B17", "Room B-17"]
+    },
+    {
+      "code": "B18",
+      "fullName": "CAS Room B-18",
+      "building": "Tomas Fonacier Hall",
+      "directions": "Basement of Tomas Fonacier Hall.",
+      "aliases": ["CAS B18", "Room B-18"]
+    },
+    {
+      "code": "CAS Room 20",
+      "building": "Tomas Fonacier Hall",
+      "directions": "Basement of Tomas Fonacier Hall.",
+      "aliases": ["Room 20"]
+    },
+    {
+      "code": "CAS Room 21",
+      "building": "Tomas Fonacier Hall",
+      "directions": "Basement of Tomas Fonacier Hall.",
+      "aliases": ["Room 21"]
+    },
+    {
+      "code": "CAS Room 22",
+      "building": "Tomas Fonacier Hall",
+      "directions": "Basement of Tomas Fonacier Hall.",
+      "aliases": ["Room 22"]
+    },
+    {
+      "code": "CL2",
+      "fullName": "Computer Laboratory 2",
+      "building": "Tomas Fonacier Hall",
+      "category": "laboratory",
+      "directions": "Basement of Tomas Fonacier Hall.",
+      "aliases": ["Computer Lab 2"]
+    },
+    {
+      "code": "CL3",
+      "fullName": "Computer Laboratory 3",
+      "building": "Tomas Fonacier Hall",
+      "category": "laboratory",
+      "directions": "Basement of Tomas Fonacier Hall.",
+      "aliases": ["Computer Lab 3"]
+    },
+    {
+      "code": "CL4",
+      "fullName": "Computer Laboratory 4",
+      "building": "Tomas Fonacier Hall",
+      "category": "laboratory",
+      "directions": "Basement of Tomas Fonacier Hall.",
+      "aliases": ["Computer Lab 4"]
+    },
+    {
+      "code": "PL1",
+      "fullName": "Physics Laboratory 1",
+      "building": "Tomas Fonacier Hall",
+      "category": "laboratory",
+      "directions": "Second floor of Tomas Fonacier Hall.",
+      "aliases": ["Physics Lab 1"]
+    },
+    {
+      "code": "PL2",
+      "fullName": "Physics Laboratory 2",
+      "building": "Tomas Fonacier Hall",
+      "category": "laboratory",
+      "directions": "Second floor of Tomas Fonacier Hall.",
+      "aliases": ["Physics Lab 2"]
+    },
+    {
+      "code": "Chemistry Lab 1",
+      "fullName": "Chemistry Laboratory 1",
+      "building": "Tomas Fonacier Hall",
+      "category": "laboratory",
+      "directions": "Second floor of Tomas Fonacier Hall."
+    },
+    {
+      "code": "Chemistry Lab 2",
+      "fullName": "Chemistry Laboratory 2",
+      "building": "Tomas Fonacier Hall",
+      "category": "laboratory",
+      "directions": "Second floor of Tomas Fonacier Hall."
+    },
+    {
+      "code": "MILC Interactive Classroom",
+      "fullName": "Miagao Interactive Learning Center Interactive Classroom",
+      "building": "Tomas Fonacier Hall",
+      "category": "classroom",
+      "directions": "Basement of Tomas Fonacier Hall."
+    },
+    {
+      "code": "MILC AVR",
+      "fullName": "Miagao Interactive Learning Center Audio-Visual Room",
+      "building": "Tomas Fonacier Hall",
+      "category": "event-venue",
+      "directions": "Basement of Tomas Fonacier Hall.",
+      "aliases": ["MILC", "MILC Audio Visual Room"]
+    },
+    {
+      "code": "MILC Office",
+      "fullName": "Miagao Interactive Learning Center Office",
+      "building": "Tomas Fonacier Hall",
+      "category": "office",
+      "directions": "Basement of Tomas Fonacier Hall."
+    },
+    {
+      "code": "CAS Dean's Office",
+      "building": "Tomas Fonacier Hall",
+      "category": "office",
+      "directions": "Basement of Tomas Fonacier Hall.",
+      "aliases": ["Office of the Dean"]
+    },
+    {
+      "code": "CAS College Secretary",
+      "building": "Tomas Fonacier Hall",
+      "category": "office",
+      "directions": "Basement of Tomas Fonacier Hall.",
+      "aliases": ["Office of the College Secretary"]
+    },
+    {
+      "code": "CAS Conference Room",
+      "building": "Tomas Fonacier Hall",
+      "category": "event-venue",
+      "directions": "Basement of Tomas Fonacier Hall."
+    },
+    {
+      "code": "Physics and Mathematics Division Office",
+      "building": "Tomas Fonacier Hall",
+      "category": "office",
+      "directions": "Basement of Tomas Fonacier Hall."
+    },
+    {
+      "code": "Mathematics and Statistics Faculty Room",
+      "building": "Tomas Fonacier Hall",
+      "category": "office",
+      "directions": "Basement of Tomas Fonacier Hall."
+    },
+    {
+      "code": "Computer Science Faculty Room",
+      "building": "Tomas Fonacier Hall",
+      "category": "office",
+      "directions": "Basement of Tomas Fonacier Hall."
+    },
+    {
+      "code": "PE Department",
+      "building": "Tomas Fonacier Hall",
+      "category": "office",
+      "directions": "Basement of Tomas Fonacier Hall.",
+      "aliases": ["Physical Education"]
+    },
+    {
+      "code": "Chemistry Laboratory (Basement)",
+      "building": "Tomas Fonacier Hall",
+      "category": "laboratory",
+      "directions": "Basement of Tomas Fonacier Hall."
+    },
+    {
+      "code": "Ocean Biology Lab",
+      "building": "Tomas Fonacier Hall",
+      "category": "laboratory",
+      "directions": "Basement of Tomas Fonacier Hall."
+    },
+    {
+      "code": "Marine Biology Lab",
+      "building": "Tomas Fonacier Hall",
+      "category": "laboratory",
+      "directions": "Basement of Tomas Fonacier Hall."
+    },
+    {
+      "code": "Biological Sciences Faculty Office",
+      "building": "Tomas Fonacier Hall",
+      "category": "office",
+      "directions": "Ground floor of Tomas Fonacier Hall."
+    },
+    {
+      "code": "Cell and Molecular Biology Room",
+      "building": "Tomas Fonacier Hall",
+      "category": "laboratory",
+      "directions": "Ground floor of Tomas Fonacier Hall."
+    },
+    {
+      "code": "General Botany Room",
+      "building": "Tomas Fonacier Hall",
+      "category": "laboratory",
+      "directions": "Ground floor of Tomas Fonacier Hall."
+    },
+    {
+      "code": "General Zoology Room",
+      "building": "Tomas Fonacier Hall",
+      "category": "laboratory",
+      "directions": "Ground floor of Tomas Fonacier Hall."
+    },
+    {
+      "code": "Microbiology Lab",
+      "building": "Tomas Fonacier Hall",
+      "category": "laboratory",
+      "directions": "Ground floor of Tomas Fonacier Hall."
+    },
+    {
+      "code": "Anatomy and Invertebrate Zoology Room",
+      "building": "Tomas Fonacier Hall",
+      "category": "laboratory",
+      "directions": "Ground floor of Tomas Fonacier Hall."
+    },
+    {
+      "code": "Social Sciences Division Faculty Office",
+      "building": "Tomas Fonacier Hall",
+      "category": "office",
+      "directions": "Second floor of Tomas Fonacier Hall."
+    },
+    {
+      "code": "Physics Faculty Room",
+      "building": "Tomas Fonacier Hall",
+      "category": "office",
+      "directions": "Second floor of Tomas Fonacier Hall."
+    },
+    {
+      "code": "Chemistry Department Office",
+      "building": "Tomas Fonacier Hall",
+      "category": "office",
+      "directions": "Second floor of Tomas Fonacier Hall."
+    },
+    {
+      "code": "Chemistry Research Room",
+      "building": "Tomas Fonacier Hall",
+      "category": "laboratory",
+      "directions": "Second floor of Tomas Fonacier Hall."
+    },
+    {
+      "code": "TLRC AVR",
+      "fullName": "Teaching and Learning Resource Center Audio-Visual Room",
+      "building": "College Union Building",
+      "category": "event-venue",
+      "directions": "Basement of the College Union Building.",
+      "aliases": ["TLRC Audio Visual Room"]
+    },
+    {
+      "code": "TLRC MPH",
+      "fullName": "Teaching and Learning Resource Center Multi-Purpose Hub",
+      "building": "College Union Building",
+      "category": "event-venue",
+      "directions": "Inside the TLRC AVR, in the basement of the College Union Building.",
+      "aliases": ["TLRC Multi-Purpose Hub"]
+    },
+    {
+      "code": "OSA",
+      "fullName": "Office of Student Affairs",
+      "building": "College Union Building",
+      "category": "office",
+      "directions": "Lobby of the College Union Building."
     }
   ]
 }

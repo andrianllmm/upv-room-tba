@@ -5,7 +5,7 @@
  *   bun run seed:upv              # fill the empty tables; safe to rerun
  *   bun run seed:upv -- --dry-run # print the counts, no DB access
  *
- * Buildings, dorms and places are each skipped once they hold any row, so a
+ * Buildings, rooms, dorms and places are each skipped once they hold any row, so a
  * rerun never brings back something renamed or deleted in the app.
  */
 import { randomUUID } from "node:crypto";
@@ -16,6 +16,7 @@ import {
   buildingsTable,
   dormsTable,
   placesTable,
+  roomsTable,
   termsTable,
   updateTable,
 } from "@drizzle/schema";
@@ -28,12 +29,20 @@ import { loadEnv } from "./load-env";
 loadEnv();
 
 type Building = (typeof campus.buildings)[number] & { aliases?: string[] };
+type Room = {
+  code: string;
+  building: string;
+  directions: string;
+  category?: string;
+  fullName?: string;
+  aliases?: string[];
+};
 type Place = (typeof campus.places)[number] & { hours?: string };
 
 async function main() {
   if (process.argv.includes("--dry-run")) {
     console.log(
-      `Dry run: ${campus.buildings.length} buildings, ${campus.dorms.length} dorms, ` +
+      `Dry run: ${campus.buildings.length} buildings, ${campus.rooms.length} rooms, ${campus.dorms.length} dorms, ` +
         `${campus.places.length} places, ${campus.terms.length} terms.`,
     );
     return;
@@ -99,6 +108,45 @@ async function main() {
         }
       }
       console.log(`buildings: +${newBuildings.length}`);
+
+      const roomRows = await tx
+        .select({ id: roomsTable.id })
+        .from(roomsTable)
+        .limit(1);
+      const newRooms = roomRows.length === 0 ? (campus.rooms as Room[]) : [];
+      const buildingIds = new Map(
+        (
+          await tx
+            .select({
+              id: buildingsTable.id,
+              name: buildingsTable.buildingName,
+            })
+            .from(buildingsTable)
+        ).map((row) => [row.name, row.id]),
+      );
+      for (const { code, building, aliases = [], ...room } of newRooms) {
+        const buildingId = buildingIds.get(building);
+        if (buildingId === undefined) {
+          throw new Error(`Room ${code}: no building named "${building}".`);
+        }
+        const [row] = await tx
+          .insert(roomsTable)
+          .values({ ...room, roomCode: code, buildingId })
+          .returning({ id: roomsTable.id });
+        for (const alias of aliases) {
+          await tx
+            .insert(aliasesTable)
+            .values({
+              alias,
+              normalizedAlias: normalizeAlias(alias),
+              targetType: "room",
+              targetId: row.id,
+              source: "upv_campus",
+            })
+            .onConflictDoNothing();
+        }
+      }
+      console.log(`rooms: +${newRooms.length}`);
 
       const dormRows = await tx
         .select({ id: dormsTable.id })

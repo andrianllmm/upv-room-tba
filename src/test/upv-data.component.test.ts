@@ -1,10 +1,12 @@
 /** The UPV starting data, checked against the config this fork ships. */
 import { describe, expect, test, vi } from "vitest";
 import { PLACE_CATEGORIES } from "@constants/place-categories";
+import { normalizeRoomCategory } from "@constants/room-categories";
 import { bundledFootprint } from "@lib/building-footprints";
 import { distanceMeters } from "@lib/campus-route";
 import { pointInPolygon } from "@lib/room-placement";
 import { nearestNodeIndex, shortestPath } from "@lib/travel-graph/engine";
+import { normalizeAlias } from "@lib/site";
 import { loadTravelGraph } from "@lib/travel-graph/load";
 import campus from "../../data/upv-campus/campus.json";
 import { campusMap } from "../campus.config";
@@ -29,6 +31,18 @@ describe("UPV campus data", () => {
   test("places use known categories", () => {
     for (const place of campus.places) {
       expect(PLACE_CATEGORIES).toContain(place.category);
+    }
+  });
+
+  test("rooms are unique, in a known building and categorised", () => {
+    const buildings = new Set(campus.buildings.map((b) => b.name));
+    const codes = campus.rooms.map((room) => normalizeAlias(room.code));
+    expect(new Set(codes).size).toBe(codes.length);
+    for (const room of campus.rooms) {
+      expect(buildings.has(room.building), room.code).toBe(true);
+      if ("category" in room) {
+        expect(normalizeRoomCategory(room.category), room.code).not.toBeNull();
+      }
     }
   });
 
