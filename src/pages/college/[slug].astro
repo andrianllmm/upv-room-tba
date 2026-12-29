@@ -8,6 +8,9 @@ import {
   resolveCollegeNameFromSlug,
 } from "@lib/services/ssg-service";
 import {
+  CAMPUS_FULL_NAME,
+  CAMPUS_NAME,
+  CAMPUS_PLACE,
   absoluteUrl,
   breadcrumbSchema,
   jsonLd,
@@ -34,8 +37,8 @@ if (appData === null) {
 const { college, roomCount } = appData;
 
 const canonicalPath = `/college/${getCollegeSlug(college)}/`;
-const title = `${college.collegeName} | College at UPLB | Room TBA`;
-const description = `${college.collegeName} has ${roomCount} room${roomCount === 1 ? "" : "s"} listed at UPLB. Open the college view on Room TBA to browse linked rooms.`;
+const title = `${college.collegeName} | College at ${CAMPUS_NAME} | Room TBA`;
+const description = `${college.collegeName} has ${roomCount} room${roomCount === 1 ? "" : "s"} listed at ${CAMPUS_NAME}. Open the college view on Room TBA to browse linked rooms.`;
 const intro = `${college.collegeName} currently has ${roomCount} room${roomCount === 1 ? "" : "s"} listed in Room TBA. Open this page to jump straight into the college result view.`;
 
 const facts = [
@@ -58,7 +61,7 @@ const structuredData = jsonLd(
     image: ogImageUrl(),
     parentOrganization: {
       "@type": "CollegeOrUniversity",
-      name: "University of the Philippines Los Banos",
+      name: CAMPUS_FULL_NAME,
     },
   },
 );
@@ -70,10 +73,10 @@ const structuredData = jsonLd(
   {canonicalPath}
   ogCard={{
     title: college.collegeName,
-    subtitle: `${roomCount} room${roomCount === 1 ? "" : "s"} linked, UPLB Los Baños`,
-    kicker: "College at UPLB",
+    subtitle: `${roomCount} room${roomCount === 1 ? "" : "s"} linked, ${CAMPUS_PLACE}`,
+    kicker: `College at ${CAMPUS_NAME}`,
   }}
-  heading={`${college.collegeName} at UPLB`}
+  heading={`${college.collegeName} at ${CAMPUS_NAME}`}
   {intro}
   {facts}
   breadcrumbs={[

@@ -6,6 +6,7 @@
  * an error. That keeps local dev and forks working, and it means a crawler or
  * a burst of traffic can never turn into a surprise bill.
  */
+import { CAMPUS_FULL_NAME } from "./site";
 import type { CampusRoute, RoutePlace } from "./campus-route";
 import { formatDistance, formatDuration } from "./campus-route";
 
@@ -76,7 +77,7 @@ export async function generateRouteDescription(
   if (!apiKey?.trim()) return null;
 
   const prompt = [
-    "You are writing walking directions for a University of the Philippines Los Banos student.",
+    `You are writing walking directions for a ${CAMPUS_FULL_NAME} student.`,
     "Rewrite the notes below as 2 to 4 short sentences, second person, plain and calm.",
     "",
     "Rules:",

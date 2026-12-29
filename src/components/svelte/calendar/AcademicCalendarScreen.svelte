@@ -3,6 +3,7 @@
   import { fly } from "svelte/transition";
   import { MediaQuery } from "svelte/reactivity";
   import { trapFocus } from "@lib/focus-trap";
+  import { campusIdentity } from "../../../campus.config";
   import { fullScreenReveal } from "@lib/motion";
   import { sidebarStore, termStore } from "@lib/store.svelte";
   import {
@@ -187,7 +188,7 @@
   <!-- The caveat's headline stays visible (#408); the detail is one tap
        away instead of a quarter of the screen. -->
   <details class="acal-about">
-    <summary>May differ from the official UPLB academic calendar</summary>
+    <summary>May differ from the official {campusIdentity.shortName} academic calendar</summary>
     <p class="acal-note" role="note">
       Term windows are community-maintained per CRS term. The dated rows below
       are read from the Office of the University Registrar's published

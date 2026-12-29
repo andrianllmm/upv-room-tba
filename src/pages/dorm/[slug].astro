@@ -6,12 +6,14 @@ import { getDormRouteSlug } from "@lib/app-data";
 import { parseIdRouteSlug } from "@lib/route-slugs";
 import { getDormPageData } from "@lib/services/ssg-service";
 import {
+  CAMPUS_NAME,
   absoluteUrl,
   breadcrumbSchema,
   jsonLd,
   ogImageUrl,
   webpageSchema,
 } from "@lib/site";
+import { campusIdentity } from "../../campus.config";
 
 const slug = Astro.params.slug;
 const dormId = slug ? parseIdRouteSlug(slug) : null;
@@ -27,9 +29,9 @@ if (appData === null) {
 const { dorm } = appData;
 
 const canonicalPath = `/dorm/${getDormRouteSlug(dorm)}/`;
-const title = `${dorm.dormName} | Dorm at UPLB | Room TBA`;
+const title = `${dorm.dormName} | Dorm at ${CAMPUS_NAME} | Room TBA`;
 const description = [
-  `Find ${dorm.dormName} at UPLB on Room TBA.`,
+  `Find ${dorm.dormName} at ${CAMPUS_NAME} on Room TBA.`,
   dorm.isUpManaged ? "It's a UP-managed housing listing." : "It's a private housing listing.",
   dorm.priceRange ? `The price range is ${dorm.priceRange}.` : null,
 ]
@@ -62,8 +64,8 @@ const structuredData = jsonLd(
     image: ogImageUrl(dorm.imageUrl ?? undefined),
     address: {
       "@type": "PostalAddress",
-      addressLocality: "Los Banos",
-      addressRegion: "Laguna",
+      addressLocality: campusIdentity.locality,
+      addressRegion: campusIdentity.region,
       addressCountry: "PH",
     },
     geo:
@@ -88,9 +90,9 @@ const structuredData = jsonLd(
   ogCard={{
     title: dorm.dormName,
     subtitle: `${dorm.isUpManaged ? "UP-managed" : "Private"} housing${dorm.priceRange ? `, ${dorm.priceRange}` : ""}${dorm.gender ? `, ${dorm.gender}` : ""}`,
-    kicker: "Dorm at UPLB",
+    kicker: `Dorm at ${CAMPUS_NAME}`,
   }}
-  heading={`${dorm.dormName} at UPLB`}
+  heading={`${dorm.dormName} at ${CAMPUS_NAME}`}
   {intro}
   {facts}
   breadcrumbs={[

@@ -3,6 +3,8 @@ import EntityPage from "@seo/EntityPage.astro";
 import { placeCategoryLabel } from "@constants/place-categories";
 import { getPlaceCanonicalPath } from "@lib/entity-urls";
 import {
+  CAMPUS_NAME,
+  CAMPUS_PLACE,
   absoluteUrl,
   breadcrumbSchema,
   jsonLd,
@@ -14,10 +16,10 @@ import type { PlaceData } from "@lib/types";
 const { place } = Astro.props as { place: PlaceData };
 const category = placeCategoryLabel(place.category) ?? "Campus place";
 const canonicalPath = getPlaceCanonicalPath(place);
-const title = `${place.name} | ${category} at UPLB | Room TBA`;
+const title = `${place.name} | ${category} at ${CAMPUS_NAME} | Room TBA`;
 const description = place.description
-  ? `${place.name} is listed as a ${category.toLowerCase()} at UPLB. ${place.description}`
-  : `Find ${place.name}, a ${category.toLowerCase()} at UPLB, on the Room TBA campus map.`;
+  ? `${place.name} is listed as a ${category.toLowerCase()} at ${CAMPUS_NAME}. ${place.description}`
+  : `Find ${place.name}, a ${category.toLowerCase()} at ${CAMPUS_NAME}, on the Room TBA campus map.`;
 const facts = [
   category,
   place.hours ? `Hours: ${place.hours}` : null,
@@ -57,11 +59,11 @@ const structuredData = jsonLd(
   ogCard={{
     title: place.name,
     subtitle: place.hours
-      ? `UPLB Los Baños, ${place.hours}`
-      : "UPLB Los Baños",
-    kicker: `${category} at UPLB`,
+      ? `${CAMPUS_PLACE}, ${place.hours}`
+      : CAMPUS_PLACE,
+    kicker: `${category} at ${CAMPUS_NAME}`,
   }}
-  heading={`${place.name} at UPLB`}
+  heading={`${place.name} at ${CAMPUS_NAME}`}
   intro={description}
   {facts}
   breadcrumbs={[

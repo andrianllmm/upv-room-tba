@@ -163,7 +163,7 @@ export function inferRoomSignal(
   } else if (code) {
     floor = code.floor;
     confidence = "high";
-    reason = `First digit of the room number → floor ${code.floor} (UPLB numbering convention)`;
+    reason = `First digit of the room number → floor ${code.floor} (usual numbering convention)`;
   } else if (prose.floor !== null) {
     floor = prose.floor;
     confidence = "medium";

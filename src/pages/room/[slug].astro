@@ -6,12 +6,15 @@ import { getRoomRouteSlug } from "@lib/app-data";
 import { parseIdRouteSlug } from "@lib/route-slugs";
 import { getRoomPageData } from "@lib/services/ssg-service";
 import {
+  CAMPUS_NAME,
+  CAMPUS_PLACE,
   absoluteUrl,
   breadcrumbSchema,
   jsonLd,
   ogImageUrl,
   webpageSchema,
 } from "@lib/site";
+import { campusFeatures } from "../../campus.config";
 
 const slug = Astro.params.slug;
 const roomId = slug ? parseIdRouteSlug(slug) : null;
@@ -29,11 +32,15 @@ const { room, classCount, termLabel } = appData;
 const termPhrase = termLabel ? ` for ${termLabel}` : "";
 
 const canonicalPath = `/room/${getRoomRouteSlug(room)}/`;
-const title = `${room.code} | Room at UPLB | Room TBA`;
-const description = room.building?.name
-  ? `Find ${room.code} at UPLB. View building context, directions, and ${classCount} listed class${classCount === 1 ? "" : "es"}${termPhrase} in ${room.building.name} on Room TBA.`
-  : `Find ${room.code} at UPLB with Room TBA. View room details and ${classCount} listed class${classCount === 1 ? "" : "es"}${termPhrase}.`;
-const intro = room.building?.name
+const title = `${room.code} | Room at ${CAMPUS_NAME} | Room TBA`;
+const description = !campusFeatures.classes
+  ? `Find ${room.code}${room.building?.name ? ` in ${room.building.name}` : ""} at ${CAMPUS_NAME} on the Room TBA campus map.`
+  : room.building?.name
+  ? `Find ${room.code} at ${CAMPUS_NAME}. View building context, directions, and ${classCount} listed class${classCount === 1 ? "" : "es"}${termPhrase} in ${room.building.name} on Room TBA.`
+  : `Find ${room.code} at ${CAMPUS_NAME} with Room TBA. View room details and ${classCount} listed class${classCount === 1 ? "" : "es"}${termPhrase}.`;
+const intro = !campusFeatures.classes
+  ? `${room.code} is listed in Room TBA. Open this page for its location and directions.`
+  : room.building?.name
   ? `${room.code} is listed under ${room.building.name} in Room TBA. Open this page for directions and class listings${termPhrase}.`
   : `${room.code} is listed in Room TBA. Open this page to browse class listings${termPhrase}.`;
 
@@ -41,8 +48,10 @@ const facts = [
   room.building?.name ? `Building: ${room.building.name}` : null,
   room.collegeName ? `College: ${room.collegeName}` : null,
   room.divisionName ? `Division: ${room.divisionName}` : null,
-  termLabel ? `Schedule term: ${termLabel}` : null,
-  `${classCount} class${classCount === 1 ? "" : "es"} listed for this room${termPhrase}`,
+  campusFeatures.classes && termLabel ? `Schedule term: ${termLabel}` : null,
+  campusFeatures.classes
+    ? `${classCount} class${classCount === 1 ? "" : "es"} listed for this room${termPhrase}`
+    : null,
 ].filter((fact): fact is string => Boolean(fact));
 
 const structuredData = jsonLd(
@@ -78,10 +87,10 @@ const structuredData = jsonLd(
     : null}
   ogCard={{
     title: room.code,
-    subtitle: `${room.building?.name ?? "UPLB Los Baños"}, ${classCount} class${classCount === 1 ? "" : "es"}${termLabel ? `, ${termLabel}` : ""}`,
-    kicker: "Room at UPLB",
+    subtitle: !campusFeatures.classes ? (room.building?.name ?? CAMPUS_PLACE) : `${room.building?.name ?? CAMPUS_PLACE}, ${classCount} class${classCount === 1 ? "" : "es"}${termLabel ? `, ${termLabel}` : ""}`,
+    kicker: `Room at ${CAMPUS_NAME}`,
   }}
-  heading={`${room.code} at UPLB`}
+  heading={`${room.code} at ${CAMPUS_NAME}`}
   {intro}
   {facts}
   breadcrumbs={[

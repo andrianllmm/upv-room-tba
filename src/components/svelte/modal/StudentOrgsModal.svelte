@@ -10,6 +10,7 @@
   } from "@lib/store.svelte";
   import ModalHeader from "./ModalHeader.svelte";
   import { openCampusBrowse } from "@lib/browse-campus";
+  import { campusFeatures, campusIdentity } from "../../../campus.config";
   import { UPLB_OSA_ORGANIZATIONS_URL } from "@constants/community-links";
 
   function browseOrganizations() {
@@ -28,9 +29,11 @@
   <div class="orgs-modal__scroll map-chrome-scroll">
   <header class="orgs-modal__header">
     <p class="orgs-modal__lead">
-      Room TBA lists UPLB student organizations and maps their tambayans when
-      a location is known. Every OSA-imported listing links back to its
-      official profile.
+      Room TBA lists {campusIdentity.shortName} student organizations and maps their tambayans when
+      a location is known.
+      {#if campusFeatures.localContent}
+        Every OSA-imported listing links back to its official profile.
+      {/if}
     </p>
   </header>
 

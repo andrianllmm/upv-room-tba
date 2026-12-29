@@ -30,6 +30,7 @@
   import { trackOverlay } from "@lib/track-overlay.svelte";
   import { dropdownFadeIn, dropdownFadeOut } from "@lib/motion";
   import { MediaQuery } from "svelte/reactivity";
+  import { campusIdentity } from "../../../campus.config";
   import SearchIcon from "@lucide/svelte/icons/search";
   import MapPinPlus from "@lucide/svelte/icons/map-pin-plus";
   import CornerUpRight from "@lucide/svelte/icons/corner-up-right";
@@ -334,7 +335,7 @@
                 aria-controls="search-suggestions"
                 aria-autocomplete="list"
                 aria-haspopup="listbox"
-                placeholder="ex. Institute of Computer Science"
+                placeholder="ex. {campusIdentity.searchExample}"
               />
               {#if (draftInput !== "" || queryStore.category !== null) && !sheetOwnsClose}
                 <!-- While typing in the overlay the X clears the text; it used to
