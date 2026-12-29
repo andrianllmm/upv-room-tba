@@ -46,6 +46,13 @@ export class ModalStore {
   };
 }
 
+/** Class queries lead nowhere while class features are off. */
+function isHiddenCategory(category: QueryStoreState["category"]): boolean {
+  return (
+    !campusFeatures.classes && (category === "class" || category === "classes")
+  );
+}
+
 /** Recent searches kept for the focused empty search box. */
 export const MAX_RECENT_SEARCHES = 6;
 
@@ -81,11 +88,7 @@ export class QueryStore {
   browseOrigin: string | null = $state(null);
 
   updateQuery = (obj: QueryStoreState) => {
-    if (
-      !campusFeatures.classes &&
-      (obj.category === "class" || obj.category === "classes")
-    )
-      return;
+    if (isHiddenCategory(obj.category)) return;
     const previous = this._queryStore;
     this.browseOrigin =
       previous.type === "result" &&
@@ -123,6 +126,10 @@ export class QueryStore {
   };
 
   hydrateQuery = (obj: QueryStoreState) => {
+    if (isHiddenCategory(obj.category)) {
+      this.clearQuery();
+      return;
+    }
     const previous = this._queryStore;
     if (previous.category !== obj.category || previous.value !== obj.value) {
       this.browseOrigin = null;
@@ -132,6 +139,7 @@ export class QueryStore {
   };
 
   addRecentSearch(recentSearch: RecentSearch) {
+    if (isHiddenCategory(recentSearch.category)) return;
     const qIndex = this.recentSearches.findIndex((query) => {
       if (query.category !== recentSearch.category) return false;
       if (

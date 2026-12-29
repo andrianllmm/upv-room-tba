@@ -15,6 +15,7 @@ import { MAP_REGION_MAX_BOUNDS } from "@constants/map-terrain";
 import { COMMUNITY_LINKS } from "@constants/community-links";
 import { FOLLOW_PROMPT_KEY } from "@lib/social-follow";
 import { mapToolsStore, queryStore, sidebarStore } from "@lib/store.svelte";
+import { TrailStore } from "@lib/stores/map-stores.svelte";
 import type { RoomData } from "@lib/types";
 import * as config from "../campus.config";
 import * as upstream from "./uplb-campus.config";
@@ -109,6 +110,11 @@ test("a hidden follow card uses up no views", () => {
   expect(localStorage.getItem(FOLLOW_PROMPT_KEY)).toBeNull();
 });
 
+test("a saved trail layer stays off", () => {
+  localStorage.setItem("makiling-trail-layer", "true");
+  expect(new TrailStore().enabled).toBe(false);
+});
+
 describe("UPV hides class features", () => {
   const CLASS_WORDS = /planner|final exams|today|class|course/i;
 
@@ -146,6 +152,10 @@ describe("UPV hides class features", () => {
     for (const category of ["class", "classes"] as const) {
       queryStore.updateQuery({ type: "result", category, value: "CMSC 12" });
       expect(queryStore.category).toBeNull();
+      queryStore.hydrateQuery({ type: "result", category, value: "CMSC 12" });
+      expect(queryStore.category).toBeNull();
+      queryStore.addRecentSearch({ category, value: "CMSC 12" });
+      expect(queryStore.recentSearches).toEqual([]);
     }
   });
 
