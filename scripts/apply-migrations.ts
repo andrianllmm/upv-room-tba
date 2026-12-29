@@ -12,7 +12,7 @@ import { loadEnv } from "./load-env";
 loadEnv();
 
 const PROD_PROJECT_REF = "ccdqtmscmnixjbynwdvb";
-const E2E_PROJECT_REF = "yhzinxlakcewqjaqbbaj";
+const E2E_PROJECT_REF = "ep-damp-feather-brhkt5q4";
 
 /** Initial introspection dump — commented out; never execute on live DBs. */
 const SKIP_FILES = new Set(["0000_smooth_spitfire.sql"]);

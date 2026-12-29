@@ -3,7 +3,7 @@ import { loadEnv } from "../../scripts/load-env";
 
 loadEnv();
 
-const E2E_PROJECT_REF = "yhzinxlakcewqjaqbbaj";
+const E2E_PROJECT_REF = "ep-damp-feather-brhkt5q4";
 
 export function e2eDatabaseUrl(): string | null {
   const url =

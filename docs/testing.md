@@ -112,7 +112,7 @@ Do **not** switch to the transaction pooler (port 6543) to raise the ceiling: `S
 
 | DB | Use in tests |
 | ---------------------------- | -------------------------------------------------- |
-| E2E (`yhzinxlakcewqjaqbbaj`) | CI build, integration, Playwright: **mutating** |
+| E2E (`ep-damp-feather-brhkt5q4`) | CI build, integration, Playwright: **mutating** |
 | Staging | Local dev, staging smoke: read-only in automation |
 | Production | **Never** automated writes |
 
@@ -124,6 +124,8 @@ cp .env.example .env.staging  # optional: staging smoke / preview DB only
 ```
 
 GitHub Actions uses secrets `E2E_DATABASE_URL`, `E2E_ADMIN_PASSWORD`, `E2E_ADMIN_SESSION_SECRET`.
+
+This fork's test database is the Neon branch `test`, with its own password and no production data. Vercel previews use it too. After a schema change, update it with `bunx drizzle-kit push`, and refill it with `bun run seed:upv`. Both read `.env.local` first, so check that `DATABASE_URL` there points to the test branch.
 
 ## AMIS: never in CI
 
