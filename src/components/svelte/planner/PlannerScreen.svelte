@@ -546,28 +546,30 @@
             {exportingImage ? "Saving…" : "Image"}
           </span>
         </button>
-        <a
-          class="planner-action"
-          href={gradesimUrl ?? GRADESIM_URL}
-          target="_blank"
-          rel="noopener"
-          title={gradesimUrl
-            ? "Add these courses to this term in your GradeSim plan"
-            : "Open Elbi GradeSim to plan grades and compute GWA"}
-          onclick={(event) => {
-            if (!embedded || !onOpenGradeSim || !plan) return;
-            const payload = gradesimTakePayload(plan);
-            if (!payload) return;
-            event.preventDefault();
-            onOpenGradeSim(payload);
-          }}
-        >
-          <GraduationCap size={15} aria-hidden="true" />
-          <span class="planner-action__label">
-            {gradesimUrl ? "Open in GradeSim" : "GradeSim"}
-          </span>
-          <span class="planner-action__short">GradeSim</span>
-        </a>
+        {#if GRADESIM_URL}
+          <a
+            class="planner-action"
+            href={gradesimUrl ?? GRADESIM_URL}
+            target="_blank"
+            rel="noopener"
+            title={gradesimUrl
+              ? "Add these courses to this term in your GradeSim plan"
+              : "Open Elbi GradeSim to plan grades and compute GWA"}
+            onclick={(event) => {
+              if (!embedded || !onOpenGradeSim || !plan) return;
+              const payload = gradesimTakePayload(plan);
+              if (!payload) return;
+              event.preventDefault();
+              onOpenGradeSim(payload);
+            }}
+          >
+            <GraduationCap size={15} aria-hidden="true" />
+            <span class="planner-action__label">
+              {gradesimUrl ? "Open in GradeSim" : "GradeSim"}
+            </span>
+            <span class="planner-action__short">GradeSim</span>
+          </a>
+        {/if}
       </div>
     {/if}
   </header>
@@ -602,10 +604,12 @@
     </p>
   </details>
 
-  <div class="planner-extension" data-amis-connect data-term={plan?.termId ?? termStore.activeTermId}>
-    <a href={GRADESIM_URL} target="_blank" rel="noopener">Install GradeSim to see professors from your AMIS session.</a>
-    <span>Imported names stay on this device.</span>
-  </div>
+  {#if GRADESIM_URL}
+    <div class="planner-extension" data-amis-connect data-term={plan?.termId ?? termStore.activeTermId}>
+      <a href={GRADESIM_URL} target="_blank" rel="noopener">Install GradeSim to see professors from your AMIS session.</a>
+      <span>Imported names stay on this device.</span>
+    </div>
+  {/if}
 
   <div class="planner-tabs" role="tablist" aria-label="Plans">
     {#each plannerStore.plansForTerm as tabPlan (tabPlan.id)}

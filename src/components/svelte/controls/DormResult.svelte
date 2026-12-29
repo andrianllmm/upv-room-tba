@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { campusFeatures, campusTransit } from "../../../campus.config";
   import EntityActionScroll from "./EntityActionScroll.svelte";
   import {
     adminAuthStore,
@@ -920,7 +921,9 @@
             </h3>
             <p>
               Curfew is {CAMPUS_CURFEW.hours}. {CAMPUS_CURFEW.latePermit}
-              <a href="/wiki/campus-curfew">Read the full policy.</a>
+              {#if campusFeatures.wiki}
+                <a href="/wiki/campus-curfew">Read the full policy.</a>
+              {/if}
             </p>
           </section>
         {/if}
@@ -950,7 +953,7 @@
         {/if}
       </section>
     {/if}
-    {#if !editing && dorm.lat && dorm.lon}
+    {#if campusTransit.enabled && !editing && dorm.lat && dorm.lon}
       <div class="entity-footer">
         <EntityPrintableMapLink
           lat={dorm.lat}

@@ -15,7 +15,7 @@
     openEphemeralOverlay,
     registerEphemeralOverlayDismisser,
   } from "@lib/overlay-stack";
-  import { campusTransit } from "../../campus.config";
+  import { campusFeatures, campusTransit } from "../../campus.config";
 
   type Props = {
     embedded?: boolean;
@@ -84,11 +84,15 @@
           },
         ]
       : []),
-    {
-      key: "schedule-stop",
-      label: "Schedule stop",
-      description: "Class stop from a routed schedule.",
-    },
+    ...(campusFeatures.classes
+      ? [
+          {
+            key: "schedule-stop",
+            label: "Schedule stop",
+            description: "Class stop from a routed schedule.",
+          },
+        ]
+      : []),
   ] as const;
 
   const eventItems = [

@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { campusFeatures } from "../../../campus.config";
   import { queryStore, sidePanelStore } from "@lib/store.svelte";
   import type { RoomData } from "@lib/types";
   import RoomResult from "@ui/room/RoomResult.svelte";
@@ -67,9 +68,11 @@
     {#if room.floor != null}
       <span class="floor-badge">Floor {room.floor}</span>
     {/if}
+    {#if campusFeatures.classes}
     <div class="class-count">
       {#if classCountLabel}{classCountLabel}{/if}
     </div>
+    {/if}
   </div>
 </button>
 

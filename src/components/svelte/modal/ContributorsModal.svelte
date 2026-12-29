@@ -149,8 +149,7 @@
     <section class="people-block">
       <h3>Join in</h3>
       <p class="section-note">
-        Suggest fixes on the map, send code on GitHub, or chat on Discord or
-        Messenger if you want to help verify data.
+        Suggest fixes on the map or send code on GitHub.
       </p>
       <ul class="link-list">
         <li>
@@ -161,31 +160,39 @@
             class="inline-link">Room TBA on GitHub</a
           >
         </li>
-        <li>
-          <a
-            href={UPLB_TOOLS_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            class="inline-link">UPLB Tools</a
-          >
-        </li>
-        <li>
-          <CommunityPlatformLink brand="discord" href={DISCORD_URL} label="Discord" />
-        </li>
-        <li>
-          <CommunityPlatformLink
-            brand="messenger"
-            href={MESSENGER_CONTRIBUTE_TARGET}
-            label="Messenger (contribute)"
-          />
-        </li>
-        <li>
-          <CommunityPlatformLink
-            brand="messenger"
-            href={MESSENGER_MAINTAIN_TARGET}
-            label="Maintainer chat"
-          />
-        </li>
+        {#if UPLB_TOOLS_URL}
+          <li>
+            <a
+              href={UPLB_TOOLS_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-link">UPLB Tools</a
+            >
+          </li>
+        {/if}
+        {#if DISCORD_URL}
+          <li>
+            <CommunityPlatformLink brand="discord" href={DISCORD_URL} label="Discord" />
+          </li>
+        {/if}
+        {#if MESSENGER_CONTRIBUTE_TARGET}
+          <li>
+            <CommunityPlatformLink
+              brand="messenger"
+              href={MESSENGER_CONTRIBUTE_TARGET}
+              label="Messenger (contribute)"
+            />
+          </li>
+        {/if}
+        {#if MESSENGER_MAINTAIN_TARGET}
+          <li>
+            <CommunityPlatformLink
+              brand="messenger"
+              href={MESSENGER_MAINTAIN_TARGET}
+              label="Maintainer chat"
+            />
+          </li>
+        {/if}
       </ul>
     </section>
 

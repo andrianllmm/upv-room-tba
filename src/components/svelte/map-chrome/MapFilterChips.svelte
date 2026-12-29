@@ -18,7 +18,7 @@
   import type { CampusBrowseTab } from "@lib/browse-campus";
   import { portal } from "@lib/portal";
   import { registerEphemeralOverlayDismisser } from "@lib/overlay-stack";
-  import { campusTransit } from "../../../campus.config";
+  import { campusFeatures, campusTransit } from "../../../campus.config";
   import {
     jeepneyStore,
     modalStore,
@@ -66,7 +66,9 @@
   const moreChips: Chip[] = [
     { id: "colleges", label: "Colleges", LucideIcon: University },
     { id: "organizations", label: "Student orgs", LucideIcon: Users },
-    { id: "classes", label: "Classes", LucideIcon: BookText },
+    ...(campusFeatures.classes
+      ? [{ id: "classes" as const, label: "Classes", LucideIcon: BookText }]
+      : []),
     { id: "divisions", label: "Divisions", LucideIcon: GraduationCap },
     { id: "offices", label: "Units and offices", iconUrl: unitsOfficesIcon },
     { id: "emergency", label: "Emergency", LucideIcon: Phone },

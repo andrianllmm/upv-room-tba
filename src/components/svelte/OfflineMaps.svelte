@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { campusFeatures } from "../../campus.config";
   import { onMount } from "svelte";
   import DownloadCloud from "@lucide/svelte/icons/download-cloud";
   import Download from "@lucide/svelte/icons/download";
@@ -270,6 +271,7 @@
         {/if}
       </section>
 
+      {#if campusFeatures.classes}
       <section
         class="offline-category"
         aria-labelledby="offline-schedules-heading"
@@ -321,6 +323,7 @@
           </button>
         {/if}
       </section>
+      {/if}
 
       {#if offlineStore.storageUsed != null}
         <!-- The browser's figure covers the whole app (code, recently viewed

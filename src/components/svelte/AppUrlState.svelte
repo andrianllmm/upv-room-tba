@@ -21,6 +21,7 @@
   import { replaceAppUrl } from "@lib/overlay-history";
   import { trackOverlay } from "@lib/track-overlay.svelte";
   import { droppedPinStore } from "@lib/dropped-pin.svelte";
+  import { campusFeatures } from "../../campus.config";
   import { trailUrlValue } from "@lib/makiling-trail";
   import { closeTrailSheet, openTrailSheet } from "@lib/trail-sheet";
   import { slugifySegment } from "@lib/site";
@@ -227,7 +228,8 @@
 
   // ?layers=trail turns the trail on (the toggle is also remembered). Before
   // any effect runs, so the layers effect never writes the param away first.
-  if (initial?.state.layers.includes("trail")) trailStore.enable();
+  if (campusFeatures.trail && initial?.state.layers.includes("trail"))
+    trailStore.enable();
 
   $effect(() => {
     const map = mapStore.mapInstance;
@@ -303,7 +305,7 @@
     }
 
     // ?trail= reopens the trail sheet over a bare entry, like ?dir= above.
-    if (state.trail) {
+    if (campusFeatures.trail && state.trail) {
       replaceAppUrl((url) => withAppState(url, { trail: null }));
       openTrailSheet(state.trail, { overPlace: true });
     }
@@ -317,7 +319,8 @@
       queryStore.inputValue = "";
       sidePanelStore.expand();
     } else if (state.browse === "classes") {
-      openBrowseClasses(queryStore, sidePanelStore);
+      if (campusFeatures.classes)
+        openBrowseClasses(queryStore, sidePanelStore);
     } else if (state.browse) {
       if (state.browse === "jeepney") jeepneyStore.enableLayer();
       openCampusBrowse(queryStore, sidePanelStore, state.browse);

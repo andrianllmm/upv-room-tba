@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { FACEBOOK_URL, INSTAGRAM_URL } from "@constants/community-links";
   import X from "@lucide/svelte/icons/x";
   import IconButton from "@ui/IconButton.svelte";
   import {
@@ -18,7 +19,10 @@
   // back inside a session, and coming back is the thing this must never do.
   // Counting the view here also retires it after the third unanswered showing,
   // so ignoring it is an answer rather than an invitation to ask again.
-  let retired = $state(!countFollowPromptView());
+  // With no account to follow, nothing shows, so no view is counted.
+  let retired = $state(
+    !(FACEBOOK_URL || INSTAGRAM_URL) || !countFollowPromptView(),
+  );
 
   function retire(outcome: "dismissed" | "followed") {
     retired = true;

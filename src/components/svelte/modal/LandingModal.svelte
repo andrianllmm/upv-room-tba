@@ -27,7 +27,7 @@
     sidebarStore,
     YOUR_LOCATION_LABEL,
   } from "@lib/store.svelte";
-  import { campusTransit } from "../../../campus.config";
+  import { campusFeatures, campusTransit } from "../../../campus.config";
   import ModalHeader from "./ModalHeader.svelte";
   import SettingsRow from "./SettingsRow.svelte";
   import SettingsSection from "./SettingsSection.svelte";
@@ -96,12 +96,16 @@
           },
         ]
       : []),
-    {
-      icon: ClipboardPen,
-      label: "Plan your classes",
-      supporting: "Build a schedule, then follow your day in Today",
-      action: () => sidebarStore.changeOpened("planner"),
-    },
+    ...(campusFeatures.classes
+      ? [
+          {
+            icon: ClipboardPen,
+            label: "Plan your classes",
+            supporting: "Build a schedule, then follow your day in Today",
+            action: () => sidebarStore.changeOpened("planner"),
+          },
+        ]
+      : []),
     {
       icon: Star,
       label: "Saved places",

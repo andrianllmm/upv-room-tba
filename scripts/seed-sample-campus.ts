@@ -41,6 +41,7 @@ import {
   parseGenericClassesCsv,
   validateGenericClassEntries,
 } from "@lib/generic-class-import";
+import { SYNC_TABLE_NAMES } from "@lib/local/data/sync-keys";
 import { normalizeAlias } from "@lib/site";
 import { loadEnv } from "./load-env";
 
@@ -211,7 +212,7 @@ async function main() {
     } catch (error) {
       console.error(
         "Could not read the buildings table — apply the schema first " +
-          `(bun run scripts/apply-migrations.ts). Underlying error: ${(error as Error).message}`,
+          `(bunx drizzle-kit push). Underlying error: ${(error as Error).message}`,
       );
       process.exit(1);
     }
@@ -498,6 +499,17 @@ async function main() {
             set: { syncKey: randomUUID() },
           });
       }
+      // `drizzle-kit push` creates the sync registry without the rows the
+      // migrations add, and clients never cache a table that has no row.
+      await tx
+        .insert(updateTable)
+        .values(
+          [...SYNC_TABLE_NAMES, "jeepney_routes"].map((tableName) => ({
+            tableName,
+            syncKey: randomUUID(),
+          })),
+        )
+        .onConflictDoNothing();
     });
 
     console.log(`Sample campus seeded: ${campus.campus.name}`);

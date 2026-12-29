@@ -4,7 +4,7 @@
   import type { InitialSearchState } from "@lib/app-data";
   import { getAppData } from "@lib/context";
   import { findCampusPointBySlug } from "@lib/route-links";
-  import { campusTransit } from "../../campus.config";
+  import { campusFeatures, campusTransit } from "../../campus.config";
   import {
     modalStore,
     queryStore,
@@ -341,7 +341,7 @@
     }
 
     const planParam = urlParams.get("plan");
-    if (planParam) {
+    if (campusFeatures.classes && planParam) {
       const decoded = decodeSharePlan(planParam);
       if (!decoded) {
         window.history.replaceState({}, "", window.location.pathname);
@@ -577,7 +577,7 @@
         </div>
       {/if}
       <MapContextMenu />
-      <MakilingTrailLayer />
+      {#if campusFeatures.trail}<MakilingTrailLayer />{/if}
       <div class="inner-layer">
         <MainControls />
         <div class="bottom-band">

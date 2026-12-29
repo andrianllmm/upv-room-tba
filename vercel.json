@@ -18,13 +18,48 @@
   "redirects": [
     {
       "source": "/wiki",
-      "destination": "https://www.uplb.tools/wiki/",
-      "statusCode": 301
+      "destination": "/",
+      "statusCode": 307
     },
     {
       "source": "/wiki/:path*",
-      "destination": "https://www.uplb.tools/wiki/:path*",
-      "statusCode": 301
+      "destination": "/",
+      "statusCode": 307
+    },
+    {
+      "source": "/donate",
+      "destination": "/",
+      "statusCode": 307
+    },
+    {
+      "source": "/sponsors",
+      "destination": "/",
+      "statusCode": 307
+    },
+    {
+      "source": "/planner",
+      "destination": "/",
+      "statusCode": 307
+    },
+    {
+      "source": "/planner/:path*",
+      "destination": "/",
+      "statusCode": 307
+    },
+    {
+      "source": "/final-exams",
+      "destination": "/",
+      "statusCode": 307
+    },
+    {
+      "source": "/today",
+      "destination": "/",
+      "statusCode": 307
+    },
+    {
+      "source": "/amis-planner",
+      "destination": "/",
+      "statusCode": 307
     }
   ],
   "headers": [

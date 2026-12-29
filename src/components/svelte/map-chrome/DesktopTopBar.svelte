@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { campusFeatures } from "../../../campus.config";
   import { sidebarStore } from "@lib/store.svelte";
   import AppMenu from "../status-bar/AppMenu.svelte";
   import { GRADESIM_URL, UPLB_TOOLS_URL } from "@constants/community-links";
@@ -10,8 +11,12 @@
 
   const links: { id: NavId; label: string }[] = [
     { id: "map", label: "Map" },
-    { id: "planner", label: "Planner" },
-    { id: "finals", label: "Final exams" },
+    ...(campusFeatures.classes
+      ? [
+          { id: "planner" as const, label: "Planner" },
+          { id: "finals" as const, label: "Final exams" },
+        ]
+      : []),
   ];
 
   const hostTabs = links.map((link) => link.id);
@@ -50,21 +55,25 @@
   </button>
 
   <div class="desktop-top-bar__ecosystem">
-    <a class="family" href={UPLB_TOOLS_URL} target="_blank" rel="noopener">
-      <img src="/uplb-tools.png" alt="" width="18" height="22" />
-      <span>by UPLB Tools</span>
-    </a>
-    <a
-      class="desktop-top-bar__gradesim"
-      href={GRADESIM_URL}
-      target="_blank"
-      rel="noopener"
-      title="Open Elbi GradeSim to plan grades and compute GWA"
-    >
-      <GraduationCap size={14} aria-hidden="true" />
-      <span>GradeSim</span>
-      <ArrowUpRight size={13} aria-hidden="true" />
-    </a>
+    {#if UPLB_TOOLS_URL}
+      <a class="family" href={UPLB_TOOLS_URL} target="_blank" rel="noopener">
+        <img src="/uplb-tools.png" alt="" width="18" height="22" />
+        <span>by UPLB Tools</span>
+      </a>
+    {/if}
+    {#if GRADESIM_URL}
+      <a
+        class="desktop-top-bar__gradesim"
+        href={GRADESIM_URL}
+        target="_blank"
+        rel="noopener"
+        title="Open Elbi GradeSim to plan grades and compute GWA"
+      >
+        <GraduationCap size={14} aria-hidden="true" />
+        <span>GradeSim</span>
+        <ArrowUpRight size={13} aria-hidden="true" />
+      </a>
+    {/if}
   </div>
   <nav class="desktop-top-bar__nav" aria-label="Primary">
     {#each links as link (link.id)}

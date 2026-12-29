@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { campusFeatures } from "../../campus.config";
   import Lightbulb from "@lucide/svelte/icons/lightbulb";
 
   type Props = {
@@ -10,9 +11,13 @@
   const { ondismiss, onguide }: Props = $props();
 
   const TIPS = [
-    "Search a room, building, or course code like CMSC\u00a012.",
+    campusFeatures.classes
+      ? "Search a room, building, or course code like CMSC\u00a012."
+      : "Search a room or building.",
     "Tap a pin for details and walking directions.",
-    "Add classes in the Planner and their buildings show on the map.",
+    ...(campusFeatures.classes
+      ? ["Add classes in the Planner and their buildings show on the map."]
+      : []),
   ];
 </script>
 

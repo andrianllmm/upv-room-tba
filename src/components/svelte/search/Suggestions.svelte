@@ -43,6 +43,7 @@
   import SearchQuerySuggestion from "./SearchQuerySuggestion.svelte";
   import FinalExamSuggestion from "./FinalExamSuggestion.svelte";
   import Suggestion from "./Suggestion.svelte";
+  import { campusFeatures } from "../../../campus.config";
   import { savedPlaces } from "@lib/saved-places.svelte";
 
   let { onDismiss = () => {} }: { onDismiss?: () => void } = $props();
@@ -190,7 +191,9 @@
 
   $effect(() => {
     const trimmed = query;
-    const course = normalizeCourseQuery(trimmed);
+    const course = campusFeatures.classes
+      ? normalizeCourseQuery(trimmed)
+      : null;
     const termId = termStore.activeTermId;
     if (!course) {
       classResults = [];
@@ -244,7 +247,7 @@
           : []),
         ...(roomFor === query ? scoreRooms(query, roomResults) : []),
         ...(classFor === query ? scoreClasses(query, classResults) : []),
-        ...searchTrail(query).map((hit) => ({
+        ...(campusFeatures.trail ? searchTrail(query) : []).map((hit) => ({
           value: hit.label,
           category: "trail" as const,
           secondary: hit.secondary,
@@ -479,16 +482,22 @@
         {#if closeMatches.length !== 0}
           You might be looking for these close matches.
         {:else}
-          Check the spelling, try a room code like PS 105, or search classes
-          instead.
+          {#if campusFeatures.classes}
+            Check the spelling, try a room code like PS 105, or search classes
+            instead.
+          {:else}
+            Check the spelling or try a building name.
+          {/if}
         {/if}
       </p>
     </div>
     {#each closeMatches as suggestion (`${suggestion.category}:${suggestion.eventSlug ?? suggestion.trailStopId ?? suggestion.value}`)}
       <Suggestion {...suggestion} />
     {/each}
-    <FinalExamSuggestion onSelect={() => {}} />
-    <SearchQuerySuggestion />
+    {#if campusFeatures.classes}
+      <FinalExamSuggestion onSelect={() => {}} />
+      <SearchQuerySuggestion />
+    {/if}
   {/if}
 </div>
 

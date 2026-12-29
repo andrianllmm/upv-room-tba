@@ -1,4 +1,5 @@
 import type * as maplibre from "maplibre-gl";
+import { campusFeatures } from "../../campus.config";
 import { MAKILING_TRAIL_ID } from "../../constants/makiling-trail.js";
 import {
   DEFAULT_TERRAIN_EXAGGERATION,
@@ -212,7 +213,7 @@ function readTrailLayerPref(): boolean {
  * requests are nonces the trail map layer answers.
  */
 export class TrailStore {
-  enabled: boolean = $state(readTrailLayerPref());
+  enabled: boolean = $state(campusFeatures.trail && readTrailLayerPref());
   /** The trail the sheet and the map's stop dots show. */
   trailId: string = $state(MAKILING_TRAIL_ID);
   /** The trail sheet is open (overview, or a stop when one is selected). */

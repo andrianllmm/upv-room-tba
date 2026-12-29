@@ -4,7 +4,9 @@ import {
   MESSENGER_MAINTAIN_TARGET,
 } from "../../src/constants/community-links.ts";
 
-test.describe("community redirects", () => {
+test.describe("contributor redirects", () => {
+  test.skip(!MESSENGER_CONTRIBUTE_TARGET, "no contributor group configured");
+
   test("/messenger/contribute redirects to contributors Messenger GC", async ({
     request,
   }) => {
@@ -23,6 +25,10 @@ test.describe("community redirects", () => {
     // m.me redirects to www.messenger.com in real browsers.
     await expect(page).toHaveURL(/\/j\/Aba1V0prvQyLrafZ/);
   });
+});
+
+test.describe("maintainer redirects", () => {
+  test.skip(!MESSENGER_MAINTAIN_TARGET, "no maintainer group configured");
 
   test("/messenger/maintain redirects to maintainers Messenger GC", async ({
     request,
@@ -43,25 +49,6 @@ test.describe("community redirects", () => {
     expect(res.status()).toBeLessThan(400);
     expect(res.headers().location).toBe(MESSENGER_MAINTAIN_TARGET);
   });
-});
-
-const TRANSPARENCY_TARGET = "https://www.uplb.tools/transparency";
-
-/**
- * The money report used to be src/pages/transparency.astro and now lives on the
- * org site. Both old paths were linked from donate, the wiki index, and posts
- * elsewhere, so they have to keep resolving. A redirect nobody tests is a
- * redirect that breaks quietly.
- */
-test.describe("transparency report redirects", () => {
-  for (const path of ["/transparency", "/wiki/transparency"]) {
-    test(`${path} redirects to the org site`, async ({ request }) => {
-      const res = await request.get(path, { maxRedirects: 0 });
-      expect(res.status()).toBeGreaterThanOrEqual(300);
-      expect(res.status()).toBeLessThan(400);
-      expect(res.headers().location).toBe(TRANSPARENCY_TARGET);
-    });
-  }
 });
 
 test.describe("admin redirects", () => {

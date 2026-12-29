@@ -42,7 +42,7 @@
   import SegmentedControl from "@ui/modal/SegmentedControl.svelte";
   import SettingsRow from "@ui/modal/SettingsRow.svelte";
   import { portal } from "@lib/portal";
-  import { campusTransit } from "../../campus.config";
+  import { campusFeatures, campusTransit } from "../../campus.config";
   import "./map-chrome/map-chrome.css";
 
   let scrolled = $state(false);
@@ -231,7 +231,7 @@
             {#if TERRAIN_ENABLED}
               <TerrainControl variant="row" />
             {/if}
-            <TrailControl />
+            {#if campusFeatures.trail}<TrailControl />{/if}
             <SettingsRow
               label="Orgs, units and offices"
               supporting={poiSupporting(mapViewStore.showOrgs)}
@@ -254,6 +254,7 @@
                 onclick={jeepneyStore.toggleLayer}
               />
             {/if}
+            {#if campusFeatures.classes}
             <SettingsRow
               label="My classes"
               supporting={hasPlannerClasses
@@ -264,6 +265,7 @@
               disabled={!hasPlannerClasses}
               onclick={mapViewStore.toggleHighlightMyBuildings}
             />
+            {/if}
           </div>
         </section>
 

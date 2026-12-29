@@ -9,18 +9,23 @@
  */
 
 export const campusSite = {
-  url: "https://room-tba.uplb.tools",
+  // Placeholder until the site has its own domain.
+  url: "https://upv-room-tba.vercel.app",
   name: "Room TBA",
-  ogSiteName: "Room TBA by UPLB Tools",
+  ogSiteName: "Room TBA UPV",
   ogLocale: "en_PH",
-  title: "Room TBA | UPLB campus map and room finder",
+  title: "Room TBA | UPV campus map and room finder",
   description:
-    "Find UPLB rooms and buildings on a 3D campus map. Plan your class schedule offline with cached campus data.",
-  ogImageAlt: "Room TBA 3D campus map and schedule preview for UP Los Baños",
+    "Find rooms and buildings on a map of the UP Visayas Miagao campus. Student-run and independent.",
+  ogImageAlt: "Room TBA campus map for UP Visayas",
 } as const;
 
 export const campusMap: {
   maxBounds: [[number, number], [number, number]];
+  /** How far the map may pan. Omit to allow about 1° around maxBounds. */
+  regionBounds?: [[number, number], [number, number]];
+  /** Area a category chip frames. Omit to use maxBounds. */
+  coreBounds?: [[number, number], [number, number]];
   defaultCamera: {
     center: [number, number];
     zoom: number;
@@ -30,16 +35,16 @@ export const campusMap: {
 } = {
   /** [lng, lat] — west/south corner, then east/north corner. */
   maxBounds: [
-    // West/south: Mt. Makiling foothills, BSP Jamboree site, National Arts Center corridor.
-    [121.168, 14.095],
-    [121.335, 14.215],
+    // Miagao campus and town.
+    [122.2, 10.625],
+    [122.245, 10.67],
   ],
   /** Default camera: center [lng, lat], zoom, pitch (0 = top-down, 60 = tilted 3D), bearing. */
   defaultCamera: {
-    center: [121.24125948460573, 14.16323736946326],
-    zoom: 15.81,
-    pitch: 60,
-    bearing: -154.48,
+    center: [122.229, 10.6425],
+    zoom: 15.5,
+    pitch: 0,
+    bearing: 0,
   },
 };
 
@@ -55,17 +60,17 @@ export const campusTerrain: {
   };
 } = {
   /** 3D terrain (raster-dem + hillshade). false = flat map, no terrain controls. */
-  enabled: true,
+  enabled: false,
   /** TileJSON for the elevation source; __MAPTILER_KEY__ is replaced with PUBLIC_MAPTILER_KEY at runtime. */
   demTilesUrl:
     "https://api.maptiler.com/tiles/terrain-rgb-v2/tiles.json?key=__MAPTILER_KEY__",
-  /** [lng, lat] corners the terrain view may cover (Mount Makiling and surroundings). */
+  /** [lng, lat] corners the terrain view may cover. */
   maxBounds: [
-    [121.168, 14.095],
-    [121.34, 14.22],
+    [122.2, 10.625],
+    [122.245, 10.67],
   ],
   /** Camera the map flies to when terrain mode turns on. */
-  camera: { center: [121.218, 14.142], zoom: 13.25, pitch: 68, bearing: 190 },
+  camera: { center: [122.229, 10.6425], zoom: 13, pitch: 68, bearing: 0 },
 };
 
 export const campusTransit: {
@@ -74,30 +79,53 @@ export const campusTransit: {
   routeDataModule: string;
 } = {
   /** Campus transit overlay: map layer, sidebar browse tab, /transit/ links, sitemap entries. */
-  enabled: true,
+  enabled: false,
   /** Menu / browse-tab label; title case and singular copy are derived from it. */
-  label: "Jeep & bus routes",
+  label: "Jeepney routes",
   /** Bundled route/stop data a fork replaces (runtime rows come from the transit tables). */
   routeDataModule: "src/constants/jeepney-routes.ts",
 };
 
+/** Parts of the app built on UPLB content. Turn one on after replacing its content. */
+export const campusFeatures: {
+  classes: boolean;
+  wiki: boolean;
+  sponsorship: boolean;
+  trail: boolean;
+  externalCampuses: boolean;
+} = {
+  /** Class search, room schedules, Planner, Today and Final exams. Needs class
+   * data. Off: vercel.json also redirects those pages home. */
+  classes: false,
+  /** Links to the /wiki guides. Off: vercel.json also redirects them home. */
+  wiki: false,
+  /** Donate and Sponsors links. Off: vercel.json also redirects them home. */
+  sponsorship: false,
+  /** Mount Makiling hiking trails. */
+  trail: false,
+  /** Neighbouring campuses on the map (UPOU, IRRI). */
+  externalCampuses: false,
+};
+
 /** Reference points inside campus bounds for the E2E suite (seeded by scripts/e2e-reset-db.ts). */
 export const campusTestFixtures = {
-  buildingLat: 14.1655,
-  buildingLon: 121.2412,
-  dormLat: 14.166,
-  dormLon: 121.242,
+  buildingLat: 10.6425,
+  buildingLon: 122.229,
+  dormLat: 10.643,
+  dormLon: 122.2298,
 } as const;
 
+/** Leave a link blank to hide it everywhere, except githubUrl: the privacy and
+ * terms pages need it as their contact link. */
 export const campusCommunity = {
-  orgUrl: "https://www.uplb.tools",
-  gradesimUrl: "https://gradesim.uplb.tools",
-  githubUrl: "https://github.com/uplbtools/room-tba",
-  discordUrl: "https://discord.gg/SrVDgfcrVt",
-  facebookUrl: "https://facebook.com/uplb.tools",
-  instagramUrl: "https://instagram.com/uplb.tools",
-  osaOrganizationsUrl: "https://uplbosa.org/orgs",
+  orgUrl: "",
+  gradesimUrl: "",
+  githubUrl: "https://github.com/andrianllmm/upv-room-tba",
+  discordUrl: "",
+  facebookUrl: "",
+  instagramUrl: "",
+  osaOrganizationsUrl: "",
   /** Messenger group chat invites (targets for redirect workers). */
-  messengerContributeTarget: "https://m.me/j/Aba1V0prvQyLrafZ/",
-  messengerMaintainTarget: "https://m.me/j/AbZtqMU8UUTiwQfn/",
-} as const;
+  messengerContributeTarget: "",
+  messengerMaintainTarget: "",
+};

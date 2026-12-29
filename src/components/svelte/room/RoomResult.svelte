@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { campusFeatures, campusTransit } from "../../../campus.config";
   import EntityActionScroll from "@ui/controls/EntityActionScroll.svelte";
   import EntitySkeleton from "@ui/EntitySkeleton.svelte";
   import { onMount } from "svelte";
@@ -132,7 +133,7 @@
   $effect(() => {
     const code = currentRoom.value?.code;
     const termId = termStore.activeTermId;
-    if (!code || termId == null) {
+    if (!campusFeatures.classes || !code || termId == null) {
       finalExams = [];
       finalExamsLoading = false;
       return;
@@ -876,7 +877,7 @@
       />
     {/if}
 
-    {#if parentBuilding?.lat && parentBuilding.lon}
+    {#if campusTransit.enabled && parentBuilding?.lat && parentBuilding.lon}
       <div class="entity-footer">
         <EntityPrintableMapLink
           lat={parentBuilding.lat}
@@ -887,6 +888,7 @@
       </div>
     {/if}
 
+    {#if campusFeatures.classes}
     <section
       class="entity-list-section entity-schedule"
       aria-label="Classes in this room"
@@ -951,6 +953,7 @@
           <FinalExamsList exams={finalExams} />
         {/if}
       </section>
+    {/if}
     {/if}
 
     <!-- Last child of the panel, and only once the schedule has actually

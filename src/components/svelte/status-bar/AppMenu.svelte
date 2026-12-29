@@ -61,7 +61,7 @@
     toastStore,
   } from "@lib/store.svelte";
   import { campusSyncedLabel } from "@lib/local/data/stale-check";
-  import { campusTransit } from "../../../campus.config";
+  import { campusFeatures, campusTransit } from "../../../campus.config";
   import PWAInstallPrompt from "@ui/PWAInstallPrompt.svelte";
   import ModalHeader from "@ui/modal/ModalHeader.svelte";
   import SettingsRow from "@ui/modal/SettingsRow.svelte";
@@ -122,9 +122,17 @@
 
   /** The map itself is never listed: every host has a Map tab or home button. */
   const SCREENS: { id: ScreenId; label: string; icon: typeof Star }[] = [
-    { id: "today", label: "Today", icon: CalendarClock },
-    { id: "planner", label: "Course planner", icon: ClipboardPenLine },
-    { id: "finals", label: "Final exams", icon: FileText },
+    ...(campusFeatures.classes
+      ? [
+          { id: "today" as const, label: "Today", icon: CalendarClock },
+          {
+            id: "planner" as const,
+            label: "Course planner",
+            icon: ClipboardPenLine,
+          },
+          { id: "finals" as const, label: "Final exams", icon: FileText },
+        ]
+      : []),
     { id: "calendar", label: "Academic calendar", icon: CalendarDays },
   ];
   const screens = $derived(SCREENS.filter((s) => !hostTabs.includes(s.id)));
@@ -406,7 +414,9 @@
               <SettingsRow
                 icon={UserRound}
                 label="Sign in"
-                supporting="Keep plans on every device and get credit for edits"
+                supporting={campusFeatures.classes
+                  ? "Keep plans on every device and get credit for edits"
+                  : "Get credit for your edits"}
                 onclick={then(handleAccount)}
               />
             {/if}
@@ -483,24 +493,30 @@
             />
           </SettingsSection>
 
-          <SettingsSection variant="list" title="UPLB Tools">
-            <SettingsRow
-              icon={GraduationCap}
-              label="GradeSim"
-              supporting="Plan grades and compute GWA"
-              href={GRADESIM_URL}
-              external
-            />
-            <SettingsRow
-              icon={Globe}
-              label="UPLB Tools"
-              supporting="More student apps for UPLB"
-              href={UPLB_TOOLS_URL}
-              external
-            >
-              {#snippet leading()}<img src="/uplb-tools.png" alt="" width="24" height="28" />{/snippet}
-            </SettingsRow>
-          </SettingsSection>
+          {#if UPLB_TOOLS_URL || GRADESIM_URL}
+            <SettingsSection variant="list" title="UPLB Tools">
+              {#if GRADESIM_URL}
+                <SettingsRow
+                  icon={GraduationCap}
+                  label="GradeSim"
+                  supporting="Plan grades and compute GWA"
+                  href={GRADESIM_URL}
+                  external
+                />
+              {/if}
+              {#if UPLB_TOOLS_URL}
+                <SettingsRow
+                  icon={Globe}
+                  label="UPLB Tools"
+                  supporting="More student apps for UPLB"
+                  href={UPLB_TOOLS_URL}
+                  external
+                >
+                  {#snippet leading()}<img src="/uplb-tools.png" alt="" width="24" height="28" />{/snippet}
+                </SettingsRow>
+              {/if}
+            </SettingsSection>
+          {/if}
 
           <section class="app-menu__group" aria-label="Settings">
             <SettingsRow
@@ -525,12 +541,14 @@
                 modalStore.openModal("landing", { landingTab: "welcome" }),
               )}
             />
-            <SettingsRow
-              icon={BookOpen}
-              label="Campus wiki"
-              href="/wiki"
-              onclick={closePanel}
-            />
+            {#if campusFeatures.wiki}
+              <SettingsRow
+                icon={BookOpen}
+                label="Campus wiki"
+                href="/wiki"
+                onclick={closePanel}
+              />
+            {/if}
             <SettingsRow
               class="app-menu__shortcuts-entry"
               icon={Keyboard}
@@ -549,19 +567,23 @@
               label="Send feedback"
               onclick={then(() => modalStore.openModal("feedback"))}
             />
-            <SettingsRow
-              icon={MessagesSquare}
-              label="Contact us"
-              supporting="Questions or want to volunteer? Message the team"
-              href={MESSENGER_CONTRIBUTE_TARGET}
-              external
-            />
-            <SettingsRow
-              icon={MessagesSquare}
-              label="Discord"
-              href={DISCORD_URL}
-              external
-            />
+            {#if MESSENGER_CONTRIBUTE_TARGET}
+              <SettingsRow
+                icon={MessagesSquare}
+                label="Contact us"
+                supporting="Questions or want to volunteer? Message the team"
+                href={MESSENGER_CONTRIBUTE_TARGET}
+                external
+              />
+            {/if}
+            {#if DISCORD_URL}
+              <SettingsRow
+                icon={MessagesSquare}
+                label="Discord"
+                href={DISCORD_URL}
+                external
+              />
+            {/if}
           </SettingsSection>
 
           <SettingsSection variant="list" title="About">

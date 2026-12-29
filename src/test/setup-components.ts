@@ -1,7 +1,9 @@
 import "@testing-library/jest-dom/vitest";
 import { cleanup } from "@testing-library/svelte";
-import { afterEach } from "vitest";
+import { afterEach, vi } from "vitest";
 import "@ui/map-chrome/map-chrome.css";
+
+vi.mock("../campus.config", () => import("./uplb-campus.config"));
 
 document.documentElement.style.setProperty(
   "--map-chrome-toggle-size",

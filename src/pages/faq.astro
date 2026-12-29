@@ -5,9 +5,7 @@ import "../styles/static-page-dark.css";
 import SiteFooter from "../components/SiteFooter.astro";
 import FollowUpdates from "@ui/community/FollowUpdates.svelte";
 import {
-  UPLB_TOOLS_URL,
   GITHUB_ROOM_TBA_URL,
-  DISCORD_URL,
 } from "@constants/community-links";
 import {
   CAMPUS_DATA_LICENSE,
@@ -35,9 +33,7 @@ const reportIssueUrl = `${GITHUB_ROOM_TBA_URL}/issues/new/choose`;
       <h1>Help &amp; FAQ</h1>
       <p class="lede">
         Short answers to questions students ask often. Room TBA is a
-        <a href={UPLB_TOOLS_URL} target="_blank" rel="noopener noreferrer"
-          >UPLB Tools</a
-        > volunteer project.
+        student-run volunteer project.
       </p>
     </header>
 
@@ -145,10 +141,7 @@ const reportIssueUrl = `${GITHUB_ROOM_TBA_URL}/issues/new/choose`;
             Open a GitHub issue (<a href={reportIssueUrl} target="_blank" rel="noopener noreferrer"
               >Report wrong data</a
             >) with the room code, building name or class section and what's
-            wrong. You can also ask in
-            <a href={DISCORD_URL} target="_blank" rel="noopener noreferrer"
-              >Discord</a
-            >. Signed-in contributors can use <strong>Suggest an edit</strong> in
+            wrong. Signed-in contributors can use <strong>Suggest an edit</strong> in
             the app for many map fields.
           </p>
         </div>
@@ -159,9 +152,7 @@ const reportIssueUrl = `${GITHUB_ROOM_TBA_URL}/issues/new/choose`;
         <div class="faq-answer">
           <p>
             Every release is listed on the <a href="/changelog">changelog</a>,
-            and the app shows a note when a new version is ready. The bigger
-            items also go out on the UPLB Tools accounts, so you see them
-            without opening the app.
+            and the app shows a note when a new version is ready.
           </p>
           <div class="faq-answer__follow">
             <FollowUpdates
