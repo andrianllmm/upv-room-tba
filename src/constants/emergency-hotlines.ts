@@ -1,3 +1,5 @@
+import { campusFeatures, campusIdentity } from "../campus.config";
+
 export type EmergencyHotline = {
   name: string;
   numbers: readonly string[];
@@ -5,7 +7,7 @@ export type EmergencyHotline = {
 
 // Ordered by who you call first in an emergency: the national line, then
 // medical, then campus security, then everyone else.
-export const EMERGENCY_HOTLINE_CATEGORIES = [
+const UPLB_HOTLINE_CATEGORIES = [
   {
     name: "National",
     entries: [{ name: "National Emergency Hotline", numbers: ["911"] }],
@@ -76,6 +78,16 @@ export const EMERGENCY_HOTLINE_CATEGORIES = [
   name: string;
   entries: readonly EmergencyHotline[];
 }[];
+
+/** Only the national line until this campus has its own confirmed numbers. */
+export const EMERGENCY_HOTLINE_CATEGORIES: readonly {
+  name: string;
+  entries: readonly EmergencyHotline[];
+}[] = campusFeatures.localContent
+  ? UPLB_HOTLINE_CATEGORIES
+  : UPLB_HOTLINE_CATEGORIES.filter(({ name }) => name === "National");
+
+export const HOTLINES_FILE_NAME = `${campusIdentity.shortName.toLowerCase()}-emergency-hotlines.vcf`;
 
 /** E.164 tel: link. Short codes (911) dial as-is. */
 export function emergencyHotlineTel(number: string) {

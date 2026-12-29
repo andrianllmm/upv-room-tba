@@ -8,7 +8,7 @@
   } from "@lib/entity-url-sync";
   import { openCampusBrowse } from "@lib/browse-campus";
   import { getTransitStopIndex } from "@lib/transit-urls";
-  import { campusTransit } from "../../campus.config";
+  import { campusFeatures, campusTransit } from "../../campus.config";
   import {
     getBuildingCanonicalPath,
     getOrganizationCanonicalPath,
@@ -22,7 +22,7 @@
     setDocumentTitle,
     updateTermAwareDocumentMeta,
   } from "@lib/term-document-meta";
-  import { DEFAULT_TITLE } from "@lib/site";
+  import { CAMPUS_NAME, DEFAULT_TITLE } from "@lib/site";
   import { transitRouteNoun } from "@lib/transit-route-kind";
   import {
     appBootstrapStore,
@@ -123,6 +123,8 @@
     };
   });
 
+  const listedClasses = campusFeatures.classes ? " and listed classes" : "";
+
   $effect(() => {
     sync?.syncFromQuery({
       type: queryStore.type,
@@ -170,12 +172,12 @@
       setDocumentTitle(
         stop
           ? `${stop.name} | ${route.name} | Room TBA`
-          : `${route.name} ${transitRouteNoun(route)} | UPLB Transit | Room TBA`,
+          : `${route.name} ${transitRouteNoun(route)} | ${CAMPUS_NAME} Transit | Room TBA`,
       );
       return;
     }
     if (queryStore.category === "browse" && queryStore.queryValue === "jeepney") {
-      setDocumentTitle("Jeepney and bus routes | UPLB Transit | Room TBA");
+      setDocumentTitle(`Jeepney and bus routes | ${CAMPUS_NAME} Transit | Room TBA`);
       return;
     }
 
@@ -192,10 +194,10 @@
     if (queryStore.category === "room" && currentRoom.value) {
       const room = currentRoom.value;
       updateTermAwareDocumentMeta({
-        baseTitle: `${room.code} | Room at UPLB`,
+        baseTitle: `${room.code} | Room at ${CAMPUS_NAME}`,
         baseDescription: room.building?.name
-          ? `Find ${room.code} at UPLB in ${room.building.name} with directions and listed classes.`
-          : `Find ${room.code} at UPLB with directions and listed classes.`,
+          ? `Find ${room.code} at ${CAMPUS_NAME} in ${room.building.name} with directions${listedClasses}.`
+          : `Find ${room.code} at ${CAMPUS_NAME} with directions${listedClasses}.`,
         canonicalPath: getRoomCanonicalPath(room),
         termLabel,
         termId,
@@ -207,8 +209,8 @@
     if (queryStore.category === "building") {
       const buildingName = queryStore.queryValue;
       updateTermAwareDocumentMeta({
-        baseTitle: `${buildingName} | Building at UPLB`,
-        baseDescription: `Find rooms in ${buildingName} at UPLB with map context and class schedules by room.`,
+        baseTitle: `${buildingName} | Building at ${CAMPUS_NAME}`,
+        baseDescription: `Find rooms in ${buildingName} at ${CAMPUS_NAME} with map context${campusFeatures.classes ? " and class schedules by room" : ""}.`,
         canonicalPath: getBuildingCanonicalPath(buildingName),
         termLabel,
         termId,
@@ -224,9 +226,9 @@
       if (!organization) return;
       const category = orgCategoryLabel(organization.category) ?? "Organization";
       updateTermAwareDocumentMeta({
-        baseTitle: `${organization.name} | ${category} at UPLB`,
+        baseTitle: `${organization.name} | ${category} at ${CAMPUS_NAME}`,
         baseDescription: organization.description ??
-          `Find ${organization.name}, a ${category.toLowerCase()} at UPLB, on the campus map.`,
+          `Find ${organization.name}, a ${category.toLowerCase()} at ${CAMPUS_NAME}, on the campus map.`,
         canonicalPath: getOrganizationCanonicalPath(organization),
         termLabel,
         termId,
@@ -242,9 +244,9 @@
       if (!place) return;
       const category = placeCategoryLabel(place.category) ?? "Campus place";
       updateTermAwareDocumentMeta({
-        baseTitle: `${place.name} | ${category} at UPLB`,
+        baseTitle: `${place.name} | ${category} at ${CAMPUS_NAME}`,
         baseDescription: place.description ??
-          `Find ${place.name}, a ${category.toLowerCase()} at UPLB, on the campus map.`,
+          `Find ${place.name}, a ${category.toLowerCase()} at ${CAMPUS_NAME}, on the campus map.`,
         canonicalPath: getPlaceCanonicalPath(place),
         termLabel,
         termId,

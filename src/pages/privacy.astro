@@ -6,6 +6,7 @@ import SiteFooter from "../components/SiteFooter.astro";
 import {
   GITHUB_ROOM_TBA_URL,
 } from "@constants/community-links";
+import { campusFeatures, campusIdentity } from "../campus.config";
 ---
 
 <Layout
@@ -22,7 +23,7 @@ import {
     <header class="hero">
       <h1>Privacy Policy</h1>
       <p class="lede">
-        This page was last updated on December 22, 2026. Room TBA is operated by
+        This page was last updated on December 29, 2026. Room TBA is operated by
         student volunteers. This policy explains what we collect and why.
       </p>
     </header>
@@ -31,10 +32,10 @@ import {
       <section>
         <h2>What Room TBA is</h2>
         <p>
-          Room TBA is a free campus map and schedule finder for UPLB students.
-          It's <strong>not</strong> an official University of the Philippines Los
-          Baños website. Class and room data are maintained by volunteers and may
-          be incomplete or out of date.
+          Room TBA is a free campus map for {campusIdentity.shortName} students.
+          It's student-run and independent, <strong>not</strong> an official
+          {campusIdentity.fullName} website. Campus data is maintained by
+          volunteers and may be incomplete or out of date.
         </p>
       </section>
 
@@ -71,6 +72,7 @@ import {
             agent. The id is
             deleted once the session has been idle for 10 minutes.
           </li>
+          {campusFeatures.classes && (
           <li>
             <strong>Friends schedules (optional).</strong> If you start or join a
             group, we store the name you typed and the sections in the plan you
@@ -79,6 +81,7 @@ import {
             deletes your entry. We keep groups for at least 30 days after the
             term ends.
           </li>
+          )}
         </ul>
 
         <h3>Contributors and editors (signed in)</h3>
@@ -101,7 +104,7 @@ import {
         <h3>Server and hosting</h3>
         <ul>
           <li>
-            Campus data lives in a Postgres database (Supabase) accessed by our
+            Campus data lives in a Postgres database accessed by our
             API routes. Hosting and logs are provided by Vercel and our database
             provider under their respective privacy policies.
           </li>
@@ -120,6 +123,7 @@ import {
         </p>
       </section>
 
+      {campusFeatures.sponsorship && (
       <section>
         <h2>Sponsored content</h2>
         <p>
@@ -131,33 +135,13 @@ import {
           sponsors.
         </p>
       </section>
-
-      <section>
-        <h2>Advertising on wiki pages</h2>
-        <p>
-          Wiki articles (pages under <code>/wiki</code>) may show ads served by
-          Google AdSense. Ads never appear on the interactive map or other app
-          screens. Google, as a third-party vendor, uses cookies to serve ads
-          based on your prior visits to this or other websites. You can opt out
-          of personalized advertising at
-          <a
-            href="https://adssettings.google.com"
-            target="_blank"
-            rel="noopener noreferrer">Google Ads Settings</a
-          >, and read how Google uses data from partner sites at
-          <a
-            href="https://policies.google.com/technologies/partner-sites"
-            target="_blank"
-            rel="noopener noreferrer">policies.google.com</a
-          >.
-        </p>
-      </section>
+      )}
 
       <section>
         <h2>Community channels</h2>
         <p>
-          If you contact us on Discord or Messenger, those platforms handle
-          messages under their own policies. Don't send passwords or sensitive
+          If you contact us on another platform, such as GitHub, it handles
+          messages under its own policies. Don't send passwords or sensitive
           personal data in public channels.
         </p>
       </section>

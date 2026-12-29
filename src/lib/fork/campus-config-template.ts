@@ -79,6 +79,21 @@ export const campusSite = {
   ogImageAlt: ${JSON.stringify(`Room TBA campus map and schedule preview for ${config.name}`)},
 } as const;
 
+/** Names used in page titles, legal pages and share text. */
+export const campusIdentity = {
+  shortName: ${JSON.stringify(config.name)},
+  fullName: ${JSON.stringify(config.name)},
+  /** Town and province, for addresses and map searches. */
+  locality: "",
+  region: "",
+  /** Who runs this site: data credit and the contributor license. */
+  maintainer: "Room TBA",
+  /** Badge on share cards. */
+  badge: "Student-run",
+  /** Example in the search box. */
+  searchExample: "Main Library",
+} as const;
+
 export const campusMap: {
   maxBounds: [[number, number], [number, number]];
   /** How far the map may pan. Omit to allow about 1° around maxBounds. */
@@ -151,6 +166,7 @@ export const campusFeatures: {
   sponsorship: boolean;
   trail: boolean;
   externalCampuses: boolean;
+  localContent: boolean;
 } = {
   /** Class search, room schedules, Planner, Today and Final exams. Needs class
    * data. Off: vercel.json also redirects those pages home. */
@@ -163,6 +179,8 @@ export const campusFeatures: {
   trail: false,
   /** Neighbouring campuses on the map (UPOU, IRRI). */
   externalCampuses: false,
+  /** Hotlines, dorm curfew, photos and building outlines collected for UPLB. */
+  localContent: false,
 };
 
 /** Reference points inside campus bounds for the E2E suite (seeded by scripts/e2e-reset-db.ts). */

@@ -20,6 +20,21 @@ export const campusSite = {
   ogImageAlt: "Room TBA campus map for UP Visayas",
 } as const;
 
+/** Names used in page titles, legal pages and share text. */
+export const campusIdentity = {
+  shortName: "UPV",
+  fullName: "University of the Philippines Visayas",
+  /** Town and province, for addresses and map searches. */
+  locality: "Miagao",
+  region: "Iloilo",
+  /** Who runs this site: data credit and the contributor license. */
+  maintainer: "Room TBA UPV",
+  /** Badge on share cards. */
+  badge: "Student-run",
+  /** Example in the search box. */
+  searchExample: "College of Arts and Sciences",
+} as const;
+
 export const campusMap: {
   maxBounds: [[number, number], [number, number]];
   /** How far the map may pan. Omit to allow about 1° around maxBounds. */
@@ -93,6 +108,7 @@ export const campusFeatures: {
   sponsorship: boolean;
   trail: boolean;
   externalCampuses: boolean;
+  localContent: boolean;
 } = {
   /** Class search, room schedules, Planner, Today and Final exams. Needs class
    * data. Off: vercel.json also redirects those pages home. */
@@ -105,6 +121,8 @@ export const campusFeatures: {
   trail: false,
   /** Neighbouring campuses on the map (UPOU, IRRI). */
   externalCampuses: false,
+  /** Hotlines, dorm curfew, photos and building outlines collected for UPLB. */
+  localContent: false,
 };
 
 /** Reference points inside campus bounds for the E2E suite (seeded by scripts/e2e-reset-db.ts). */

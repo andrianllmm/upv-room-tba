@@ -11,6 +11,16 @@ import EntityPrintableMapLink from "@ui/controls/EntityPrintableMapLink.svelte";
 import RoomDisplay from "@ui/controls/RoomDisplay.svelte";
 import FirstRunTips from "@ui/FirstRunTips.svelte";
 import MapToolsFlyout from "@ui/MapToolsFlyout.svelte";
+import DormResultHost from "@test/components/DormResultHost.svelte";
+import HotlinesModal from "@ui/modal/HotlinesModal.svelte";
+import LandingModal from "@ui/modal/LandingModal.svelte";
+import PrivacyModal from "@ui/modal/PrivacyModal.svelte";
+import StudentOrgsModal from "@ui/modal/StudentOrgsModal.svelte";
+import { CONTRIBUTOR_LICENSE_GRANT } from "@constants/data-license";
+import { bundledFootprint } from "@lib/building-footprints";
+import { getGoogleMapsPinUrl } from "@lib/google-maps-links";
+import { landmarkImages } from "@lib/landmark-images";
+import type { DormData } from "@lib/types";
 import { MAP_REGION_MAX_BOUNDS } from "@constants/map-terrain";
 import { COMMUNITY_LINKS } from "@constants/community-links";
 import { FOLLOW_PROMPT_KEY } from "@lib/social-follow";
@@ -23,10 +33,20 @@ import * as upstream from "./uplb-campus.config";
 
 vi.unmock("../campus.config");
 
-// The legend reads campus data from the app root's context.
-vi.mock("@lib/context", () => ({
-  getAppData: () => () => ({ events: null, loaded: false }),
-}));
+// Components rendered without the app root still read its campus data.
+vi.mock("@lib/context", async (original) => {
+  const context = await original<typeof import("@lib/context")>();
+  return {
+    ...context,
+    getAppData: () => {
+      try {
+        return context.getAppData();
+      } catch {
+        return () => ({ events: null, loaded: false });
+      }
+    },
+  };
+});
 
 const UPSTREAM_LINK =
   /uplb\.tools|uplbtools|discord\.gg|m\.me|facebook\.com|instagram\.com/;
@@ -179,5 +199,67 @@ describe("UPV hides class features", () => {
       classCount: 3,
     });
     expect(container.querySelector(".class-count")).toBeNull();
+  });
+});
+
+describe("UPV screens name UPV, not UPLB", () => {
+  const UPLB_WORDS = /UPLB|Los Ba[nñ]os|Laguna|\bAMIS\b|\bOSA\b|jeepney/i;
+
+  test.each([
+    ["landing", LandingModal],
+    ["hotlines", HotlinesModal],
+    ["privacy", PrivacyModal],
+    ["student orgs", StudentOrgsModal],
+    ["app menu", AppMenu],
+  ])("%s", (_name, component) => {
+    render(component as typeof AppMenu);
+    expect(document.body.textContent).not.toMatch(UPLB_WORDS);
+  });
+
+  test("map searches and the contributor license", () => {
+    expect(getGoogleMapsPinUrl(10.64, 122.23, "CAS")).toContain(
+      encodeURIComponent("CAS, UPV, Miagao"),
+    );
+    expect(CONTRIBUTOR_LICENSE_GRANT).toContain("Room TBA UPV team");
+  });
+});
+
+describe("UPV shows no facts collected for UPLB", () => {
+  test("hotlines list only the national line", () => {
+    render(HotlinesModal);
+    const calls = screen.getAllByRole("link", { name: /^Call / });
+    expect(calls.map((link) => link.getAttribute("href"))).toEqual(["tel:911"]);
+  });
+
+  test("UP dorms show no UPLB curfew or OSA link", () => {
+    const dorm = {
+      id: 1,
+      dormName: "Balay Lampirong",
+      lat: 10.64,
+      lon: 122.23,
+      amenities: [],
+      contactPhone: [],
+      isUpManaged: true,
+      version: 1,
+    } as unknown as DormData;
+    queryStore.hydrateQuery({
+      category: "dorm",
+      type: "result",
+      value: dorm.dormName,
+    });
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async () => new Response(null, { status: 503 })),
+    );
+    render(DormResultHost, { props: { dorm } });
+    vi.unstubAllGlobals();
+    expect(screen.getAllByText("Balay Lampirong").length).toBeGreaterThan(0);
+    expect(screen.queryByText(/curfew/i)).toBeNull();
+    expect(screen.queryByRole("link", { name: /OSA/ })).toBeNull();
+  });
+
+  test("a building sharing a UPLB name gets no UPLB photo or outline", () => {
+    expect(landmarkImages({ name: "AFBED Building" })).toEqual([]);
+    expect(bundledFootprint("AFBED Building")).toBeUndefined();
   });
 });

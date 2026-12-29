@@ -7,7 +7,7 @@ import {
   LOCATION_DENIED_MESSAGE,
   type OrientationReading,
 } from "@lib/geolocation";
-import { campusTransit } from "../../campus.config";
+import { campusIdentity, campusTransit } from "../../campus.config";
 import {
   getJSONFetch,
   getLocalRoomByCode,
@@ -282,11 +282,11 @@ class LocationStore {
 
         if (!this.isWithinBounds(longitude, latitude)) {
           toastStore.show(
-            "You appear to be outside the UPLB Campus. Location features are limited to the campus area.",
+            `You appear to be outside the ${campusIdentity.shortName} campus. Location features are limited to the campus area.`,
             "error",
           );
           this.stopTracking();
-          this.failure = "You appear to be outside the UPLB campus.";
+          this.failure = `You appear to be outside the ${campusIdentity.shortName} campus.`;
           return;
         }
 

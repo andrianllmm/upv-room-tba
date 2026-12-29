@@ -60,7 +60,16 @@ const MINOR_WORDS = new Set([
   "y",
 ]);
 /** Words that stay capitalized however the name was typed. */
-const KEEP_UPPER = new Set(["UP", "UPLB", "LB", "DOST", "II", "III", "IV"]);
+const KEEP_UPPER = new Set([
+  "UP",
+  "UPLB",
+  "UPV",
+  "LB",
+  "DOST",
+  "II",
+  "III",
+  "IV",
+]);
 
 function titleWord(word: string, first: boolean): string {
   if (KEEP_UPPER.has(word.replace(/[^A-Z]/g, ""))) return word;

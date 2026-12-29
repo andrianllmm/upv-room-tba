@@ -2,7 +2,7 @@
    frame of the map screen (basemap tint, search pill, slim top progress bar)
    so the real chrome drops in on top of the same layout. Campus data loads
    after mount, behind the live map (CampusLoadProgress). The base class also
-   hosts the boot error card, over the blurred campus photo (#19). */
+   hosts the boot error card, over a plain wash (#19). */
 
 .app-loading-shell {
   --app-loading-accent: hsl(5, 53%, 32%);
@@ -17,12 +17,9 @@
   padding: 1.5rem;
   pointer-events: auto;
   background-color: hsl(5, 22%, 96%);
-  background-image: url("/uplb-bg.webp");
-  background-size: cover;
-  background-position: center;
 }
 
-/* Wash keeps the error card readable; photo peeks at the edges. */
+/* Wash behind the error card. */
 .app-loading-shell::before {
   content: "";
   position: absolute;

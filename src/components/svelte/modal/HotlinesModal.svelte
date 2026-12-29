@@ -4,6 +4,7 @@
   import ModalHeader from "./ModalHeader.svelte";
   import {
     EMERGENCY_HOTLINE_CATEGORIES,
+    HOTLINES_FILE_NAME,
     emergencyHotlinesVCard,
     emergencyHotlineTel,
     formatHotlineNumber,
@@ -17,7 +18,7 @@
     const url = URL.createObjectURL(blob);
     const link = document.createElement("a");
     link.href = url;
-    link.download = "uplb-emergency-hotlines.vcf";
+    link.download = HOTLINES_FILE_NAME;
     // Safari needs the link in the document, and iOS/Android browsers can
     // cancel the download if the URL is revoked right after the click.
     document.body.append(link);

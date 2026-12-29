@@ -441,7 +441,7 @@
     {:else if savedPlaces.items.length === 0}
       <!-- First visit: an empty white screen gave no hint what search takes. -->
       <p class="suggestions-status suggestions-hint">
-        Search a room code like ICS MH1, a building, dorm, office, student
+        Search a room{campusFeatures.classes ? " code like ICS MH1" : ""}, a building, dorm, office, student
         org, or event.
       </p>
     {/if}

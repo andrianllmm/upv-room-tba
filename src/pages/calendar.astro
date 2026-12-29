@@ -2,6 +2,7 @@
 import AppRoot from "@ui/AppRoot.svelte";
 import Layout from "@layouts/Layout.astro";
 import {
+  CAMPUS_NAME,
   breadcrumbSchema,
   jsonLd,
   ogCardPath,
@@ -14,7 +15,7 @@ import {
 // Terms of Service page.
 const title = "Academic Calendar | Room TBA";
 const description =
-  "See where today falls in the UPLB academic year, with the instructional windows per CRS term, the in-session term and class counts.";
+  `See where today falls in the ${CAMPUS_NAME} academic year, with the instructional windows per term and the term in session.`;
 const structuredData = jsonLd(
   websiteSchema(),
   webpageSchema({ title, description, path: "/calendar" }),
@@ -31,7 +32,7 @@ const structuredData = jsonLd(
   canonicalPath="/calendar"
   imagePath={ogCardPath({
     title: "Academic Calendar",
-    subtitle: "UPLB term windows on a year timeline",
+    subtitle: `${CAMPUS_NAME} term windows on a year timeline`,
     kicker: "Calendar",
   })}
   structuredData={structuredData}

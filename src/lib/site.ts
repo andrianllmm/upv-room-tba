@@ -1,4 +1,4 @@
-import { campusSite } from "../campus.config";
+import { campusIdentity, campusSite } from "../campus.config";
 
 export const SITE_URL = campusSite.url;
 export const SITE_NAME = campusSite.name;
@@ -7,6 +7,12 @@ export const OG_LOCALE = campusSite.ogLocale;
 export const DEFAULT_TITLE = campusSite.title;
 export const DEFAULT_DESCRIPTION = campusSite.description;
 export const DEFAULT_OG_IMAGE_ALT = campusSite.ogImageAlt;
+/** "UPLB", as in "Room at UPLB". */
+export const CAMPUS_NAME = campusIdentity.shortName;
+export const CAMPUS_FULL_NAME = campusIdentity.fullName;
+/** "UPLB Los Baños", for places with no closer address. */
+export const CAMPUS_PLACE =
+  `${campusIdentity.shortName} ${campusIdentity.locality}`.trim();
 export const DEFAULT_OG_IMAGE = "/og.png";
 export const OG_IMAGE_WIDTH = 1200;
 export const OG_IMAGE_HEIGHT = 630;

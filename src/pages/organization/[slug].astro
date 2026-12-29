@@ -9,6 +9,7 @@ import {
 import { getOrganizationCanonicalPath, parseRouteSlug } from "@lib/entity-urls";
 import { getOrganizationPageData } from "@lib/services/ssg-service";
 import {
+  CAMPUS_NAME,
   absoluteUrl,
   breadcrumbSchema,
   jsonLd,
@@ -33,10 +34,10 @@ const kind = isStudentOrganization(organization.category)
   ? "Student organization"
   : "Office or academic unit";
 const canonicalPath = getOrganizationCanonicalPath(organization);
-const title = `${organization.name} | ${kind} at UPLB | Room TBA`;
+const title = `${organization.name} | ${kind} at ${CAMPUS_NAME} | Room TBA`;
 const description = organization.description
-  ? `${organization.name} is a ${kind.toLowerCase()} at UPLB. ${organization.description}`
-  : `Find ${organization.name}, a ${kind.toLowerCase()} at UPLB, on the Room TBA campus map.`;
+  ? `${organization.name} is a ${kind.toLowerCase()} at ${CAMPUS_NAME}. ${organization.description}`
+  : `Find ${organization.name}, a ${kind.toLowerCase()} at ${CAMPUS_NAME}, on the Room TBA campus map.`;
 const facts = [
   category,
   buildingName ? `Located in ${buildingName}` : null,
@@ -75,9 +76,9 @@ const structuredData = jsonLd(
   ogCard={{
     title: organization.name,
     subtitle: buildingName ? `${category}, ${buildingName}` : category,
-    kicker: `${kind} at UPLB`,
+    kicker: `${kind} at ${CAMPUS_NAME}`,
   }}
-  heading={`${organization.name} at UPLB`}
+  heading={`${organization.name} at ${CAMPUS_NAME}`}
   intro={description}
   {facts}
   breadcrumbs={[

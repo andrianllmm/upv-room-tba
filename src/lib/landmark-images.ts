@@ -9,6 +9,7 @@
  * Street View shot from a runtime metadata lookup (street-view-lookup.ts).
  */
 import manifest from "@constants/landmark-images.json";
+import { campusFeatures } from "../campus.config";
 import {
   STREET_VIEW_ATTRIBUTION,
   hasStreetViewKey,
@@ -68,7 +69,10 @@ export type LandmarkImage = {
   source: "contributor" | "street-view" | "commons";
 };
 
-const LANDMARK_IMAGES = manifest as LandmarkImagesManifest;
+// Keyed by UPLB names, which a building elsewhere could share.
+const LANDMARK_IMAGES = (
+  campusFeatures.localContent ? manifest : {}
+) as LandmarkImagesManifest;
 
 export type LandmarkKind = "building" | "dorm" | "place" | "organization";
 

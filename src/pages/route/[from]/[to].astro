@@ -15,7 +15,13 @@ import {
 import { getRoutePath } from "@lib/route-links";
 import { findBySlug, getRoutablePlaces } from "@lib/services/route-service";
 import { getBuildingCanonicalPath } from "@lib/entity-urls";
-import { absoluteUrl, breadcrumbSchema, jsonLd, webpageSchema } from "@lib/site";
+import {
+  CAMPUS_NAME,
+  absoluteUrl,
+  breadcrumbSchema,
+  jsonLd,
+  webpageSchema,
+} from "@lib/site";
 import { OSM_COPYRIGHT_URL } from "@constants/data-license";
 
 const { from: fromSlug, to: toSlug } = Astro.params;
@@ -41,11 +47,11 @@ const aiDescription = route
 const factual = route ? describeRoute(from, to, route) : null;
 
 const canonicalPath = getRoutePath(from.name, to.name);
-const title = `${from.name} to ${to.name} | Walking route at UPLB | Room TBA`;
+const title = `${from.name} to ${to.name} | Walking route at ${CAMPUS_NAME} | Room TBA`;
 const summary = route
   ? `The walk is ${formatDistance(route.meters)}, about ${formatDuration(route.seconds)}.`
-  : `This is a walking route between ${from.name} and ${to.name} at UPLB.`;
-const description = `How to walk from ${from.name} to ${to.name} at UP Los Banos. ${summary}`;
+  : `This is a walking route between ${from.name} and ${to.name} at ${CAMPUS_NAME}.`;
+const description = `How to walk from ${from.name} to ${to.name} at ${CAMPUS_NAME}. ${summary}`;
 
 const structuredData = jsonLd(
   webpageSchema({ title, description, path: canonicalPath }),

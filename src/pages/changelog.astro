@@ -1,5 +1,6 @@
 ---
 export const prerender = true;
+import { CAMPUS_NAME } from "@lib/site";
 import Layout from "@layouts/Layout.astro";
 import "../styles/static-page-dark.css";
 import SiteFooter from "../components/SiteFooter.astro";
@@ -27,9 +28,9 @@ const entriesHtml = (await changelog.compiledContent())
     <header class="hero">
       <h1 class="changelog-page__title">Changelog</h1>
       <p class="hero__lede">
-        Room TBA is updated every term to reflect changes in course offerings,
-        room status and other information, and the site gets improvements along
-        the way. Below are the major updates made since its initial release.
+        Room TBA for {CAMPUS_NAME} is built on the open-source Room TBA by UPLB
+        Tools. The updates below include theirs, so some describe features or
+        places at UP Los Baños.
       </p>
       <div class="hero__follow">
         <FollowUpdates

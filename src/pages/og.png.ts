@@ -1,5 +1,7 @@
 import type { APIRoute } from "astro";
 import { ImageResponse } from "@vercel/og";
+import { CAMPUS_NAME } from "@lib/site";
+import { campusIdentity } from "../campus.config";
 
 export const prerender = false;
 
@@ -23,8 +25,8 @@ function h(
 const WIDTH = 1200;
 const HEIGHT = 630;
 const WHITE = "#ffffff";
-const DEFAULT_HOME_TITLE = "UPLB campus map and room finder";
-const DEFAULT_HOME_SUBTITLE = "Find UPLB rooms and plan your classes";
+const DEFAULT_HOME_TITLE = `${CAMPUS_NAME} campus map and room finder`;
+const DEFAULT_HOME_SUBTITLE = `Find rooms and buildings at ${CAMPUS_NAME}`;
 
 let fontPromise: Promise<ArrayBuffer> | null = null;
 // A static Inter weight (no fvar table) — satori/@vercel/og crash on variable
@@ -72,30 +74,9 @@ export const GET: APIRoute = async ({ url }) => {
         position: "relative",
         overflow: "hidden",
         fontFamily: "Inter",
+        backgroundColor: "#7b2529",
       },
     },
-    h("img", {
-      src: new URL("/uplb-bg-og.jpg", url.origin).toString(),
-      width: WIDTH,
-      height: HEIGHT,
-      style: {
-        position: "absolute",
-        inset: 0,
-        objectFit: "cover",
-      },
-    }),
-    // Flat tint, not a bottom-weighted gradient scrim: Satori does not
-    // reliably honour backgroundImage gradients, so the card rendered
-    // unchanged. The title carries its own surface instead (below), leaving
-    // this tint responsible only for the wordmark and badge.
-    h("div", {
-      style: {
-        position: "absolute",
-        inset: 0,
-        display: "flex",
-        backgroundColor: "rgba(28, 8, 7, 0.42)",
-      },
-    }),
     h(
       "div",
       {
@@ -166,7 +147,7 @@ export const GET: APIRoute = async ({ url }) => {
                 color: "rgba(255, 255, 255, 0.88)",
               },
             },
-            "by uplb.tools",
+            campusIdentity.badge,
           ),
         ),
         kicker
@@ -198,10 +179,6 @@ export const GET: APIRoute = async ({ url }) => {
             flexDirection: "column",
             marginTop: "auto",
             maxWidth: 1040,
-            // The photo has near-white lettering exactly where the title sits,
-            // so a tint over the whole image cannot guarantee contrast. Give
-            // the text its own surface instead: white on this is ~13:1 no
-            // matter what the background photo does.
             backgroundColor: "rgba(24, 7, 6, 0.82)",
             borderRadius: 22,
             padding: "26px 30px",

@@ -14,6 +14,21 @@ export const campusSite = {
   ogImageAlt: "Room TBA 3D campus map and schedule preview for UP Los Baños",
 } as const;
 
+/** Names used in page titles, legal pages and share text. */
+export const campusIdentity = {
+  shortName: "UPLB",
+  fullName: "University of the Philippines Los Baños",
+  /** Town and province, for addresses and map searches. */
+  locality: "Los Baños",
+  region: "Laguna",
+  /** Who runs this site: data credit and the contributor license. */
+  maintainer: "UPLB Tools",
+  /** Badge on share cards. */
+  badge: "by uplb.tools",
+  /** Example in the search box. */
+  searchExample: "Institute of Computer Science",
+} as const;
+
 export const campusMap: {
   maxBounds: [[number, number], [number, number]];
   defaultCamera: {
@@ -83,6 +98,7 @@ export const campusFeatures: {
   sponsorship: boolean;
   trail: boolean;
   externalCampuses: boolean;
+  localContent: boolean;
 } = {
   /** Class search, room schedules, Planner, Today and Final exams. Needs class
    * data. Off: vercel.json also redirects those pages home. */
@@ -95,6 +111,8 @@ export const campusFeatures: {
   trail: true,
   /** Neighbouring campuses on the map (UPOU, IRRI). */
   externalCampuses: true,
+  /** Hotlines, dorm curfew, photos and building outlines collected for UPLB. */
+  localContent: true,
 };
 
 /** Reference points inside campus bounds for the E2E suite (seeded by scripts/e2e-reset-db.ts). */

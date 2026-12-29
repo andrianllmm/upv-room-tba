@@ -27,7 +27,11 @@
     sidebarStore,
     YOUR_LOCATION_LABEL,
   } from "@lib/store.svelte";
-  import { campusFeatures, campusTransit } from "../../../campus.config";
+  import {
+    campusFeatures,
+    campusIdentity,
+    campusTransit,
+  } from "../../../campus.config";
   import ModalHeader from "./ModalHeader.svelte";
   import SettingsRow from "./SettingsRow.svelte";
   import SettingsSection from "./SettingsSection.svelte";
@@ -56,7 +60,9 @@
     {
       icon: Search,
       label: "Search rooms and buildings",
-      supporting: "Type a room code like PS 105 or a building name",
+      supporting: campusFeatures.classes
+        ? "Type a room code like PS 105 or a building name"
+        : "Type a room code or a building name",
       action: () => {
         sidebarStore.changeOpened("map");
         focusSearch();
@@ -65,7 +71,9 @@
     {
       icon: Navigation,
       label: "Get directions",
-      supporting: "Walking routes, with jeepneys for longer trips",
+      supporting: campusTransit.enabled
+        ? "Walking routes, with jeepneys for longer trips"
+        : "Walking routes around campus",
       action: () => {
         sidebarStore.changeOpened("map");
         const coords = locationStore.coords;
@@ -209,7 +217,7 @@
 
   <div class="landing__scroll map-chrome-scroll">
     <p class="landing__intro">
-      Find rooms, routes, classes, and events at UPLB. You don't need an account.
+      Find rooms, routes,{campusFeatures.classes ? " classes," : ""} and events at {campusIdentity.shortName}. You don't need an account.
     </p>
 
     <SettingsSection variant="list" title="What you can do">
