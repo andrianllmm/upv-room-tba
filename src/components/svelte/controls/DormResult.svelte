@@ -914,7 +914,7 @@
           </div>
         {/if}
 
-        {#if dorm.isUpManaged}
+        {#if dorm.isUpManaged && campusFeatures.localContent}
           <section class="entity-curfew" aria-labelledby="dorm-curfew-heading">
             <h3 id="dorm-curfew-heading" class="entity-section-heading">
               Curfew &amp; permits
@@ -928,15 +928,15 @@
           </section>
         {/if}
 
-        {#if dorm.isUpManaged || dorm.facebookLink || (!dorm.isUpManaged && dorm.priceRange)}
+        {#if (dorm.isUpManaged && campusFeatures.localContent) || dorm.facebookLink || (!dorm.isUpManaged && dorm.priceRange)}
           <div class="entity-dorm-details__links">
-            {#if dorm.isUpManaged}
+            {#if dorm.isUpManaged && campusFeatures.localContent}
               <EntityExternalLink
                 href="https://uplbosa.org"
                 label="UPLB OSA website"
                 ariaLabel="Open UPLB OSA website (opens in new tab)"
               />
-            {:else if dorm.priceRange}
+            {:else if !dorm.isUpManaged && dorm.priceRange}
               <span class="price-disclaimer">
                 <TriangleAlert size={12} />
                 Verify price with owner
