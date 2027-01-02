@@ -1,4 +1,5 @@
 <script lang="ts">
+  import DesignIcon from "@ui/DesignIcon.svelte";
   import { onMount } from "svelte";
   import { debounce } from "es-toolkit";
   import { fade } from "svelte/transition";
@@ -31,7 +32,6 @@
   import { dropdownFadeIn, dropdownFadeOut } from "@lib/motion";
   import { MediaQuery } from "svelte/reactivity";
   import { campusIdentity } from "../../../campus.config";
-  import SearchIcon from "@lucide/svelte/icons/search";
   import MapPinPlus from "@lucide/svelte/icons/map-pin-plus";
   import CornerUpRight from "@lucide/svelte/icons/corner-up-right";
   import ArrowLeft from "@lucide/svelte/icons/arrow-left";
@@ -126,9 +126,21 @@
     searchElement?.blur();
   }
 
-  /** Enter opens the top result, or lists every match when it's ambiguous. */
+  /** Enter opens the active result (or the top result / lists all matches). */
   function handleKeydown(event: KeyboardEvent) {
-    if (event.key !== "Enter" || event.isComposing) return;
+    if (event.isComposing) return;
+    if (event.key === "ArrowDown" || event.key === "ArrowUp") {
+      if (draftInput.trim() === "") return;
+      event.preventDefault();
+      commitSearchInput.flush();
+      suggestionsRef?.moveActive(event.key === "ArrowDown" ? 1 : -1);
+      return;
+    }
+    if (event.key === "Escape") {
+      suggestionsRef?.clearActive();
+      return;
+    }
+    if (event.key !== "Enter") return;
     if (draftInput.trim() === "") return;
     event.preventDefault();
     // Commit the debounced text now so Enter acts on what is in the box.
@@ -307,7 +319,7 @@
                 class:search-icon--hidden={mobileSearchActive}
                 aria-hidden="true"
               >
-                <SearchIcon size={20} />
+                <DesignIcon name="search" />
               </span>
               <label class="sr-only" for="search">Search campus</label>
               <input
@@ -325,7 +337,12 @@
                   // Picking a start, end or extra stop: the box still holds
                   // the destination's name, so select it and the first key
                   // replaces it instead of appending ("IHNF BuildingPhy…").
-                  if (directionsStore.picking !== null) {
+                  // Same after opening a result, so typing a new search
+                  // replaces the result name instead of appending to it.
+                  if (
+                    directionsStore.picking !== null ||
+                    queryStore.type === "result"
+                  ) {
                     event.currentTarget.select();
                   }
                 }}
@@ -517,7 +534,7 @@
     min-height: 0;
     box-sizing: border-box;
     margin: 0;
-    padding: var(--staging-banner-gap, 0.5rem)
+    padding: max(0.75rem, var(--staging-banner-gap, 0.5rem))
       max(1rem, env(safe-area-inset-right, 0px))
       0.5rem
       max(1rem, env(safe-area-inset-left, 0px));
@@ -630,7 +647,7 @@
     .map-search-chrome--mobile-redesign
     .map-search-chrome__pill
     input::placeholder {
-    color: var(--theme-text-faint, #bcbcc8);
+    color: var(--theme-text-2);
     font-weight: 500;
     opacity: 1;
   }
@@ -713,8 +730,9 @@
        the rail was retired, so they are worth the height. */
     height: 2.75rem;
     padding: 0 0.7rem;
-    border-radius: 999px;
-    font-size: 0.8125rem;
+    border-radius: 0.75rem;
+    font-size: 0.875rem;
+    font-weight: 600;
   }
 
   .search-root.mobile-shell
@@ -1315,7 +1333,7 @@
     .map-search-chrome--redesign
     .map-search-chrome__pill
     input::placeholder {
-    color: var(--theme-text-faint, #bcbcc8);
+    color: var(--theme-text-2);
     font-weight: 600;
     opacity: 1;
   }
@@ -1403,8 +1421,9 @@
     .map-search-chrome--redesign
     :global(.map-filter-chips__chip) {
     height: var(--map-chip-height, 2rem);
-    border-radius: 999px;
-    font-size: 0.8125rem;
+    border-radius: 0.75rem;
+    font-size: 0.875rem;
+    font-weight: 600;
     padding: 0 0.75rem;
   }
 
@@ -1443,6 +1462,32 @@
       :global(.map-filter-chips) {
       flex: 1 1 100%;
       order: 3;
+    }
+  }
+
+  .search-root.mobile-shell .map-search-chrome--mobile-redesign .map-search-chrome__pill {
+    min-height:3.25rem; background:var(--theme-surface); box-shadow:var(--shadow-search); padding-inline:1rem; gap:0.625rem;
+  }
+  .search-root.mobile-shell .map-search-chrome__pill input { font-size:1rem; min-width:0; }
+  .search-root.mobile-shell.search-input-focused .search-shell-main { background:var(--theme-page); }
+
+
+  .search-root.mobile-shell .map-search-chrome--mobile-redesign .map-search-chrome__pill input,
+  .search-root:not(.mobile-shell) .map-search-chrome--redesign .map-search-chrome__pill input {
+    font-size:1rem;
+    font-weight:400;
+  }
+  .map-search-chrome__pill input#search::placeholder { font-weight:400; }
+  @media (min-width: 70rem) {
+    .search-root:not(.mobile-shell) .map-search-chrome--redesign .map-search-chrome__pill-wrap {
+      position:absolute;
+      top:calc(-1 * var(--desktop-top-bar-height));
+      left:10.75rem;
+      z-index:var(--z-side-panel);
+      width:clamp(20rem,28vw,25rem);
+    }
+    .search-root:not(.mobile-shell) .map-search-chrome--redesign .map-search-chrome__bar-row {
+      padding-left:calc(var(--map-search-width) + 2.25rem);
     }
   }
 </style>
