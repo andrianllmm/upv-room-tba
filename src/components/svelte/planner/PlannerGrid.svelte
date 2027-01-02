@@ -16,7 +16,11 @@
     resolvedAlternativeCourses?: string[];
     onremove: (courseCode: string, section: string) => void;
     onopenroom: (roomCode: string) => void;
-    onswap?: (courseCode: string, toSections: ClassMapValue[]) => void;
+    onswap?: (
+      courseCode: string,
+      toSections: ClassMapValue[],
+      fromSection?: string,
+    ) => void;
   }
 
   const {
@@ -143,6 +147,46 @@
   });
 
   let selectedKey = $state<string | null>(null);
+  let selectedAnchorEl = $state<HTMLElement | null>(null);
+  let actionsEl = $state<HTMLElement | null>(null);
+  let actionsPos = $state<{ left: number; top: number }>({ left: 8, top: 8 });
+
+  const selectedBlock = $derived(
+    selectedKey
+      ? (blocksByDay.flat().find((b) => b.key === selectedKey) ?? null)
+      : null,
+  );
+
+  function closeSelected() {
+    selectedKey = null;
+    selectedAnchorEl = null;
+  }
+
+  function positionActions() {
+    if (!selectedBlock || !selectedAnchorEl || !actionsEl) return;
+    const pad = 8;
+    const gap = 4;
+    const vw = window.innerWidth;
+    const vh = window.innerHeight;
+    const anchor = selectedAnchorEl.getBoundingClientRect();
+    const menu = actionsEl.getBoundingClientRect();
+    const preferredLeft =
+      selectedBlock.dayIndex >= 3 ? anchor.right - menu.width : anchor.left;
+    const left = Math.max(
+      pad,
+      Math.min(preferredLeft, Math.max(pad, vw - menu.width - pad)),
+    );
+    let top: number;
+    if (anchor.bottom + gap + menu.height <= vh - pad) {
+      top = anchor.bottom + gap;
+    } else if (anchor.top - gap - menu.height >= pad) {
+      top = anchor.top - gap - menu.height;
+    } else {
+      const centered = anchor.top + (anchor.height - menu.height) / 2;
+      top = Math.max(pad, Math.min(centered, Math.max(pad, vh - menu.height - pad)));
+    }
+    actionsPos = { left, top };
+  }
 
   // --- Drag to switch section (#506) -------------------------------------
   type Drag = { courseCode: string; fromSection: string; fromKey: string };
@@ -156,6 +200,7 @@
   let pending: { block: GridBlock; el: HTMLElement } | null = null;
   let longPress: ReturnType<typeof setTimeout> | null = null;
   let suppressClick = false;
+  let suppressClickTimer: ReturnType<typeof setTimeout> | null = null;
 
   const THRESHOLD = 6;
   const LONG_PRESS_MS = 400;
@@ -268,6 +313,7 @@
       fromKey: block.key,
     };
     selectedKey = null;
+    selectedAnchorEl = null;
     pointerPos = { x: e.clientX, y: e.clientY };
     // Stop the browser from scrolling the grid once a drag is underway.
     el.style.touchAction = "none";
@@ -298,7 +344,16 @@
         // capture may already be released
       }
     }
-    if (drag) suppressClick = true;
+    if (drag) {
+      suppressClick = true;
+      // If the pointerup does not produce a click (dropped outside the label),
+      // don't leave the next ordinary tap suppressed.
+      if (suppressClickTimer) clearTimeout(suppressClickTimer);
+      suppressClickTimer = setTimeout(() => {
+        suppressClick = false;
+        suppressClickTimer = null;
+      }, 0);
+    }
     drag = null;
     hoverGhost = null;
     pointerPos = null;
@@ -361,18 +416,57 @@
         drag.courseCode,
         drag.fromSection,
       ).find((o) => o.section === targetGhost);
-      if (target) onswap?.(drag.courseCode, target.sections);
+      if (target) onswap?.(drag.courseCode, target.sections, drag.fromSection);
     }
     cleanup();
   }
 
-  function onBlockClick(block: GridBlock) {
+  function onBlockClick(block: GridBlock, el: HTMLElement) {
     if (suppressClick) {
       suppressClick = false;
+      if (suppressClickTimer) {
+        clearTimeout(suppressClickTimer);
+        suppressClickTimer = null;
+      }
       return;
     }
-    selectedKey = selectedKey === block.key ? null : block.key;
+    if (selectedKey === block.key) {
+      closeSelected();
+      return;
+    }
+    selectedKey = block.key;
+    selectedAnchorEl = el;
   }
+
+  $effect(() => {
+    if (!selectedBlock || !selectedAnchorEl || !actionsEl) return;
+    positionActions();
+    const onReflow = () => positionActions();
+    const onPointerDown = (e: PointerEvent) => {
+      const target = e.target as Node | null;
+      if (!target) return;
+      if (actionsEl?.contains(target) || selectedAnchorEl?.contains(target)) {
+        return;
+      }
+      closeSelected();
+    };
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        e.stopPropagation();
+        closeSelected();
+      }
+    };
+    window.addEventListener("scroll", onReflow, { capture: true, passive: true });
+    window.addEventListener("resize", onReflow);
+    window.addEventListener("pointerdown", onPointerDown, true);
+    window.addEventListener("keydown", onKeyDown, true);
+    return () => {
+      window.removeEventListener("scroll", onReflow, true);
+      window.removeEventListener("resize", onReflow);
+      window.removeEventListener("pointerdown", onPointerDown, true);
+      window.removeEventListener("keydown", onKeyDown, true);
+    };
+  });
 
   $effect(() => {
     if (!drag) return;
@@ -409,7 +503,7 @@
     ((endMin - startMin) / TOTAL_MIN) * 100;
 </script>
 
-<div>
+<div class="week-grid">
   <div class="planner-legend" aria-label="Block colors">
     <span class="planner-legend__item">
       <span
@@ -485,7 +579,7 @@
                   title="{block.courseCode} {block.type} {block.section}{block.roomCode
                     ? ` in ${block.roomCode}`
                     : ''}, drag to switch section"
-                  onclick={() => onBlockClick(block)}
+                  onclick={(e) => onBlockClick(block, e.currentTarget)}
                   onpointerdown={(e) => onBlockPointerDown(e, block)}
                   onpointermove={onBlockPointerMove}
                   onpointerup={onBlockPointerUp}
@@ -496,43 +590,6 @@
                     {formatSectionType(block.type)} {block.section}
                   </span>
                 </button>
-                {#if selectedKey === block.key}
-                  <div
-                    class="planner-block__actions"
-                    class:planner-block__actions--end={dayIndex >= 3}
-                  >
-                    <p class="planner-block__detail">
-                      <strong>{block.courseCode}</strong>
-                      {formatSectionType(block.type)}
-                      {block.section}
-                      {#if block.conflicted}
-                        <span class="planner-block__conflict">Conflict</span>
-                      {/if}
-                      <br />
-                      {DAY_NAMES[block.dayIndex]}
-                      {formatMinutesRange(block.startMin, block.endMin)}{block.roomCode
-                        ? ` in ${block.roomCode}`
-                        : ""}
-                    </p>
-                    <div class="planner-block__buttons">
-                      <button
-                        type="button"
-                        onclick={() =>
-                          onremove(block.courseCode, block.section)}
-                      >
-                        Remove
-                      </button>
-                      {#if block.roomCode}
-                        <button
-                          type="button"
-                          onclick={() => onopenroom(block.roomCode ?? "")}
-                        >
-                          Open room
-                        </button>
-                      {/if}
-                    </div>
-                  </div>
-                {/if}
               </div>
             {/each}
 
@@ -557,6 +614,51 @@
     </div>
   </div>
 </div>
+
+{#if selectedBlock}
+  <div
+    class="planner-block__actions"
+    bind:this={actionsEl}
+    style:left="{actionsPos.left}px"
+    style:top="{actionsPos.top}px"
+  >
+    <p class="planner-block__detail">
+      <strong>{selectedBlock.courseCode}</strong>
+      {formatSectionType(selectedBlock.type)}
+      {selectedBlock.section}
+      {#if selectedBlock.conflicted}
+        <span class="planner-block__conflict">Conflict</span>
+      {/if}
+      <br />
+      {DAY_NAMES[selectedBlock.dayIndex]}
+      {formatMinutesRange(selectedBlock.startMin, selectedBlock.endMin)}{selectedBlock.roomCode
+        ? ` in ${selectedBlock.roomCode}`
+        : ""}
+    </p>
+    <div class="planner-block__buttons">
+      <button
+        type="button"
+        onclick={() => {
+          onremove(selectedBlock.courseCode, selectedBlock.section);
+          closeSelected();
+        }}
+      >
+        Remove
+      </button>
+      {#if selectedBlock.roomCode}
+        <button
+          type="button"
+          onclick={() => {
+            onopenroom(selectedBlock.roomCode ?? "");
+            closeSelected();
+          }}
+        >
+          Open room
+        </button>
+      {/if}
+    </div>
+  </div>
+{/if}
 
 {#if drag && pointerPos}
   <div
@@ -645,7 +747,7 @@
     display: flex;
     flex-direction: column;
     padding-top: 1.5rem;
-    background: var(--theme-accent-fill, hsl(5, 53%, 28%));
+    background: var(--theme-surface);
   }
 
   .planner-grid__hour {
@@ -653,7 +755,7 @@
     display: flex;
     align-items: flex-start;
     justify-content: center;
-    color: white;
+    color: var(--theme-text-2);
     font-size: 0.75rem;
     padding-top: 0.125rem;
   }
@@ -675,8 +777,8 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    background: var(--theme-accent-fill, hsl(5, 53%, 32%));
-    color: white;
+    background: var(--theme-surface);
+    color: var(--theme-text);
     font-size: 0.8125rem;
     font-weight: 700;
   }
@@ -783,26 +885,18 @@
   }
 
   .planner-block__actions {
-    position: absolute;
-    top: 100%;
-    left: 0;
-    z-index: 3;
+    position: fixed;
+    z-index: 35;
     display: flex;
     flex-direction: column;
     gap: 0.25rem;
     width: max-content;
-    max-width: 14rem;
+    max-width: min(14rem, calc(100vw - 1rem));
     padding: 0.375rem;
     background: var(--theme-surface, white);
     border: 1px solid var(--theme-border, hsl(0, 0%, 85%));
     border-radius: 0.375rem;
     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
-  }
-
-  /* Thu-Sat: open toward the left so the card stays on screen. */
-  .planner-block__actions--end {
-    left: auto;
-    right: 0;
   }
 
   .planner-block__detail {
@@ -972,4 +1066,11 @@
       font-size: 0.9375rem;
     }
   }
+
+  .planner-grid { border-radius:1rem; border:0; }
+  .week-grid { min-width:0; display:flex; flex-direction:column; gap:0.75rem; }
+  .planner-grid-scroll { background:var(--theme-surface); border:0; border-radius:1rem; box-shadow:var(--shadow-card); }
+  .planner-legend { order:1; font-size:0.875rem; color:var(--theme-text-2); }
+  .planner-block { border-radius:0.5rem; }
+
 </style>
